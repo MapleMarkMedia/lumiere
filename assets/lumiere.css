@@ -598,8 +598,4 @@ ul,ol{list-style:none}
 
 /* ── PRODUCT PAGE EXTRAS ── */
 .product-page__type{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);margin:0 0 .25rem}
-.product-page__sku{font-size:.75rem;color:var(--stone);margin:.25rem 0 0}
-.product-share{display:flex;align-items:center;gap:.75rem;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--linen)}
-.product-share__label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
-.product-share__link{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--linen);border-radius:50%;color:var(--deep);transition:background .2s,color .2s}
-.product-share__link:hover{background:var(--deep);color:var(--white);border-color:var(--deep)}
+.product

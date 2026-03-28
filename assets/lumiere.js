@@ -591,29 +591,4 @@
   document.addEventListener('DOMContentLoaded', () => {
     Toast.init();
     Overlay.init();
-    Header.init();
-    MobileNav.init();
-    SearchBar.init();
-    CartDrawer.init();
-    ScrollReveal.init();
-    ProductGallery.init();
-    VariantSelector.init();
-    QtySelector.init();
-    CollectionFilter.init();
-    Wishlist.init();
-    GiftCard.init();
-    StickyOffset.init();
-    AnnouncementBar.init();
-    CartPage.init();
-    SmoothScroll.init();
-    DropdownNav.init();
-  });
-
-  /* ── RE-OBSERVE after Shopify section loads ── */
-  document.addEventListener('shopify:section:load', () => {
-    ScrollReveal.observe();
-    Wishlist.syncButtons();
-    GiftCard.init();
-  });
-
-})();
+    Heade

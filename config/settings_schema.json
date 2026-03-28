@@ -200,15 +200,4 @@
       {
         "type": "color",
         "id": "announcement_bg",
-        "label": "Background",
-        "default": "#5C4A35"
-      },
-      {
-        "type": "color",
-        "id": "announcement_color",
-        "label": "Text colour",
-        "default": "#EDE4D8"
-      }
-    ]
-  }
-]
+        "label":
