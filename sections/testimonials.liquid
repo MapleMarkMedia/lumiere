@@ -1,0 +1,137 @@
+<section class="testimonials section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="section-header section-header--center reveal">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="section-heading">{{ section.settings.heading }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="testimonials__grid">
+      {%- for block in section.blocks -%}
+        <article class="testimonial-card reveal delay-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <div class="testimonial-card__quote-mark" aria-hidden="true">&ldquo;</div>
+          <div class="testimonial-card__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..5) -%}
+              {%- if i <= block.settings.rating -%}★{%- else -%}<span class="star--empty">★</span>{%- endif -%}
+            {%- endfor -%}
+          </div>
+          <blockquote class="testimonial-card__text">{{ block.settings.quote }}</blockquote>
+          <footer class="testimonial-card__author">
+            {%- if block.settings.avatar != blank -%}
+              {%- assign av_src = block.settings.avatar | image_url: width: 80 -%}
+              <img class="testimonial-card__avatar" src="{{ av_src }}" alt="{{ block.settings.author | escape }}" loading="lazy" width="80" height="80">
+            {%- else -%}
+              <div class="testimonial-card__avatar testimonial-card__avatar--placeholder" aria-hidden="true">{{ block.settings.author | slice: 0 }}</div>
+            {%- endif -%}
+            <div>
+              <cite class="testimonial-card__name">{{ block.settings.author }}</cite>
+              {%- if block.settings.meta != blank -%}<p class="testimonial-card__meta">{{ block.settings.meta }}</p>{%- endif -%}
+            </div>
+          </footer>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section-testimonials",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author name"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Author description"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Author photo (optional)"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "What our customers say"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Section heading"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I arrived tense and left feeling like I'd had a full week of sleep. The facial is unlike anything I've experienced anywhere else.",
+            "author": "Priya K.",
+            "meta": "Regular guest \u00b7 Lumi\u00e8re Facial",
+            "rating": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The hot stone massage is the reason I make the drive every month. Worth every kilometre and every cent.",
+            "author": "Marcus T.",
+            "meta": "Monthly guest \u00b7 Hot Stone",
+            "rating": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Bought my sister a gift card \u2014 she cried when she came home. Said it was the most cared for she'd felt in years.",
+            "author": "Nia O.",
+            "meta": "Gift card recipient",
+            "rating": 5
+          }
+        }
+      ],
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

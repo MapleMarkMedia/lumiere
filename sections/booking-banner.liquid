@@ -1,0 +1,61 @@
+<section class="booking-banner color-{{ section.settings.color_scheme }}">
+  <div class="booking-banner__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow eyebrow--light">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="booking-banner__heading reveal">{{ section.settings.heading }}</h2>
+    {%- if section.settings.subtext != blank -%}<p class="booking-banner__sub reveal">{{ section.settings.subtext }}</p>{%- endif -%}
+    {%- if section.settings.btn_text != blank -%}
+      <a href="{{ section.settings.btn_url }}" class="btn btn--gold reveal">{{ section.settings.btn_text }} &rarr;</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Booking Banner",
+  "tag": "section",
+  "class": "section-booking-banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop Now"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Section subheading or tagline"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Add a policy or info note here"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "Book Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Booking Banner",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}
