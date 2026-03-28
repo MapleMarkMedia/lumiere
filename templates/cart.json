@@ -1,9 +1,0 @@
-{
-  "sections": {
-    "main": {
-      "type": "main-cart",
-      "settings": { "show_vendor": true }
-    }
-  },
-  "order": ["main"]
-}
