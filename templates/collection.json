@@ -11,4 +11,5 @@
       }
     }
   },
-  "order"
+  "order": ["main"]
+}

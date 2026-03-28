@@ -2,4 +2,5 @@
   "sections": {
     "main": { "type": "main-article", "settings": {} }
   },
-  "order": ["main"
+  "order": ["main"]
+}

@@ -13,4 +13,5 @@
       }
     }
   },
-  "order": ["main", "co
+  "order": ["main", "contact-form"]
+}

@@ -5,4 +5,5 @@
       "settings": { "show_vendor": true }
     }
   },
-  "order": ["ma
+  "order": ["main"]
+}

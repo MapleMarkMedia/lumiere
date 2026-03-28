@@ -62,4 +62,9 @@
     "number_of_items_in_cart": {
       "zero": "Cart is empty",
       "one": "{{ count }} item in cart",
-      "other": "{{ count }} items in ca
+      "other": "{{ count }} items in cart"
+    },
+    "previous": "Previous",
+    "next": "Next"
+  }
+}
