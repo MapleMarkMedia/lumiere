@@ -78,7 +78,31 @@
     { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 4, "step": 1, "default": 3 },
     { "type": "checkbox", "id": "show_vendor", "label": "Show product vendor", "default": true },
     { "type": "checkbox", "id": "search_articles", "label": "Include blog articles in results", "default": false },
-    { "type": "checkbox", "id": "search_pages", "label": "Include pages in results", "default": false }
+    { "type": "checkbox", "id": "search_pages", "label": "Include pages in results", "default": false },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
   ]
 }
 {% endschema %}

@@ -77,7 +77,7 @@
       <p class="site-footer__copy">
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}.
         {%- if section.settings.copyright_text != blank %} {{ section.settings.copyright_text }}{%- endif -%}
-        &nbsp;&middot;&nbsp; Built by <a href="https://maplesolutions.info" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;opacity:0.7;">MapleSolutions</a>
+        &nbsp;&middot;&nbsp; Built by <a href="https://maplesolutions.info" target="_blank" rel="noopener" style="color:#000000 !important;text-decoration:underline;opacity:0.7;">MapleSolutions</a>
       </p>
       <div class="site-footer__payment">
         {{ shop.enabled_payment_types | payment_type_svg_tag: class: 'payment-icon' }}

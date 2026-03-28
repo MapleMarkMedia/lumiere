@@ -1,4 +1,4 @@
-<section class="carousel-section section-pad color-{{ section.settings.color_scheme }}">
+<section class="carousel-section section-pad color-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="container">
     {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
       <div class="section-header section-header--{{ section.settings.header_align }} reveal" style="margin-bottom:2rem;">
@@ -217,8 +217,32 @@ document.querySelectorAll('.carousel-section__arrow').forEach(function(btn){
           "label": "Caption"
         }
       ]
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
     }
-  ],
+    ],
   "presets": [
     {
       "name": "Carousel",

@@ -1,4 +1,4 @@
-<section class="image-with-text image-with-text--{{ section.settings.layout }} color-{{ section.settings.color_scheme }}">
+<section class="image-with-text image-with-text--{{ section.settings.layout }} color-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="image-with-text__visual">
     {%- if section.settings.image != blank -%}
       {%- assign iwt_src = section.settings.image | image_url: width: 1000 -%}
@@ -274,8 +274,32 @@
       "id": "color_scheme",
       "label": "Colour scheme",
       "default": "scheme-3"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
     }
-  ],
+    ],
   "presets": [
     {
       "name": "Image with Text",
