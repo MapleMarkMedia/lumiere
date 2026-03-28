@@ -1,7 +1,7 @@
 <section class="search-results section-pad">
   <div class="container">
     <div style="text-align:center;margin-bottom:2.5rem;">
-      <h1 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--earth);">
+      <h1 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--deep);">
         {%- if search.performed -%}
           Search results for <em style="font-style:italic">"{{ search.terms | escape }}"</em>
         {%- else -%}
@@ -11,9 +11,9 @@
     </div>
 
     <form action="{{ routes.search_url }}" method="get" role="search" style="max-width:540px;margin:0 auto 3rem;display:flex;gap:.75rem;">
-      <input type="hidden" name="type" value="product,article,page">
+      <input type="hidden" name="type" value="product{% if section.settings.search_articles %},article{% endif %}{% if section.settings.search_pages %},page{% endif %}">
       <input type="search" name="q" value="{{ search.terms | escape }}"
-        placeholder="Search treatments & products..."
+        placeholder="{{ section.settings.placeholder | default: 'Search products...' }}"
         style="flex:1;padding:.85rem 1.1rem;border:1px solid var(--linen);border-radius:var(--r-xl);background:var(--mist);font-family:var(--sans);font-size:.9rem;outline:none;"
         aria-label="Search">
       <button type="submit" class="btn btn--primary">Search</button>
@@ -23,24 +23,62 @@
       {%- if search.results_count == 0 -%}
         <div style="text-align:center;padding:3rem;color:var(--bark);">
           <p style="font-family:var(--serif);font-size:1.2rem;font-style:italic;margin-bottom:1rem;">No results found for "{{ search.terms | escape }}"</p>
-          <p style="font-size:.85rem;">Try a different search term, or <a href="{{ routes.collections_url }}" style="color:var(--earth);">browse all products</a>.</p>
+          <p style="font-size:.85rem;">Try a different search term, or <a href="{{ routes.collections_url }}" style="color:var(--gold);">browse all products</a>.</p>
         </div>
       {%- else -%}
-        <p style="font-size:.78rem;color:var(--bark);margin-bottom:1.5rem;">{{ search.results_count }} results</p>
-        <ul class="product-grid product-grid--3-col" role="list">
-          {%- for item in search.results -%}
-            {%- if item.object_type == 'product' -%}
-              <li class="product-grid__item reveal">
-                {%- render 'product-card', product: item, show_vendor: true, lazy_load: true -%}
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
+        {%- paginate search.results by section.settings.results_per_page -%}
+          <p style="font-size:.78rem;color:var(--bark);margin-bottom:1.5rem;">{{ search.results_count }} results</p>
+          <ul class="product-grid product-grid--{{ section.settings.columns }}-col" role="list">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                <li class="product-grid__item reveal">
+                  {%- render 'product-card', product: item, show_vendor: section.settings.show_vendor, lazy_load: true -%}
+                </li>
+              {%- elsif item.object_type == 'article' and section.settings.search_articles -%}
+                <li class="product-grid__item reveal" style="list-style:none;">
+                  <a href="{{ item.url }}" style="display:block;background:var(--white);border:1px solid var(--linen);border-radius:var(--r-md);padding:1.5rem;text-decoration:none;color:inherit;transition:box-shadow .3s;height:100%;">
+                    <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;">Article</p>
+                    <h3 style="font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--deep);margin-bottom:.75rem;">{{ item.title }}</h3>
+                    <p style="font-size:.82rem;color:var(--bark);line-height:1.6;">{{ item.excerpt | strip_html | truncate: 120 }}</p>
+                  </a>
+                </li>
+              {%- elsif item.object_type == 'page' and section.settings.search_pages -%}
+                <li class="product-grid__item reveal" style="list-style:none;">
+                  <a href="{{ item.url }}" style="display:block;background:var(--white);border:1px solid var(--linen);border-radius:var(--r-md);padding:1.5rem;text-decoration:none;color:inherit;height:100%;">
+                    <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;">Page</p>
+                    <h3 style="font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--deep);">{{ item.title }}</h3>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}
+            <nav class="pagination" aria-label="Pagination" style="margin-top:3rem;">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="btn btn--ghost pagination__prev">&larr; Previous</a>
+              {%- endif -%}
+              <span class="pagination__count">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="btn btn--ghost pagination__next">Next &rarr;</a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
       {%- endif -%}
     {%- endif -%}
   </div>
 </section>
 
 {% schema %}
-{ "name": "Search Results", "settings": [] }
+{
+  "name": "Search Results",
+  "settings": [
+    { "type": "text", "id": "placeholder", "label": "Search placeholder text", "default": "Search products..." },
+    { "type": "range", "id": "results_per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 12 },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show product vendor", "default": true },
+    { "type": "checkbox", "id": "search_articles", "label": "Include blog articles in results", "default": false },
+    { "type": "checkbox", "id": "search_pages", "label": "Include pages in results", "default": false }
+  ]
+}
 {% endschema %}

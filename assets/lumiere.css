@@ -221,13 +221,14 @@ ul,ol{list-style:none}
 /* ============================================================
    PRODUCT GRID & CARDS
    ============================================================ */
-.product-grid{display:grid;gap:1.25rem}
+.product-grid{display:grid;gap:1.25rem;align-items:start}
 .product-grid--2-col{grid-template-columns:repeat(2,1fr)}
 .product-grid--3-col{grid-template-columns:repeat(3,1fr)}
 .product-grid--4-col{grid-template-columns:repeat(4,1fr)}
 .product-grid--5-col{grid-template-columns:repeat(5,1fr)}
+.product-grid__item{display:flex;flex-direction:column}
 
-.product-card{background:var(--white);border-radius:var(--r-md);border:1px solid var(--linen);overflow:hidden;transition:all .35s var(--ease)}
+.product-card{background:var(--white);border-radius:var(--r-md);border:1px solid var(--linen);overflow:hidden;transition:all .35s var(--ease);display:flex;flex-direction:column;height:100%}
 .product-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(92,74,53,.1);border-color:var(--stone)}
 .product-card__media{position:relative;overflow:hidden;background:var(--linen);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
 .product-card__img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
@@ -243,11 +244,11 @@ ul,ol{list-style:none}
 .product-card__wish{position:absolute;top:.75rem;right:.75rem;width:32px;height:32px;border-radius:50%;background:rgba(254,252,250,.9);display:flex;align-items:center;justify-content:center;transition:transform .25s,color .25s;color:var(--bark)}
 .product-card__wish:hover{transform:scale(1.2)}
 .product-card__wish.is-wished{color:var(--gold)}
-.product-card__body{padding:1.1rem 1.25rem}
+.product-card__body{padding:1.1rem 1.25rem;display:flex;flex-direction:column;flex:1}
 .product-card__vendor{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
 .product-card__title{font-family:var(--serif);font-size:1rem;color:var(--earth);font-weight:400;margin-bottom:.7rem;line-height:1.3}
 .product-card__title a:hover{color:var(--gold)}
-.product-card__price-row{display:flex;align-items:center;justify-content:space-between}
+.product-card__price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
 .product-card__add{width:34px;height:34px;border-radius:50%;background:var(--earth);color:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
 .product-card__add:hover{background:var(--gold);transform:rotate(90deg)}
 .product-card__add.is-added{background:var(--sage)}
@@ -501,16 +502,17 @@ ul,ol{list-style:none}
 .site-footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
 .site-footer__logo{font-family:var(--serif);font-size:1.6rem;font-weight:300;color:var(--deep);letter-spacing:.06em;margin-bottom:1rem;display:block}
 .site-footer__logo em{font-style:italic;color:var(--gold)}
-.site-footer__tagline{font-size:.8rem;color:var(--stone);line-height:1.8;max-width:240px;margin-bottom:1.5rem}
+.site-footer__tagline{font-size:.8rem;color:var(--deep);opacity:.65;line-height:1.8;max-width:240px;margin-bottom:1.5rem}
 .site-footer__social{display:flex;gap:.65rem}
-.social-link{width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,186,168,.18);display:flex;align-items:center;justify-content:center;color:var(--stone);transition:all .3s}
-.social-link:hover{border-color:var(--gold);color:var(--gold);background:rgba(196,162,101,.1)}
+.social-link{width:36px;height:36px;border-radius:50%;border:1px solid currentColor;opacity:.4;display:flex;align-items:center;justify-content:center;color:var(--deep);transition:all .3s}
+.social-link:hover{opacity:1;border-color:var(--gold);color:var(--gold);background:rgba(196,162,101,.1)}
 .site-footer__col-title{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--deep);opacity:.7;font-weight:400;margin-bottom:1.25rem}
 .site-footer__links{display:flex;flex-direction:column;gap:.6rem}
-.site-footer__links a,.site-footer__links li{font-size:.8rem;color:var(--stone);transition:color .3s}
-.site-footer__links a:hover{color:var(--gold)}
-.site-footer__bottom{border-top:1px solid rgba(201,186,168,.1);padding-top:1.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.site-footer__copy{font-size:.72rem;color:rgba(201,186,168,.4)}
+.site-footer__links a,.site-footer__links li{font-size:.8rem;color:var(--deep);opacity:.7;transition:opacity .3s,color .3s}
+.site-footer__links a:hover{opacity:1;color:var(--gold)}
+.site-footer__bottom{border-top:1px solid currentColor;opacity:.1;padding-top:1.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.site-footer__bottom{opacity:1;border-top:1px solid rgba(128,100,70,.15);padding-top:1.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.site-footer__copy{font-size:.72rem;color:var(--deep);opacity:.45}
 .site-footer__payment{display:flex;gap:.5rem;align-items:center}
 .payment-icon{height:22px;width:auto;filter:brightness(0) invert(.4)}
 
@@ -593,3 +595,11 @@ ul,ol{list-style:none}
 .color-scheme-4 .rte{color:rgba(249,246,242,.8)}
 .color-scheme-3 a:not(.btn),
 .color-scheme-4 a:not(.btn){color:var(--gold)}
+
+/* ── PRODUCT PAGE EXTRAS ── */
+.product-page__type{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);margin:0 0 .25rem}
+.product-page__sku{font-size:.75rem;color:var(--stone);margin:.25rem 0 0}
+.product-share{display:flex;align-items:center;gap:.75rem;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--linen)}
+.product-share__label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.product-share__link{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--linen);border-radius:50%;color:var(--deep);transition:background .2s,color .2s}
+.product-share__link:hover{background:var(--deep);color:var(--white);border-color:var(--deep)}

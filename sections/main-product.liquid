@@ -1,7 +1,7 @@
 {%- assign current_variant = product.selected_or_first_available_variant -%}
 {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
-<section class="product-page" aria-label="{{ product.title | escape }}">
+<section class="product-page" aria-label="{{ product.title | escape }}" style="padding-top:{{ section.settings.padding_top | default: 48 }}px;padding-bottom:{{ section.settings.padding_bottom | default: 48 }}px;">
   <div class="container">
     <div class="product-page__layout">
 
@@ -44,7 +44,15 @@
           <p class="product-page__vendor">{{ product.vendor }}</p>
         {%- endif -%}
 
+        {%- if section.settings.show_type and product.type != blank -%}
+          <p class="product-page__type">{{ product.type }}</p>
+        {%- endif -%}
+
         <h1 class="product-page__title">{{ product.title | escape }}</h1>
+
+        {%- if section.settings.show_sku and current_variant.sku != blank -%}
+          <p class="product-page__sku">SKU: {{ current_variant.sku }}</p>
+        {%- endif -%}
 
         <div class="product-page__price" id="price-{{ section.id }}">
           {%- if current_variant.compare_at_price > current_variant.price -%}
@@ -104,6 +112,21 @@
           </div>
         {%- endform -%}
 
+        {%- if section.settings.show_share -%}
+          <div class="product-share">
+            <span class="product-share__label">Share:</span>
+            <a class="product-share__link" href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url | append: product.url | url_encode }}" target="_blank" rel="noopener" aria-label="Share on Facebook">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a class="product-share__link" href="https://twitter.com/intent/tweet?url={{ shop.url | append: product.url | url_encode }}&text={{ product.title | url_encode }}" target="_blank" rel="noopener" aria-label="Share on X (Twitter)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 16M4 20L20 4"/></svg>
+            </a>
+            <a class="product-share__link" href="mailto:?subject={{ product.title | url_encode }}&body={{ shop.url | append: product.url | url_encode }}" aria-label="Share via Email">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            </a>
+          </div>
+        {%- endif -%}
+
         {%- if section.settings.show_trust -%}
           <div class="product-trust">
             <div class="product-trust__item">
@@ -131,10 +154,20 @@
   "tag": "section",
   "class": "section-main-product",
   "settings": [
+    { "type": "header", "content": "Content visibility" },
     { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "checkbox", "id": "show_type", "label": "Show product type", "default": false },
+    { "type": "checkbox", "id": "show_sku", "label": "Show SKU", "default": false },
     { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
     { "type": "checkbox", "id": "show_trust", "label": "Show trust badges", "default": true },
-    { "type": "checkbox", "id": "sticky_info", "label": "Sticky product info on scroll", "default": true }
+    { "type": "checkbox", "id": "show_share", "label": "Show share buttons", "default": false },
+    { "type": "header", "content": "Media" },
+    { "type": "select", "id": "media_size", "label": "Media size", "options": [{"value":"half","label":"Half (50%)"},{"value":"55","label":"Large (55%)"},{"value":"40","label":"Small (40%)"}], "default": "half" },
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "sticky_info", "label": "Sticky product info on scroll", "default": true },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 48 }
   ]
 }
 {% endschema %}

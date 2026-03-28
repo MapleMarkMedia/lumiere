@@ -1,10 +1,39 @@
-<article class="page-content section-pad">
-  <div class="container container--narrow">
-    <h1 class="page-content__title">{{ page.title | escape }}</h1>
-    <div class="page-content__body rte">{{ page.content }}</div>
+<article class="page-content color-{{ section.settings.color_scheme }}" style="padding-top:{{ section.settings.padding_top | default: 48 }}px;padding-bottom:{{ section.settings.padding_bottom | default: 48 }}px;">
+  <div class="{{ section.settings.layout == 'wide' ? 'container' : 'container container--narrow' }}">
+
+    {%- if section.settings.show_title -%}
+      <h1 class="page-content__title">{{ page.title | escape }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.show_content -%}
+      <div class="page-content__body rte">{{ page.content }}</div>
+    {%- endif -%}
+
   </div>
 </article>
 
 {% schema %}
-{ "name": "Page Content", "settings": [] }
+{
+  "name": "Page Content",
+  "settings": [
+    { "type": "header", "content": "Visibility" },
+    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true },
+    { "type": "checkbox", "id": "show_content", "label": "Show page content", "default": true },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Content width",
+      "options": [
+        { "value": "narrow", "label": "Narrow (readable prose)" },
+        { "value": "wide", "label": "Wide (full container)" }
+      ],
+      "default": "narrow"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 48 }
+  ]
+}
 {% endschema %}

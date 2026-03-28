@@ -1,8 +1,13 @@
-<section class="collection-page" aria-label="{{ collection.title | escape }}">
+<section class="collection-page" aria-label="{{ collection.title | escape }}" style="padding-top:{{ section.settings.padding_top | default: 0 }}px;padding-bottom:{{ section.settings.padding_bottom | default: 48 }}px;">
   <div class="collection-page__header">
     <div class="container">
+      {%- if section.settings.show_collection_image != false and collection.image -%}
+        <div class="collection-page__img-wrap" style="margin-bottom:2rem;border-radius:var(--r-lg);overflow:hidden;max-height:360px;">
+          <img src="{{ collection.image | image_url: width: 1400 }}" alt="{{ collection.title | escape }}" width="1400" height="400" loading="eager" style="width:100%;height:360px;object-fit:cover;display:block;">
+        </div>
+      {%- endif -%}
       <h1 class="collection-page__title">{{ collection.title | escape }}</h1>
-      {%- if collection.description != blank -%}
+      {%- if section.settings.show_description != false and collection.description != blank -%}
         <div class="collection-page__desc rte">{{ collection.description }}</div>
       {%- endif -%}
     </div>
@@ -10,10 +15,12 @@
 
   <div class="container">
     <div class="collection-page__toolbar">
+      {%- if section.settings.show_product_count != false -%}
       <p class="collection-page__count">
         {{ collection.products_count }}
         {%- if collection.products_count == 1 -%} product{%- else -%} products{%- endif -%}
       </p>
+      {%- else -%}<p></p>{%- endif -%}
       <div class="collection-page__controls">
         {%- if section.settings.show_filter -%}
           <button class="btn btn--ghost btn--sm filter-toggle" id="FilterToggle" aria-expanded="false" aria-controls="FilterPanel">
@@ -136,11 +143,20 @@
 {
   "name": "Collection",
   "settings": [
+    { "type": "header", "content": "Layout" },
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 12 },
     { "type": "range", "id": "products_per_row", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
-    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "header", "content": "Content visibility" },
+    { "type": "checkbox", "id": "show_collection_image", "label": "Show collection image (if set)", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "checkbox", "id": "show_product_count", "label": "Show product count", "default": true },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show product vendor on cards", "default": true },
+    { "type": "header", "content": "Toolbar" },
     { "type": "checkbox", "id": "show_filter", "label": "Enable filters", "default": true },
-    { "type": "checkbox", "id": "show_sort", "label": "Enable sorting", "default": true }
+    { "type": "checkbox", "id": "show_sort", "label": "Enable sorting", "default": true },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 48 }
   ]
 }
 {% endschema %}

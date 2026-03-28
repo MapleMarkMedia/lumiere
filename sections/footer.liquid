@@ -6,7 +6,7 @@
         <a href="{{ routes.root_url }}" class="site-footer__logo">
           {%- if section.settings.logo != blank -%}
             {%- assign footer_logo_src = section.settings.logo | image_url: width: 240 -%}
-            <img src="{{ footer_logo_src }}" alt="{{ shop.name | escape }}" loading="lazy" width="160" height="auto" style="filter:brightness(0) invert(1);opacity:.8;">
+            <img src="{{ footer_logo_src }}" alt="{{ shop.name | escape }}" loading="lazy" width="160" height="auto"{% if section.settings.logo_invert %} style="filter:brightness(0) invert(1);opacity:.85;"{% endif %}>
           {%- else -%}
             {{ shop.name }}
           {%- endif -%}
@@ -98,6 +98,12 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Footer logo (optional, uses shop name if blank)"
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_invert",
+      "label": "Invert logo to white (use on dark backgrounds)",
+      "default": false
     },
     {
       "type": "text",
