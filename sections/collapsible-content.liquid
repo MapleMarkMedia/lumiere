@@ -99,26 +99,6 @@ document.querySelectorAll('.collapsible__trigger').forEach(function(btn){
       "id": "color_scheme",
       "label": "Colour scheme",
       "default": "scheme-1"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "item",
-      "name": "Item",
-      "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "Question",
-          "default": "What is your return policy?"
-        },
-        {
-          "type": "richtext",
-          "id": "content",
-          "label": "Answer",
-          "default": "<p>We accept returns within 30 days of purchase. Items must be in their original condition and packaging. Please contact our support team to initiate a return.</p>"
-        }
-      ]
     },
     {
       "type": "header",
@@ -144,7 +124,27 @@ document.querySelectorAll('.collapsible__trigger').forEach(function(btn){
       "unit": "px",
       "default": 60
     }
-    ],
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Question",
+          "default": "What is your return policy?"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Answer",
+          "default": "<p>We accept returns within 30 days of purchase. Items must be in their original condition and packaging. Please contact our support team to initiate a return.</p>"
+        }
+      ]
+    }
+  ],
   "presets": [
     {
       "name": "Collapsible content",

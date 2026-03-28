@@ -4,54 +4,31 @@
       {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
       <h2 class="section-heading section-heading--lg">{{ section.settings.heading | newline_to_br }}</h2>
       {%- if section.settings.text != blank -%}<p class="section-sub">{{ section.settings.text }}</p>{%- endif -%}
-
       <div class="denom-row">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'denomination' -%}
-            <a href="{{ block.settings.url | default: section.settings.btn_url }}" class="denom-btn" {{ block.shopify_attributes }}>
-              {{ block.settings.label | default: '$100' }}
-            </a>
+        {%- for i in (1..4) -%}
+          {%- assign key = 'denom_' | append: i -%}
+          {%- if section.settings[key] != blank -%}
+            <a href="{{ section.settings.btn_url }}" class="denom-btn">{{ section.settings[key] | prepend: '$' }}</a>
           {%- endif -%}
         {%- endfor -%}
+        <a href="{{ section.settings.btn_url }}" class="denom-btn">Custom</a>
       </div>
-
       {%- if section.settings.btn_text != blank -%}
-        <a href="{{ section.settings.btn_url }}" class="btn btn--primary" style="margin-top:1.5rem;">{{ section.settings.btn_text }} &rarr;</a>
+        <a href="{{ section.settings.btn_url }}" class="btn btn--primary">{{ section.settings.btn_text }} &rarr;</a>
       {%- endif -%}
     </div>
   </div>
-
   <div class="gift-promo__visual" aria-hidden="true">
     <div class="gift-card-mock">
-      {%- if section.settings.card_image != blank -%}
-        <div class="gift-card-mock__bg">
-          <img src="{{ section.settings.card_image | image_url: width: 600 }}" alt="" width="600" height="380" loading="lazy" class="gift-card-mock__bg-img">
-          <div class="gift-card-mock__bg-overlay"></div>
-        </div>
-      {%- endif -%}
       <div class="gift-card-mock__logo">
-        {%- if section.settings.card_logo != blank -%}
-          <img src="{{ section.settings.card_logo | image_url: width: 220 }}" alt="{{ shop.name }}" class="gift-card-mock__logo-img">
-        {%- else -%}
-          <em>{{ section.settings.card_name | default: shop.name }}</em>
-        {%- endif -%}
+        <em>{{ section.settings.card_name | default: shop.name }}</em>
       </div>
-      {%- assign first_denom = section.blocks | where: 'type', 'denomination' | first -%}
-      <div class="gift-card-mock__value" id="GiftCardValue">{{ first_denom.settings.label | default: '$100' }}</div>
-      <div class="gift-card-mock__label">{{ section.settings.card_label | default: 'Gift Card' }}</div>
+      <div class="gift-card-mock__value" id="GiftCardValue">{{ section.settings.denom_2 | default: '100' | prepend: '$' }}</div>
+      <div class="gift-card-mock__label">Gift Card &middot; Salon &amp; Spa</div>
       <div class="gift-card-mock__num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4821</div>
     </div>
   </div>
 </section>
-
-<style>
-.gift-card-mock{position:relative;overflow:hidden}
-.gift-card-mock__bg{position:absolute;inset:0;z-index:0}
-.gift-card-mock__bg-img{width:100%;height:100%;object-fit:cover;display:block}
-.gift-card-mock__bg-overlay{position:absolute;inset:0;background:rgba(44,36,32,.38)}
-.gift-card-mock__logo,.gift-card-mock__value,.gift-card-mock__label,.gift-card-mock__num{position:relative;z-index:1}
-.gift-card-mock__logo-img{max-height:42px;width:auto;filter:brightness(0) invert(1);opacity:.92}
-</style>
 
 {% schema %}
 {
@@ -59,26 +36,69 @@
   "tag": "section",
   "class": "section-gift-promo",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Gift Someone Peace" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Give the gift of\nrest & restoration" },
-    { "type": "textarea", "id": "text", "label": "Body text", "default": "Digital gift cards delivered instantly. Redeemable for any treatment or product." },
-    { "type": "text", "id": "btn_text", "label": "Button text", "default": "Send a Gift Card" },
-    { "type": "url", "id": "btn_url", "label": "Default button / denomination link" },
-    { "type": "header", "content": "Gift card visual" },
-    { "type": "image_picker", "id": "card_image", "label": "Card background image" },
-    { "type": "image_picker", "id": "card_logo", "label": "Card logo image (replaces name text)" },
-    { "type": "text", "id": "card_name", "label": "Card name text (if no logo image)", "default": "Your Store" },
-    { "type": "text", "id": "card_label", "label": "Card sub-label", "default": "Gift Card" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
-  ],
-  "blocks": [
     {
-      "type": "denomination",
-      "name": "Denomination button",
-      "settings": [
-        { "type": "text", "id": "label", "label": "Button label", "default": "$50" },
-        { "type": "url", "id": "url", "label": "Link (overrides section default link)" }
-      ]
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Section heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gift card section heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Body text",
+      "default": "Digital gift cards delivered instantly. Redeemable for any treatment or product."
+    },
+    {
+      "type": "text",
+      "id": "denom_1",
+      "label": "Denomination 1",
+      "default": "50"
+    },
+    {
+      "type": "text",
+      "id": "denom_2",
+      "label": "Denomination 2",
+      "default": "100"
+    },
+    {
+      "type": "text",
+      "id": "denom_3",
+      "label": "Denomination 3",
+      "default": "150"
+    },
+    {
+      "type": "text",
+      "id": "denom_4",
+      "label": "Denomination 4",
+      "default": "200"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "Shop Gift Cards"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "card_name",
+      "label": "Name on card"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
     },
     {
       "type": "header",
@@ -104,18 +124,11 @@
       "unit": "px",
       "default": 60
     }
-    ],
+  ],
   "presets": [
     {
       "name": "Gift Card Promo",
-      "category": "Promotional",
-      "blocks": [
-        { "type": "denomination", "settings": { "label": "$50" } },
-        { "type": "denomination", "settings": { "label": "$100" } },
-        { "type": "denomination", "settings": { "label": "$150" } },
-        { "type": "denomination", "settings": { "label": "$200" } },
-        { "type": "denomination", "settings": { "label": "Custom" } }
-      ]
+      "category": "Promotional"
     }
   ]
 }

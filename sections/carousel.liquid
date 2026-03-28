@@ -199,24 +199,6 @@ document.querySelectorAll('.carousel-section__arrow').forEach(function(btn){
       "id": "color_scheme",
       "label": "Colour scheme",
       "default": "scheme-1"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "image",
-      "name": "Image",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image"
-        },
-        {
-          "type": "text",
-          "id": "caption",
-          "label": "Caption"
-        }
-      ]
     },
     {
       "type": "header",
@@ -242,7 +224,25 @@ document.querySelectorAll('.carousel-section__arrow').forEach(function(btn){
       "unit": "px",
       "default": 60
     }
-    ],
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        }
+      ]
+    }
+  ],
   "presets": [
     {
       "name": "Carousel",

@@ -1,5 +1,5 @@
 {%- if recommendations.performed and recommendations.products_count > 0 -%}
-<section class="product-recommendations section-pad">
+<section class="product-recommendations section-pad" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="container">
     <div class="section-header section-header--center reveal">
       {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
@@ -22,10 +22,36 @@
   "tag": "section",
   "class": "section-recommendations",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "You Might Also Love" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Related Treatments & Products" },
-    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 },
-    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "You Might Also Love"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Related Treatments & Products"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
     {
       "type": "header",
       "content": "Section Spacing"
