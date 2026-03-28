@@ -1,18 +1,50 @@
 <section class="collection-page" aria-label="{{ collection.title | escape }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <div class="collection-page__header">
-    <div class="container">
-      <h1 class="collection-page__title">{{ collection.title | escape }}</h1>
-      {%- if collection.description != blank -%}
-        <div class="collection-page__desc rte">{{ collection.description }}</div>
-      {%- endif -%}
-    </div>
-  </div>
+
+  {%- if section.settings.show_banner -%}
+    {%- assign banner_image = section.settings.banner_image | default: collection.image -%}
+    {%- if banner_image != blank -%}
+      <div class="collection-page__banner" style="position:relative; overflow:hidden; height:{{ section.settings.banner_height }}px; margin-bottom:40px;">
+        <img src="{{ banner_image | image_url: width: 1800 }}" alt="{{ banner_image.alt | default: collection.title | escape }}" loading="eager" style="width:100%; height:100%; object-fit:cover;">
+        {%- if section.settings.show_title_on_banner -%}
+          <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.3);">
+            <h1 style="color:#fff; font-size:clamp(2rem,5vw,4rem); margin:0; text-align:center;">
+              {%- if section.settings.custom_title != blank -%}{{ section.settings.custom_title }}{%- else -%}{{ collection.title | escape }}{%- endif -%}
+            </h1>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
 
   <div class="container">
+
+    {%- if section.settings.show_header -%}
+      {%- unless section.settings.show_banner and section.settings.show_title_on_banner -%}
+        <div class="collection-page__header" style="margin-bottom:32px;">
+          {%- if section.settings.show_eyebrow and section.settings.eyebrow != blank -%}
+            <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.show_title -%}
+            <h1 class="collection-page__title">
+              {%- if section.settings.custom_title != blank -%}{{ section.settings.custom_title }}{%- else -%}{{ collection.title | escape }}{%- endif -%}
+            </h1>
+          {%- endif -%}
+          {%- if section.settings.show_description -%}
+            {%- if section.settings.custom_description != blank -%}
+              <div class="collection-page__desc rte">{{ section.settings.custom_description }}</div>
+            {%- elsif collection.description != blank -%}
+              <div class="collection-page__desc rte">{{ collection.description }}</div>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endunless -%}
+    {%- endif -%}
+
     <div class="collection-page__toolbar">
       <p class="collection-page__count">
-        {{ collection.products_count }}
-        {%- if collection.products_count == 1 -%} product{%- else -%} products{%- endif -%}
+        {%- if section.settings.show_count -%}
+          {{ collection.products_count }} {%- if collection.products_count == 1 -%} product{%- else -%} products{%- endif -%}
+        {%- endif -%}
       </p>
       <div class="collection-page__controls">
         {%- if section.settings.show_filter -%}
@@ -51,13 +83,7 @@
                       {%- for value in filter.values -%}
                         <li class="filter-list__item">
                           <label class="filter-list__label">
-                            <input class="filter-list__input"
-                              type="checkbox"
-                              name="{{ value.param_name }}"
-                              value="{{ value.value }}"
-                              {% if value.active %}checked{% endif %}
-                              {% if value.count == 0 and value.active == false %}disabled{% endif %}
-                              onchange="this.form.submit()">
+                            <input class="filter-list__input" type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %} onchange="this.form.submit()">
                             <span class="filter-list__text">{{ value.label }}</span>
                             <span class="filter-list__count">({{ value.count }})</span>
                           </label>
@@ -69,19 +95,11 @@
                       <div class="price-filter__inputs">
                         <div class="price-filter__field">
                           <label for="Filter-{{ filter.param_name }}-min">Min price</label>
-                          <input type="number" id="Filter-{{ filter.param_name }}-min"
-                            name="{{ filter.min_value.param_name }}"
-                            value="{{ filter.min_value.value | divided_by: 100 | ceil }}"
-                            placeholder="{{ filter.range_min | divided_by: 100 | ceil }}"
-                            min="0" class="price-filter__input">
+                          <input type="number" id="Filter-{{ filter.param_name }}-min" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | divided_by: 100 | ceil }}" placeholder="{{ filter.range_min | divided_by: 100 | ceil }}" min="0" class="price-filter__input">
                         </div>
                         <div class="price-filter__field">
                           <label for="Filter-{{ filter.param_name }}-max">Max price</label>
-                          <input type="number" id="Filter-{{ filter.param_name }}-max"
-                            name="{{ filter.max_value.param_name }}"
-                            value="{{ filter.max_value.value | divided_by: 100 | ceil }}"
-                            placeholder="{{ filter.range_max | divided_by: 100 | ceil }}"
-                            min="0" class="price-filter__input">
+                          <input type="number" id="Filter-{{ filter.param_name }}-max" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100 | ceil }}" placeholder="{{ filter.range_max | divided_by: 100 | ceil }}" min="0" class="price-filter__input">
                         </div>
                       </div>
                     </div>
@@ -98,27 +116,15 @@
             <ul class="product-grid product-grid--{{ section.settings.products_per_row }}-col" role="list">
               {%- for product in collection.products -%}
                 <li class="product-grid__item reveal">
-                  {%- render 'product-card',
-                    product: product,
-                    show_vendor: section.settings.show_vendor,
-                    lazy_load: forloop.index > 3
-                  -%}
+                  {%- render 'product-card', product: product, show_vendor: section.settings.show_vendor, lazy_load: forloop.index > 3 -%}
                 </li>
               {%- endfor -%}
             </ul>
             {%- if paginate.pages > 1 -%}
               <nav class="pagination" aria-label="Pagination">
-                {%- if paginate.previous -%}
-                  <a href="{{ paginate.previous.url }}" class="btn btn--ghost pagination__prev">
-                    &larr; Previous
-                  </a>
-                {%- endif -%}
+                {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="btn btn--ghost pagination__prev">&larr; Previous</a>{%- endif -%}
                 <span class="pagination__count">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
-                {%- if paginate.next -%}
-                  <a href="{{ paginate.next.url }}" class="btn btn--ghost pagination__next">
-                    Next &rarr;
-                  </a>
-                {%- endif -%}
+                {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="btn btn--ghost pagination__next">Next &rarr;</a>{%- endif -%}
               </nav>
             {%- endif -%}
           {%- else -%}
@@ -129,6 +135,7 @@
         {%- endpaginate -%}
       </div>
     </div>
+
   </div>
 </section>
 
@@ -136,66 +143,30 @@
 {
   "name": "Collection",
   "settings": [
-    {
-      "type": "range",
-      "id": "products_per_page",
-      "label": "Products per page",
-      "min": 8,
-      "max": 48,
-      "step": 4,
-      "default": 12
-    },
-    {
-      "type": "range",
-      "id": "products_per_row",
-      "label": "Columns (desktop)",
-      "min": 2,
-      "max": 5,
-      "step": 1,
-      "default": 3
-    },
-    {
-      "type": "checkbox",
-      "id": "show_vendor",
-      "label": "Show vendor",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_filter",
-      "label": "Enable filters",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_sort",
-      "label": "Enable sorting",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "Section Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    }
+    { "type": "header", "content": "Banner" },
+    { "type": "checkbox", "id": "show_banner", "label": "Show banner image", "default": false, "info": "Uses collection image by default" },
+    { "type": "image_picker", "id": "banner_image", "label": "Custom banner image", "info": "Overrides the collection image" },
+    { "type": "range", "id": "banner_height", "label": "Banner height", "min": 200, "max": 600, "step": 20, "unit": "px", "default": 300 },
+    { "type": "checkbox", "id": "show_title_on_banner", "label": "Show title over banner", "default": false },
+    { "type": "header", "content": "Header" },
+    { "type": "checkbox", "id": "show_header", "label": "Show header", "default": true },
+    { "type": "checkbox", "id": "show_eyebrow", "label": "Show eyebrow text", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow text" },
+    { "type": "checkbox", "id": "show_title", "label": "Show collection title", "default": true },
+    { "type": "text", "id": "custom_title", "label": "Custom title", "info": "Leave blank to use the collection title" },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
+    { "type": "richtext", "id": "custom_description", "label": "Custom description", "info": "Overrides the collection description from admin" },
+    { "type": "header", "content": "Products" },
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 12 },
+    { "type": "range", "id": "products_per_row", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    { "type": "header", "content": "Filtering & Sorting" },
+    { "type": "checkbox", "id": "show_filter", "label": "Enable filters", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "Enable sorting", "default": true },
+    { "type": "header", "content": "Section Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 60 }
   ]
 }
 {% endschema %}
