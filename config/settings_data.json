@@ -1,10 +1,17 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "logo_width": 160,
-    "color_primary": "#5C4A35",
-    "color_accent": "#C4A265",
-    "color_background": "#F9F6F2",
-    "color_text": "#2C2420",
+    "font_heading": "work_sans_n4",
+    "font_body": "work_sans_n4",
     "button_primary_bg": "#5C4A35",
     "button_primary_text": "#FEFCFA",
     "button_border_radius": 40,
@@ -12,54 +19,170 @@
     "card_quick_add": false,
     "cart_type": "drawer",
     "show_announcement": true,
-    "announcement_text": "Free shipping on orders over $XX \u00b7 Enter your own announcement text here",
+    "announcement_text": "Free shipping on orders over $XX · Enter your own announcement text here",
     "announcement_bg": "#5C4A35",
     "announcement_color": "#EDE4D8",
-    "font_heading": "work_sans_n4",
-    "font_body": "work_sans_n4",
+    "color_primary": "#5C4A35",
+    "color_accent": "#C4A265",
+    "color_background": "#F9F6F2",
+    "color_text": "#2C2420",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo": "shopify://shop_images/Jerah_Beauty_Logo_1.png",
+          "logo_width": 160,
+          "menu": "lumiere-menu",
+          "cta_text": "Book Now",
+          "cta_url": "shopify://pages/book-with-us",
+          "cta_bg": "#5c4a35",
+          "cta_color": "#fefcfa",
+          "show_search": true,
+          "show_announcement": true,
+          "announcement_text": "",
+          "announcement_bg": "#5c4a35",
+          "announcement_color": "#ede4d8"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "logo": "shopify://shop_images/Jerah_Beauty_Logo_1.png",
+          "logo_invert": false,
+          "tagline": "",
+          "copyright_text": "All rights reserved.",
+          "instagram": "https://www.instagram.com/jerahbeauty/",
+          "facebook": "https://www.facebook.com/jerahbeauty",
+          "tiktok": "https://www.tiktok.com/@jerahbeauty",
+          "pinterest": "",
+          "menu_title_1": "Menu heading",
+          "menu_1": "",
+          "menu_title_2": "Information",
+          "menu_2": "",
+          "menu_title_3": "Policies",
+          "menu_3": "",
+          "show_contact": true,
+          "contact_title": "Visit Us",
+          "address": "Camilla Place, 130 Dundas St E Unit 407, Mississauga, ON L5A 3V8",
+          "phone": "+1 (416) 902-1529",
+          "email": "admin@JeRahbeauty.com",
+          "hours": "",
+          "color_scheme": "scheme-c46de919-a5fb-4ae7-ba57-9c5057b25184"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "14717942367183170102": {
+        "type": "shopify://apps/chizy-ai-chatbot/blocks/chat-bubble/fd61935c-4053-4b60-9385-bcbc00e2b2be",
+        "disabled": false,
+        "settings": {
+          "api_base_url": "https://ai-agent.chizy.io",
+          "app_url": "https://chatbot.chizy.io"
+        }
+      },
+      "7079518687644006178": {
+        "type": "shopify://apps/checkout-blocks/blocks/app-embed/b0024ca5-9de8-4bf0-a92f-cd0783877ae2",
+        "disabled": false,
+        "settings": {
+          "utm_id": true,
+          "utm_source": true,
+          "utm_medium": true,
+          "utm_campaign": true,
+          "utm_term": true,
+          "ref": true
+        }
+      },
+      "13305437469741356523": {
+        "type": "shopify://apps/gsc-instagram-feed/blocks/embed/96970b1b-b770-454f-b16b-51f47e1aa4ed",
+        "disabled": false,
+        "settings": {}
+      },
+      "13768625480086291342": {
+        "type": "shopify://apps/forms/blocks/forms/8744a304-fcb1-4347-b211-bb6b4759a76a",
+        "disabled": false,
+        "settings": {}
+      },
+      "14652898158514659544": {
+        "type": "shopify://apps/fly-bundles-quantity-breaks/blocks/app-embed/26807bdc-c2ed-4a25-afb2-06e6b1ebf843",
+        "disabled": false,
+        "settings": {}
+      },
+      "17275333509004181440": {
+        "type": "shopify://apps/page-speed-booster/blocks/app-embed/4a6fa896-93b0-4e15-9d32-c2311aca53bb",
+        "disabled": false,
+        "settings": {}
+      },
+      "10431957531522714341": {
+        "type": "shopify://apps/seowill-image/blocks/pagespeed-preloading/b6edaf80-ee08-4404-951c-d8f577b5c1b1",
+        "disabled": false,
+        "settings": {}
+      },
+      "15885977890469162556": {
+        "type": "shopify://apps/ea-page-speed-boost/blocks/app-embed-block/b667776a-3444-4aab-a7b6-a467a3438097",
+        "disabled": false,
+        "settings": {}
+      },
+      "5563440753204486960": {
+        "type": "shopify://apps/bta-booking-app/blocks/widgets/447b4be3-b8e8-4347-959f-d9a05d4b2d5d",
+        "disabled": false,
+        "settings": {}
+      }
+    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#F9F6F2",
+          "background": "#faf9f6",
           "background_gradient": "",
-          "text": "#2C2420",
-          "button": "#5C4A35",
-          "button_label": "#FEFCFA",
-          "secondary_button_label": "#5C4A35",
-          "shadow": "#2C2420"
+          "text": "#0b444b",
+          "button": "#cf5627",
+          "button_label": "#fdfbf7",
+          "secondary_button_label": "#2e2a39",
+          "shadow": "#2e2a39"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#EDE4D8",
+          "background": "#cf5627",
           "background_gradient": "",
-          "text": "#2C2420",
-          "button": "#5C4A35",
-          "button_label": "#FEFCFA",
-          "secondary_button_label": "#5C4A35",
-          "shadow": "#2C2420"
+          "text": "#87e3ed",
+          "button": "#2e2a39",
+          "button_label": "#87e3ed",
+          "secondary_button_label": "#2e2a39",
+          "shadow": "#2e2a39"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#2C2420",
+          "background": "#2c2420",
           "background_gradient": "",
-          "text": "#F9F6F2",
-          "button": "#C4A265",
-          "button_label": "#2C2420",
-          "secondary_button_label": "#F9F6F2",
-          "shadow": "#2C2420"
+          "text": "#fdfbf7",
+          "button": "#fdfbf7",
+          "button_label": "#2e2a39",
+          "secondary_button_label": "#fdfbf7",
+          "shadow": "#2e2a39"
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "#5C4A35",
+          "background": "#faf9f6",
           "background_gradient": "",
-          "text": "#FEFCFA",
-          "button": "#C4A265",
-          "button_label": "#2C2420",
-          "secondary_button_label": "#FEFCFA",
-          "shadow": "#2C2420"
+          "text": "#cf5627",
+          "button": "#87e3ed",
+          "button_label": "#87e3ed",
+          "secondary_button_label": "#fdfbf7",
+          "shadow": "#2e2a39"
+        }
+      },
+      "scheme-c46de919-a5fb-4ae7-ba57-9c5057b25184": {
+        "settings": {
+          "background": "#87e3ed",
+          "background_gradient": "",
+          "text": "#cf5627",
+          "button": "#cf5627",
+          "button_label": "#faf9f6",
+          "secondary_button_label": "#faf9f6",
+          "shadow": "#2e2a39"
         }
       }
     }
