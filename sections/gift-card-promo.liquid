@@ -18,10 +18,7 @@
       {%- endif -%}
     </div>
   </div>
-  <div class="gift-promo__visual" aria-hidden="true"
-    {%- if section.settings.bg_image != blank -%}
-      style="background-image: url('{{ section.settings.bg_image | image_url: width: 1200 }}'); background-size: cover; background-position: center; border-radius: var(--r-lg);"
-    {%- endif -%}>
+  <div class="gift-promo__visual" aria-hidden="true"{% if section.settings.card_bg_image != blank %} style="background-image:url('{{ section.settings.card_bg_image | image_url: width: 1200 }}');background-size:cover;background-position:center;"{% endif %}>
     <div class="gift-card-mock">
       <div class="gift-card-mock__logo">
         <em>{{ section.settings.card_name | default: shop.name }}</em>
@@ -103,9 +100,13 @@
     },
     {
       "type": "image_picker",
-      "id": "bg_image",
+      "id": "card_bg_image",
       "label": "Background image",
-      "info": "Sets the background behind the animated gift card"
+      "info": "Replaces the dark background behind the animated gift card"
+    },
+    {
+      "type": "header",
+      "content": "Custom denomination button"
     },
     {
       "type": "checkbox",
@@ -118,12 +119,6 @@
       "id": "custom_denom_label",
       "label": "Custom button label",
       "default": "Custom"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Colour scheme",
-      "default": "scheme-1"
     },
     {
       "type": "header",
@@ -148,6 +143,12 @@
       "step": 4,
       "unit": "px",
       "default": 60
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
     }
   ],
   "presets": [
