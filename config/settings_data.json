@@ -35,7 +35,7 @@
           "menu": "lumiere-menu",
           "cta_text": "Book Now",
           "cta_url": "shopify://pages/book-with-us",
-          "cta_bg": "#5c4a35",
+          "cta_bg": "#cf5627",
           "cta_color": "#fefcfa",
           "show_search": true,
           "show_announcement": true,
