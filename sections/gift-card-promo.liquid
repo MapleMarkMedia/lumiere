@@ -24,8 +24,8 @@
         <em>{{ section.settings.card_name | default: shop.name }}</em>
       </div>
       <div class="gift-card-mock__value" id="GiftCardValue">{{ section.settings.denom_2 | default: '100' | prepend: '$' }}</div>
-      <div class="gift-card-mock__label">Gift Card &middot; Salon &amp; Spa</div>
-      <div class="gift-card-mock__num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4821</div>
+      <div class="gift-card-mock__label">{{ section.settings.card_label | default: 'Gift Card · Salon & Spa' }}</div>
+      <div class="gift-card-mock__num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {{ section.settings.card_last4 | default: '4821' }}</div>
     </div>
   </div>
 </section>
@@ -90,18 +90,33 @@
       "label": "Button link"
     },
     {
-      "type": "text",
-      "id": "card_name",
-      "label": "Name on card"
+      "type": "header",
+      "content": "Animated card"
     },
     {
-      "type": "header",
-      "content": "Card background"
+      "type": "text",
+      "id": "card_name",
+      "label": "Brand name on card",
+      "info": "Defaults to your shop name"
+    },
+    {
+      "type": "text",
+      "id": "card_label",
+      "label": "Card label text",
+      "default": "Gift Card · Salon & Spa",
+      "info": "The line below the card value (e.g. \"Gift Card · Salon & Spa\")"
+    },
+    {
+      "type": "text",
+      "id": "card_last4",
+      "label": "Card number last 4 digits",
+      "default": "4821",
+      "info": "Display only — shown at the bottom of the card"
     },
     {
       "type": "image_picker",
       "id": "card_bg_image",
-      "label": "Background image",
+      "label": "Card panel background image",
       "info": "Replaces the dark background behind the animated gift card"
     },
     {
