@@ -6,7 +6,7 @@
         <a href="{{ routes.root_url }}" class="site-footer__logo">
           {%- if section.settings.logo != blank -%}
             {%- assign footer_logo_src = section.settings.logo | image_url: width: 240 -%}
-            <img src="{{ footer_logo_src }}" alt="{{ shop.name | escape }}" loading="lazy" width="160" height="auto" style="filter:brightness(0) invert(1);opacity:.8;">
+            <img src="{{ footer_logo_src }}" alt="{{ shop.name | escape }}" loading="lazy" width="160" height="auto" {%- if section.settings.logo_invert -%}style="filter:brightness(0) invert(1);"{%- endif -%}>
           {%- else -%}
             {{ shop.name }}
           {%- endif -%}
@@ -77,7 +77,7 @@
       <p class="site-footer__copy">
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}.
         {%- if section.settings.copyright_text != blank %} {{ section.settings.copyright_text }}{%- endif -%}
-        &nbsp;&middot;&nbsp; Built by <a href="https://maplesolutions.info" target="_blank" rel="noopener" style="color:#000000 !important;text-decoration:underline;opacity:0.7;">MapleSolutions</a>
+        &nbsp;&middot;&nbsp; Built by <a href="https://maplesolutions.info" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;opacity:0.7;">MapleSolutions</a>
       </p>
       <div class="site-footer__payment">
         {{ shop.enabled_payment_types | payment_type_svg_tag: class: 'payment-icon' }}
@@ -85,6 +85,16 @@
     </div>
   </div>
 </footer>
+
+<style>
+  .site-footer,
+  .site-footer a,
+  .site-footer__col-title,
+  .site-footer__tagline,
+  .site-footer__copy,
+  .site-footer__bottom,
+  .social-link { color: #2C2420 !important; }
+</style>
 
 {% schema %}
 {
@@ -98,6 +108,13 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Footer logo (optional, uses shop name if blank)"
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_invert",
+      "label": "Invert logo to white",
+      "default": false,
+      "info": "Enable if your logo is dark and needs to show on a dark background"
     },
     {
       "type": "text",

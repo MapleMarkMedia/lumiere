@@ -11,14 +11,17 @@
             <a href="{{ section.settings.btn_url }}" class="denom-btn">{{ section.settings[key] | prepend: '$' }}</a>
           {%- endif -%}
         {%- endfor -%}
-        <a href="{{ section.settings.btn_url }}" class="denom-btn">Custom</a>
+        {%- if section.settings.show_custom_denom -%}<a href="{{ section.settings.btn_url }}" class="denom-btn">{{ section.settings.custom_denom_label | default: "Custom" }}</a>{%- endif -%}
       </div>
       {%- if section.settings.btn_text != blank -%}
         <a href="{{ section.settings.btn_url }}" class="btn btn--primary">{{ section.settings.btn_text }} &rarr;</a>
       {%- endif -%}
     </div>
   </div>
-  <div class="gift-promo__visual" aria-hidden="true">
+  <div class="gift-promo__visual" aria-hidden="true"
+    {%- if section.settings.bg_image != blank -%}
+      style="background-image: url('{{ section.settings.bg_image | image_url: width: 1200 }}'); background-size: cover; background-position: center; border-radius: var(--r-lg);"
+    {%- endif -%}>
     <div class="gift-card-mock">
       <div class="gift-card-mock__logo">
         <em>{{ section.settings.card_name | default: shop.name }}</em>
@@ -93,6 +96,28 @@
       "type": "text",
       "id": "card_name",
       "label": "Name on card"
+    },
+    {
+      "type": "header",
+      "content": "Card background"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image",
+      "info": "Sets the background behind the animated gift card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_custom_denom",
+      "label": "Show \"Custom\" amount button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "custom_denom_label",
+      "label": "Custom button label",
+      "default": "Custom"
     },
     {
       "type": "color_scheme",
