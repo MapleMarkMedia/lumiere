@@ -167,6 +167,9 @@
                   </script>
                 {%- endif -%}
 
+              {%- when '@app' -%}
+                {% render block %}
+
             {%- endcase -%}
           {%- endfor -%}
 
@@ -344,7 +347,8 @@
           "label": "Tab content"
         }
       ]
-    }
+    },
+    { "type": "@app" }
   ],
   "presets": [
     {
