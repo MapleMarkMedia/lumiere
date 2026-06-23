@@ -1,4 +1,4 @@
-<div class="marquee-bar color-{{ section.settings.color_scheme }}" aria-hidden="true">
+<div class="marquee-bar" aria-hidden="true">
   <div class="marquee-track">
     {%- assign items = section.settings.items | split: '||' -%}
     {%- for n in (1..4) -%}
@@ -15,48 +15,8 @@
   "tag": "section",
   "class": "section-marquee",
   "settings": [
-    {
-      "type": "textarea",
-      "id": "items",
-      "label": "Items (separated by ||)",
-      "default": "Your marquee text here || Add your key selling points || Separate items with double pipes"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Colour scheme",
-      "default": "scheme-1"
-    },
-    {
-      "type": "header",
-      "content": "Section Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    }
+    { "type": "textarea", "id": "items", "label": "Items (separated by ||)", "default": "Certified Estheticians || 100% Natural Products || Private Treatment Rooms || Award-Winning Spa || Flexible Booking || Gift Cards Available || Loyalty Rewards" }
   ],
-  "presets": [
-    {
-      "name": "Marquee Bar",
-      "category": "Promotional"
-    }
-  ]
+  "presets": [{ "name": "Marquee Bar" }]
 }
 {% endschema %}

@@ -1,4 +1,4 @@
-<section class="icon-columns section-pad color-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+<section class="icon-columns section-pad" style="background:{{ section.settings.bg_color }}">
   <div class="container">
     {%- if section.settings.heading != blank -%}
       <div class="section-header section-header--center reveal" style="margin-bottom:2.5rem;">
@@ -52,118 +52,30 @@
   "tag": "section",
   "class": "section-icon-columns",
   "max_blocks": 6,
-  "blocks": [
-    {
-      "type": "column",
-      "name": "Column",
-      "settings": [
-        {
-          "type": "text",
-          "id": "icon",
-          "label": "Icon (emoji)",
-          "default": "🌿"
-        },
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "Heading"
-        },
-        {
-          "type": "textarea",
-          "id": "text",
-          "label": "Text"
-        },
-        {
-          "type": "text",
-          "id": "link_text",
-          "label": "Link text"
-        },
-        {
-          "type": "url",
-          "id": "link_url",
-          "label": "Link URL"
-        }
-      ]
-    }
-  ],
+  "blocks": [{
+    "type": "column",
+    "name": "Column",
+    "settings": [
+      { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🌿" },
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "text", "id": "link_text", "label": "Link text" },
+      { "type": "url", "id": "link_url", "label": "Link URL" }
+    ]
+  }],
   "settings": [
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading"
-    },
-    {
-      "type": "textarea",
-      "id": "subheading",
-      "label": "Subheading"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Colour scheme",
-      "default": "scheme-1"
-    },
-    {
-      "type": "header",
-      "content": "Section Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    }
+    { "type": "color", "id": "bg_color", "label": "Background colour", "default": "#F5EFE6" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" }
   ],
-  "presets": [
-    {
-      "name": "Icon Columns",
-      "blocks": [
-        {
-          "type": "column",
-          "settings": {
-            "icon": "🌸",
-            "heading": "Personalized Care",
-            "text": "Every visit begins with a conversation about how you're feeling today."
-          }
-        },
-        {
-          "type": "column",
-          "settings": {
-            "icon": "🍃",
-            "heading": "Clean Ingredients",
-            "text": "Certified organic and cruelty-free products in every treatment."
-          }
-        },
-        {
-          "type": "column",
-          "settings": {
-            "icon": "🔔",
-            "heading": "No Rush, Ever",
-            "text": "We never double-book or rush transitions. Your time is completely yours."
-          }
-        }
-      ],
-      "category": "Text"
-    }
-  ]
+  "presets": [{
+    "name": "Icon Columns",
+    "blocks": [
+      { "type": "column", "settings": { "icon": "🌸", "heading": "Personalized Care", "text": "Every visit begins with a conversation about how you're feeling today." } },
+      { "type": "column", "settings": { "icon": "🍃", "heading": "Clean Ingredients", "text": "Certified organic and cruelty-free products in every treatment." } },
+      { "type": "column", "settings": { "icon": "🔔", "heading": "No Rush, Ever", "text": "We never double-book or rush transitions. Your time is completely yours." } }
+    ]
+  }]
 }
 {% endschema %}

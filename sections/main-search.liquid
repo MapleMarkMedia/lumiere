@@ -1,4 +1,4 @@
-<section class="search-results section-pad" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+<section class="search-results section-pad">
   <div class="container">
     <div style="text-align:center;margin-bottom:2.5rem;">
       <h1 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--earth);">
@@ -42,33 +42,5 @@
 </section>
 
 {% schema %}
-{
-  "name": "Search Results",
-  "settings": [
-    {
-      "type": "header",
-      "content": "Section Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    }
-  ]
-}
+{ "name": "Search Results", "settings": [] }
 {% endschema %}

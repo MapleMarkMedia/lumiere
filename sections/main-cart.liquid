@@ -1,4 +1,4 @@
-<section class="cart-page section-pad" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+<section class="cart-page section-pad">
   <div class="container">
     <h1 class="cart-page__title">Your Bag</h1>
     {%- if cart.item_count > 0 -%}
@@ -50,39 +50,5 @@
   </div>
 </section>
 {% schema %}
-{
-  "name": "Cart",
-  "settings": [
-    {
-      "type": "checkbox",
-      "id": "show_vendor",
-      "label": "Show vendor",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "Section Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    }
-  ]
-}
+{ "name": "Cart", "settings": [{ "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true }] }
 {% endschema %}

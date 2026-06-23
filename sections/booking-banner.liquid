@@ -1,4 +1,4 @@
-<section class="booking-banner color-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+<section class="booking-banner">
   <div class="booking-banner__inner">
     {%- if section.settings.eyebrow != blank -%}<p class="eyebrow eyebrow--light">{{ section.settings.eyebrow }}</p>{%- endif -%}
     <h2 class="booking-banner__heading reveal">{{ section.settings.heading }}</h2>
@@ -15,71 +15,12 @@
   "tag": "section",
   "class": "section-booking-banner",
   "settings": [
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "Shop Now"
-    },
-    {
-      "type": "textarea",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Section subheading or tagline"
-    },
-    {
-      "type": "textarea",
-      "id": "subtext",
-      "label": "Subtext",
-      "default": "Add a policy or info note here"
-    },
-    {
-      "type": "text",
-      "id": "btn_text",
-      "label": "Button text",
-      "default": "Book Now"
-    },
-    {
-      "type": "url",
-      "id": "btn_url",
-      "label": "Button link"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Colour scheme",
-      "default": "scheme-3"
-    },
-    {
-      "type": "header",
-      "content": "Section Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reserve Your Moment" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Reserve your moment of stillness" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Cancellations are free up to 24 hours before your appointment." },
+    { "type": "text", "id": "btn_text", "label": "Button text", "default": "Book Now" },
+    { "type": "url", "id": "btn_url", "label": "Button link" }
   ],
-  "presets": [
-    {
-      "name": "Booking Banner",
-      "category": "Promotional"
-    }
-  ]
+  "presets": [{ "name": "Booking Banner" }]
 }
 {% endschema %}
