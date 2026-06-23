@@ -1,0 +1,29 @@
+---
+layout: theme
+---
+<section class="section-pad">
+  <div class="container container--narrow">
+    <h1 class="page-content__title">My Account</h1>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;">
+      <div style="background:var(--white);border:1px solid var(--linen);border-radius:var(--r-lg);padding:2rem;">
+        <h2 style="font-family:var(--serif);font-size:1.3rem;color:var(--earth);font-weight:400;margin-bottom:1rem;">Order History</h2>
+        {%- if customer.orders.size == 0 -%}
+          <p style="font-size:.85rem;color:var(--bark);">You haven't placed any orders yet.</p>
+          <a href="{{ routes.collections_url }}" class="btn btn--ghost btn--sm" style="margin-top:1rem;">Shop Now</a>
+        {%- else -%}
+          {%- for order in customer.orders -%}
+            <div style="padding:.75rem 0;border-bottom:1px solid var(--linen);font-size:.85rem;color:var(--bark);">
+              <strong style="color:var(--earth);">{{ order.name }}</strong> &mdash; {{ order.created_at | date: "%B %d, %Y" }} &mdash; {{ order.total_price | money }}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      <div style="background:var(--white);border:1px solid var(--linen);border-radius:var(--r-lg);padding:2rem;">
+        <h2 style="font-family:var(--serif);font-size:1.3rem;color:var(--earth);font-weight:400;margin-bottom:1rem;">Account Details</h2>
+        <p style="font-size:.85rem;color:var(--bark);margin-bottom:.4rem;"><strong style="color:var(--earth);">{{ customer.first_name }} {{ customer.last_name }}</strong></p>
+        <p style="font-size:.85rem;color:var(--bark);margin-bottom:1.5rem;">{{ customer.email }}</p>
+        <a href="{{ routes.account_logout_url }}" class="btn btn--ghost btn--sm">Sign Out</a>
+      </div>
+    </div>
+  </div>
+</section>

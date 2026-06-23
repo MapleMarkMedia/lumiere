@@ -1,0 +1,26 @@
+<section class="booking-banner">
+  <div class="booking-banner__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow eyebrow--light">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="booking-banner__heading reveal">{{ section.settings.heading }}</h2>
+    {%- if section.settings.subtext != blank -%}<p class="booking-banner__sub reveal">{{ section.settings.subtext }}</p>{%- endif -%}
+    {%- if section.settings.btn_text != blank -%}
+      <a href="{{ section.settings.btn_url }}" class="btn btn--gold reveal">{{ section.settings.btn_text }} &rarr;</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Booking Banner",
+  "tag": "section",
+  "class": "section-booking-banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reserve Your Moment" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Reserve your moment of stillness" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Cancellations are free up to 24 hours before your appointment." },
+    { "type": "text", "id": "btn_text", "label": "Button text", "default": "Book Now" },
+    { "type": "url", "id": "btn_url", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Booking Banner" }]
+}
+{% endschema %}

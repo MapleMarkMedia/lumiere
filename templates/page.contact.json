@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "eyebrow": "Get in Touch",
+        "heading": "We'd love to hear from you",
+        "subheading": "Whether you have a question about bookings, treatments, or anything else — our team is happy to help."
+      }
+    }
+  },
+  "order": ["main", "contact-form"]
+}

@@ -1,0 +1,75 @@
+<section class="hero-banner hero-banner--{{ section.settings.layout }}" aria-label="Hero">
+  <div class="hero-banner__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1 class="hero-banner__heading">{{ section.settings.heading | newline_to_br }}</h1>
+    {%- if section.settings.subheading != blank -%}
+      <p class="hero-banner__sub">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+    <div class="hero-banner__ctas">
+      {%- if section.settings.btn1_text != blank -%}
+        <a href="{{ section.settings.btn1_url }}" class="btn btn--primary">
+          {{ section.settings.btn1_text }}
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      {%- endif -%}
+      {%- if section.settings.btn2_text != blank -%}
+        <a href="{{ section.settings.btn2_url }}" class="btn btn--ghost">{{ section.settings.btn2_text }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="hero-banner__media">
+    {%- if section.settings.image != blank -%}
+      {%- assign hero_src = section.settings.image | image_url: width: 1400 -%}
+      <img
+        class="hero-banner__img"
+        src="{{ hero_src }}"
+        alt="{{ section.settings.image.alt | escape }}"
+        loading="eager"
+        fetchpriority="high"
+        width="{{ section.settings.image.width | default: 800 }}"
+        height="{{ section.settings.image.height | default: 600 }}"
+      >
+    {%- else -%}
+      <div class="hero-banner__placeholder">{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.show_float_card -%}
+      <div class="hero-float-card" aria-hidden="true">
+        <div class="hero-float-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="hero-float-card__rating">{{ section.settings.rating_line }}</p>
+        <blockquote class="hero-float-card__quote">{{ section.settings.rating_quote }}</blockquote>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "options": [{"value":"split","label":"Split (content left, image right)"},{"value":"overlay","label":"Full-width with overlay"}], "default": "split" },
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Waterloo's Premier Wellness Sanctuary" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Where skin breathes,\n& souls rest." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Step into a world of unhurried rituals, expert touch, and pure botanical care. Every treatment is a quiet ceremony — crafted just for you." },
+    { "type": "header", "content": "Primary Button" },
+    { "type": "text", "id": "btn1_text", "label": "Text", "default": "Book a Treatment" },
+    { "type": "url", "id": "btn1_url", "label": "Link" },
+    { "type": "header", "content": "Secondary Button" },
+    { "type": "text", "id": "btn2_text", "label": "Text", "default": "Explore Services" },
+    { "type": "url", "id": "btn2_url", "label": "Link" },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "header", "content": "Floating Review Card" },
+    { "type": "checkbox", "id": "show_float_card", "label": "Show review card", "default": true },
+    { "type": "text", "id": "rating_line", "label": "Rating line", "default": "4.9 \u00b7 820 verified reviews" },
+    { "type": "text", "id": "rating_quote", "label": "Quote", "default": "\"The most peaceful two hours of my year.\"" }
+  ],
+  "presets": [{ "name": "Hero Banner" }]
+}
+{% endschema %}

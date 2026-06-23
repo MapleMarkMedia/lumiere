@@ -1,0 +1,10 @@
+<article class="page-content section-pad">
+  <div class="container container--narrow">
+    <h1 class="page-content__title">{{ page.title | escape }}</h1>
+    <div class="page-content__body rte">{{ page.content }}</div>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Page Content", "settings": [] }
+{% endschema %}

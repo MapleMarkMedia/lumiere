@@ -1,0 +1,22 @@
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    {%- assign items = section.settings.items | split: '||' -%}
+    {%- for n in (1..4) -%}
+      {%- for item in items -%}
+        <span class="marquee-item">{{ item | strip }}<span class="marquee-gem"> ✦</span></span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee Bar",
+  "tag": "section",
+  "class": "section-marquee",
+  "settings": [
+    { "type": "textarea", "id": "items", "label": "Items (separated by ||)", "default": "Certified Estheticians || 100% Natural Products || Private Treatment Rooms || Award-Winning Spa || Flexible Booking || Gift Cards Available || Loyalty Rewards" }
+  ],
+  "presets": [{ "name": "Marquee Bar" }]
+}
+{% endschema %}

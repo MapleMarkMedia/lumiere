@@ -1,0 +1,81 @@
+<section class="icon-columns section-pad" style="background:{{ section.settings.bg_color }}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header section-header--center reveal" style="margin-bottom:2.5rem;">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="section-sub" style="margin-left:auto;margin-right:auto;">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- assign col_count = section.blocks.size | at_most: 4 | at_least: 1 -%}
+    <div class="icon-columns__grid icon-columns__grid--{{ col_count }}-col">
+      {%- for block in section.blocks -%}
+        <div class="icon-column reveal delay-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}
+            <div class="icon-column__icon" aria-hidden="true">{{ block.settings.icon }}</div>
+          {%- endif -%}
+          {%- if block.settings.heading != blank -%}
+            <h3 class="icon-column__heading">{{ block.settings.heading }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="icon-column__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+          {%- if block.settings.link_text != blank -%}
+            <a href="{{ block.settings.link_url }}" class="icon-column__link">{{ block.settings.link_text }}</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+.icon-columns__grid{display:grid;gap:1.5rem;max-width:var(--max);margin:0 auto}
+.icon-columns__grid--1-col{grid-template-columns:1fr}
+.icon-columns__grid--2-col{grid-template-columns:repeat(2,1fr)}
+.icon-columns__grid--3-col{grid-template-columns:repeat(3,1fr)}
+.icon-columns__grid--4-col{grid-template-columns:repeat(4,1fr)}
+.icon-column{text-align:center;padding:2rem 1.5rem;background:var(--white);border-radius:var(--r-lg);border:1px solid var(--linen);transition:all .4s var(--ease)}
+.icon-column:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(92,74,53,.08)}
+.icon-column__icon{font-size:2.2rem;margin-bottom:1.1rem}
+.icon-column__heading{font-family:var(--serif);font-size:1.2rem;color:var(--earth);font-weight:400;margin-bottom:.6rem}
+.icon-column__text{font-size:.82rem;color:var(--bark);line-height:1.8}
+.icon-column__link{display:inline-block;margin-top:.85rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--earth);border-bottom:1px solid var(--stone);padding-bottom:2px;transition:color .3s,border-color .3s}
+.icon-column__link:hover{color:var(--gold);border-color:var(--gold)}
+@media(max-width:900px){.icon-columns__grid--3-col,.icon-columns__grid--4-col{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.icon-columns__grid--2-col,.icon-columns__grid--3-col,.icon-columns__grid--4-col{grid-template-columns:1fr}}
+</style>
+
+{% schema %}
+{
+  "name": "Icon Columns",
+  "tag": "section",
+  "class": "section-icon-columns",
+  "max_blocks": 6,
+  "blocks": [{
+    "type": "column",
+    "name": "Column",
+    "settings": [
+      { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🌿" },
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "text", "id": "link_text", "label": "Link text" },
+      { "type": "url", "id": "link_url", "label": "Link URL" }
+    ]
+  }],
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background colour", "default": "#F5EFE6" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" }
+  ],
+  "presets": [{
+    "name": "Icon Columns",
+    "blocks": [
+      { "type": "column", "settings": { "icon": "🌸", "heading": "Personalized Care", "text": "Every visit begins with a conversation about how you're feeling today." } },
+      { "type": "column", "settings": { "icon": "🍃", "heading": "Clean Ingredients", "text": "Certified organic and cruelty-free products in every treatment." } },
+      { "type": "column", "settings": { "icon": "🔔", "heading": "No Rush, Ever", "text": "We never double-book or rush transitions. Your time is completely yours." } }
+    ]
+  }]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+{
+  "general": {
+    "search": {
+      "search": "Search",
+      "placeholder": "Search treatments & products...",
+      "no_results": "No results for \"{{ terms }}\"",
+      "results_with_count": {
+        "one": "{{ count }} result for \"{{ terms }}\"",
+        "other": "{{ count }} results for \"{{ terms }}\""
+      }
+    },
+    "pagination": {
+      "next": "Next",
+      "previous": "Previous",
+      "current_page": "Page {{ page }} of {{ total }}"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Bag",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "vendor": "Brand",
+      "view_full_details": "View Full Details"
+    },
+    "general": {
+      "from_price_html": "From {{ price }}"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Bag",
+      "empty": "Your bag is beautifully empty.",
+      "continue_browsing_html": "Continue browsing <a href=\"/\">here</a>.",
+      "update": "Update",
+      "checkout": "Checkout",
+      "subtotal": "Subtotal",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes and shipping calculated at checkout",
+      "add": "Add",
+      "added": "Added",
+      "item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "items_with_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "close": "Close",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "open_cart": "Open cart",
+    "number_of_items_in_cart": {
+      "zero": "Cart is empty",
+      "one": "{{ count }} item in cart",
+      "other": "{{ count }} items in cart"
+    },
+    "previous": "Previous",
+    "next": "Next"
+  }
+}

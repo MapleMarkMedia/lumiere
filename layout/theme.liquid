@@ -1,0 +1,85 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- comment -%}
+    Font loading: use Shopify font_face when a valid font drop is selected (font.family will be non-blank),
+    otherwise fall back to Google Fonts CDN so the theme never renders without typography.
+  {%- endcomment -%}
+  {%- if settings.font_heading.family -%}
+    <style>{{ settings.font_heading | font_face: font_display: 'swap' }}</style>
+  {%- else -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  {%- endif -%}
+  {%- if settings.font_body.family -%}
+    <style>{{ settings.font_body | font_face: font_display: 'swap' }}</style>
+  {%- else -%}
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  {%- endif -%}
+
+  {%- if settings.favicon != blank -%}
+    {%- assign fav_url = settings.favicon | image_url: width: 32 -%}
+    <link rel="icon" type="image/png" href="{{ fav_url }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  {{ content_for_header }}
+
+  {{ 'lumiere.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    :root {
+      --earth:   {{ settings.color_primary | default: '#5C4A35' }};
+      --gold:    {{ settings.color_accent | default: '#C4A265' }};
+      --mist:    {{ settings.color_background | default: '#F9F6F2' }};
+      --deep:    {{ settings.color_text | default: '#2C2420' }};
+      --btn-bg:  {{ settings.button_primary_bg | default: '#5C4A35' }};
+      --btn-txt: {{ settings.button_primary_text | default: '#FEFCFA' }};
+      --btn-r:   {{ settings.button_border_radius | default: 40 }}px;
+      {%- if settings.font_heading.family -%}
+      --serif:   {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families | default: 'Georgia, serif' }};
+      {%- endif -%}
+      {%- if settings.font_body.family -%}
+      --sans:    {{ settings.font_body.family }}, {{ settings.font_body.fallback_families | default: 'sans-serif' }};
+      {%- endif -%}
+    }
+    .btn--primary, .btn-primary { background: var(--btn-bg); color: var(--btn-txt); border-radius: var(--btn-r); }
+    .btn--ghost, .btn-ghost, .btn--nav { border-radius: var(--btn-r); }
+    {%- unless settings.show_announcement %}.announcement-bar { display: none; }{%- endunless -%}
+    {%- if settings.custom_css != blank %}{{ settings.custom_css }}{%- endif -%}
+  </style>
+</head>
+
+<body class="template-{{ template.name }}">
+  <a class="skip-to-content" href="#MainContent">Skip to content</a>
+
+  {%- section 'header' -%}
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {%- section 'footer' -%}
+  {%- render 'cart-drawer' -%}
+
+  <div id="LumiereOverlay" class="site-overlay" aria-hidden="true"></div>
+  <div id="LumiereToast" class="toast" role="status" aria-live="polite"></div>
+
+  {{ 'lumiere.js' | asset_url | script_tag }}
+</body>
+</html>

@@ -1,0 +1,81 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money_without_trailing_zeros, currency: gift_card.currency }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  {{ 'lumiere.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root {
+      --earth: #5C4A35; --gold: #C4A265; --mist: #F9F6F2; --deep: #2C2420;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', sans-serif;
+    }
+    body { font-family: var(--sans); background: var(--mist); color: var(--deep); margin: 0; padding: 2rem 1rem; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .gift-card { max-width: 480px; width: 100%; text-align: center; }
+    .gift-card__logo { margin-bottom: 2rem; }
+    .gift-card__logo a { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; color: var(--earth); text-decoration: none; }
+    .gift-card__card { background: var(--earth); color: #fff; border-radius: 16px; padding: 2.5rem; margin: 1.5rem 0; position: relative; overflow: hidden; }
+    .gift-card__card::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='400' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='360' cy='20' r='140' fill='rgba(255,255,255,0.04)'/%3E%3Ccircle cx='40' cy='180' r='100' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E") no-repeat center/cover; }
+    .gift-card__amount { font-family: var(--serif); font-size: 3rem; font-weight: 300; position: relative; }
+    .gift-card__balance { font-size: 0.8rem; letter-spacing: .1em; opacity: .75; margin-top: .4rem; position: relative; }
+    .gift-card__code-wrapper { margin: 1.5rem 0; }
+    .gift-card__code { font-size: 1.2rem; letter-spacing: .2em; padding: 1rem 1.5rem; background: var(--mist); border: 1px solid rgba(92,74,53,.2); border-radius: 8px; display: inline-block; font-family: monospace; color: var(--earth); user-select: all; }
+    .gift-card__qr { margin: 1.5rem auto; }
+    .gift-card__instructions { font-size: .85rem; color: var(--earth); opacity: .8; margin-bottom: 1.5rem; }
+    .gift-card__actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.75rem; border-radius: 40px; font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: none; transition: all .3s; }
+    .btn--primary { background: var(--earth); color: #fff; }
+    .btn--primary:hover { background: #8B7355; }
+    .btn--ghost { background: transparent; color: var(--earth); border: 1px solid rgba(92,74,53,.3); }
+    .btn--ghost:hover { background: rgba(92,74,53,.05); }
+    @media print { .gift-card__actions { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="gift-card">
+
+    <div class="gift-card__logo">
+      <a href="{{ shop.url }}">{{ shop.name }}</a>
+    </div>
+
+    <div class="gift-card__card">
+      <div class="gift-card__amount">
+        {%- if gift_card.balance != gift_card.initial_value -%}
+          <p class="gift-card__balance">{{ 'gift_cards.issued.remaining_html' | t: balance: gift_card.balance | money }}</p>
+        {%- endif -%}
+        {{ gift_card.initial_value | money_without_trailing_zeros: gift_card.currency }}
+      </div>
+    </div>
+
+    <div class="gift-card__code-wrapper">
+      <p class="gift-card__instructions">{{ 'gift_cards.issued.redeem_html' | t: shop_name: shop.name }}</p>
+      <div class="gift-card__code">
+        <span>{{ gift_card.code | format_code }}</span>
+      </div>
+    </div>
+
+    {%- if gift_card.expired and gift_card.enabled -%}
+      <p>{{ 'gift_cards.issued.expired' | t: expiry: gift_card.expires_on | date: format: 'basic' }}</p>
+    {%- endif -%}
+
+    {%- if gift_card.enabled == false -%}
+      <p>{{ 'gift_cards.issued.disabled' | t }}</p>
+    {%- endif -%}
+
+    <div class="gift-card__qr">
+      {{ gift_card.qr_identifier | qr_code: 160 }}
+    </div>
+
+    <div class="gift-card__actions">
+      <a href="{{ shop.url }}" class="btn btn--primary">{{ 'gift_cards.issued.shop_link' | t }}</a>
+      <button class="btn btn--ghost" onclick="window.print()">{{ 'gift_cards.issued.print' | t }}</button>
+    </div>
+
+  </div>
+</body>
+</html>

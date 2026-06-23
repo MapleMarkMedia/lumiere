@@ -1,0 +1,21 @@
+{
+  "current": {
+    "logo_width": 160,
+    "color_primary": "#5C4A35",
+    "color_accent": "#C4A265",
+    "color_background": "#F9F6F2",
+    "color_text": "#2C2420",
+    "button_primary_bg": "#5C4A35",
+    "button_primary_text": "#FEFCFA",
+    "button_border_radius": 40,
+    "card_show_vendor": true,
+    "card_quick_add": false,
+    "cart_type": "drawer",
+    "show_announcement": true,
+    "announcement_text": "Free shipping on orders over $75 \u00b7 Use code LUMIERE10 for 10% off your first visit",
+    "announcement_bg": "#5C4A35",
+    "announcement_color": "#EDE4D8",
+    "font_heading": "work_sans_n4",
+    "font_body": "work_sans_n4"
+  }
+}

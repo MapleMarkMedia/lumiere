@@ -1,0 +1,140 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign product_form_id = 'product-form-' | append: section.id -%}
+
+<section class="product-page" aria-label="{{ product.title | escape }}">
+  <div class="container">
+    <div class="product-page__layout">
+
+      <div class="product-page__gallery">
+        {%- if product.media.size > 0 -%}
+          <div class="product-gallery">
+            <div class="product-gallery__main">
+              {%- for media in product.media -%}
+                {%- assign media_src = media | image_url: width: 1000 -%}
+                <div class="product-gallery__item{% if forloop.first %} product-gallery__item--active{% endif %}" data-media-id="{{ media.id }}">
+                  <img
+                    class="product-gallery__img"
+                    src="{{ media_src }}"
+                    alt="{{ media.alt | escape }}"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    width="{{ media.width }}"
+                    height="{{ media.height }}"
+                  >
+                </div>
+              {%- endfor -%}
+            </div>
+            {%- if product.media.size > 1 -%}
+              <div class="product-gallery__thumbs">
+                {%- for media in product.media -%}
+                  {%- assign thumb_src = media | image_url: width: 160 -%}
+                  <button class="product-gallery__thumb{% if forloop.first %} product-gallery__thumb--active{% endif %}" data-target="{{ media.id }}" aria-label="View image {{ forloop.index }}">
+                    <img src="{{ thumb_src }}" alt="{{ media.alt | escape }}" loading="lazy" width="80" height="80">
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="product-gallery__placeholder">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-page__info{% if section.settings.sticky_info %} product-page__info--sticky{% endif %}">
+        {%- if section.settings.show_vendor and product.vendor != blank -%}
+          <p class="product-page__vendor">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h1 class="product-page__title">{{ product.title | escape }}</h1>
+
+        <div class="product-page__price" id="price-{{ section.id }}">
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="price price--sale">{{ current_variant.price | money }}</span>
+            <span class="price price--compare">{{ current_variant.compare_at_price | money }}</span>
+          {%- else -%}
+            <span class="price">{{ current_variant.price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product-page__desc rte">{{ product.description }}</div>
+        {%- endif -%}
+
+        {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" id="ProductVariantId-{{ section.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-form__variants">
+              {%- for option in product.options_with_values -%}
+                <div class="variant-group">
+                  <label class="variant-group__label">{{ option.name }}</label>
+                  <div class="variant-group__options">
+                    {%- for value in option.values -%}
+                      {%- assign opt_id = 'Option-' | append: section.id | append: '-' | append: forloop.parentloop.index | append: '-' | append: forloop.index -%}
+                      <input type="radio"
+                        class="variant-radio sr-only"
+                        name="{{ option.name }}"
+                        value="{{ value | escape }}"
+                        id="{{ opt_id }}"
+                        {% if option.selected_value == value %}checked{% endif %}
+                        form="{{ product_form_id }}">
+                      <label class="variant-option" for="{{ opt_id }}">{{ value }}</label>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          {%- if section.settings.show_quantity -%}
+            <div class="product-form__qty">
+              <label class="product-form__qty-label" for="Qty-{{ section.id }}">Quantity</label>
+              <div class="qty-selector">
+                <button type="button" class="qty-btn qty-btn--minus" aria-label="Decrease">&#8722;</button>
+                <input type="number" id="Qty-{{ section.id }}" name="quantity" value="1" min="1" class="qty-input" aria-label="Quantity">
+                <button type="button" class="qty-btn qty-btn--plus" aria-label="Increase">+</button>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="product-form__buttons">
+            <button type="submit" name="add" class="btn btn--primary btn--full product-form__submit"
+              {% if current_variant.available == false %}disabled{% endif %}>
+              {%- if current_variant.available -%}Add to Bag{%- else -%}Sold Out{%- endif -%}
+            </button>
+          </div>
+        {%- endform -%}
+
+        {%- if section.settings.show_trust -%}
+          <div class="product-trust">
+            <div class="product-trust__item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Certified natural ingredients</span>
+            </div>
+            <div class="product-trust__item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>Free shipping over $75</span>
+            </div>
+            <div class="product-trust__item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>30-day returns</span>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+    { "type": "checkbox", "id": "show_trust", "label": "Show trust badges", "default": true },
+    { "type": "checkbox", "id": "sticky_info", "label": "Sticky product info on scroll", "default": true }
+  ]
+}
+{% endschema %}
