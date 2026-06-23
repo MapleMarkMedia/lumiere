@@ -19,13 +19,13 @@
     </div>
   </div>
   <div class="gift-promo__visual" aria-hidden="true">
-    <div class="gift-card-mock">
-      <div class="gift-card-mock__logo">
+    <div class="gift-card-mock" style="background-color:{{ section.settings.card_bg | default: '#1a100a' }};border-color:{{ section.settings.card_border | default: '#C4A265' }};">
+      <div class="gift-card-mock__logo" style="color:{{ section.settings.card_logo_color | default: '#C4A265' }};">
         <em>{{ section.settings.card_name | default: shop.name }}</em>
       </div>
-      <div class="gift-card-mock__value" id="GiftCardValue">{{ section.settings.denom_2 | default: '100' | prepend: '$' }}</div>
-      <div class="gift-card-mock__label">Gift Card &middot; Salon &amp; Spa</div>
-      <div class="gift-card-mock__num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4821</div>
+      <div class="gift-card-mock__value" id="GiftCardValue" style="color:{{ section.settings.card_value_color | default: '#FFFFFF' }};">{{ section.settings.denom_2 | default: '100' | prepend: '$' }}</div>
+      <div class="gift-card-mock__label" style="color:{{ section.settings.card_label_color | default: '#b8a48c' }};">{{ section.settings.card_label | default: 'Gift Card · Salon & Spa' }}</div>
+      <div class="gift-card-mock__num" style="color:{{ section.settings.card_label_color | default: '#b8a48c' }};">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {{ section.settings.card_last4 | default: '4821' }}</div>
     </div>
   </div>
 </section>
@@ -45,7 +45,16 @@
     { "type": "text", "id": "denom_4", "label": "Denomination 4", "default": "200" },
     { "type": "text", "id": "btn_text", "label": "Button text", "default": "Send a Gift Card" },
     { "type": "url", "id": "btn_url", "label": "Button link" },
-    { "type": "text", "id": "card_name", "label": "Name on card" }
+    { "type": "header", "content": "Gift Card" },
+    { "type": "text", "id": "card_name", "label": "Brand name on card", "info": "Defaults to your shop name" },
+    { "type": "text", "id": "card_label", "label": "Card label", "default": "Gift Card · Salon & Spa" },
+    { "type": "text", "id": "card_last4", "label": "Card number last 4 digits", "default": "4821" },
+    { "type": "header", "content": "Card Colours" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#1a100a" },
+    { "type": "color", "id": "card_border", "label": "Card border", "default": "#C4A265" },
+    { "type": "color", "id": "card_logo_color", "label": "Brand name colour", "default": "#C4A265" },
+    { "type": "color", "id": "card_value_color", "label": "Amount colour", "default": "#FFFFFF" },
+    { "type": "color", "id": "card_label_color", "label": "Label & number colour", "default": "#b8a48c" }
   ],
   "presets": [{ "name": "Gift Card Promo" }]
 }

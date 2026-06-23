@@ -336,7 +336,7 @@ ul,ol{list-style:none}
 
 .gift-promo__visual{background:var(--deep);display:flex;align-items:center;justify-content:center;padding:3.5rem;position:relative;overflow:hidden;min-height:400px}
 .gift-promo__visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(196,162,101,.18),transparent 60%)}
-.gift-card-mock{width:290px;position:relative;z-index:1;background:rgba(30,20,15,.65);border:1px solid rgba(196,162,101,.4);border-radius:var(--r-lg);padding:2rem;backdrop-filter:blur(14px);box-shadow:0 24px 64px rgba(0,0,0,.4);transform:rotate(-4deg);transition:transform .5s var(--ease)}
+.gift-card-mock{width:290px;position:relative;z-index:1;background-color:#1a100a;border:1px solid #C4A265;border-radius:var(--r-lg);padding:2rem;box-shadow:0 24px 64px rgba(0,0,0,.4);transform:rotate(-4deg);transition:transform .5s var(--ease)}
 .gift-card-mock:hover{transform:rotate(0) scale(1.02)}
 .gift-card-mock__logo{font-family:var(--serif);font-size:1.3rem;color:var(--gold);letter-spacing:.06em;margin-bottom:2.5rem;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .gift-card-mock__value{font-family:var(--serif);font-size:3.2rem;color:var(--white);font-weight:300;line-height:1;margin-bottom:.4rem;transition:all .4s var(--ease);text-shadow:0 2px 8px rgba(0,0,0,.7)}
