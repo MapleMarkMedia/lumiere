@@ -1,11 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
+      "blocks": {
+        "title-1": {
+          "type": "title",
+          "settings": {
+            "show_vendor": true
+          }
+        },
+        "price-1": {
+          "type": "price",
+          "settings": {}
+        },
+        "description-1": {
+          "type": "description",
+          "settings": {}
+        },
+        "variant-1": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "quantity-1": {
+          "type": "quantity",
+          "settings": {}
+        },
+        "buy-1": {
+          "type": "buy_button",
+          "settings": {
+            "add_to_cart_text": "Add to Bag",
+            "sold_out_text": "Sold Out"
+          }
+        },
+        "trust-1": {
+          "type": "trust",
+          "settings": {
+            "trust_1_text": "Certified natural ingredients",
+            "trust_2_text": "Free shipping over $75",
+            "trust_3_text": "30-day returns"
+          }
+        }
+      },
+      "block_order": [
+        "title-1",
+        "price-1",
+        "description-1",
+        "variant-1",
+        "quantity-1",
+        "buy-1",
+        "trust-1"
+      ],
       "settings": {
-        "show_vendor": true,
-        "show_quantity": true,
-        "show_trust": true,
         "sticky_info": true
       }
     },

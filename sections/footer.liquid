@@ -1,4 +1,4 @@
-<footer class="site-footer" role="contentinfo">
+<footer class="site-footer color-{{ section.settings.color_scheme }}" role="contentinfo">
   <div class="site-footer__inner">
     <div class="site-footer__grid">
 
@@ -6,7 +6,7 @@
         <a href="{{ routes.root_url }}" class="site-footer__logo">
           {%- if section.settings.logo != blank -%}
             {%- assign footer_logo_src = section.settings.logo | image_url: width: 240 -%}
-            <img src="{{ footer_logo_src }}" alt="{{ shop.name | escape }}" loading="lazy" width="160" height="auto" style="filter:brightness(0) invert(1);opacity:.8;">
+            <img src="{{ footer_logo_src }}" alt="{{ shop.name | escape }}" loading="lazy" width="160" height="auto" {%- if section.settings.logo_invert -%}style="filter:brightness(0) invert(1);"{%- endif -%}>
           {%- else -%}
             {{ shop.name }}
           {%- endif -%}
@@ -77,6 +77,7 @@
       <p class="site-footer__copy">
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}.
         {%- if section.settings.copyright_text != blank %} {{ section.settings.copyright_text }}{%- endif -%}
+        &nbsp;&middot;&nbsp; Built by <a href="https://maplesolutions.info" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;opacity:0.7;">MapleSolutions</a>
       </p>
       <div class="site-footer__payment">
         {{ shop.enabled_payment_types | payment_type_svg_tag: class: 'payment-icon' }}
@@ -84,6 +85,16 @@
     </div>
   </div>
 </footer>
+
+<style>
+  .site-footer,
+  .site-footer a,
+  .site-footer__col-title,
+  .site-footer__tagline,
+  .site-footer__copy,
+  .site-footer__bottom,
+  .social-link { color: #2C2420 !important; }
+</style>
 
 {% schema %}
 {
@@ -99,10 +110,17 @@
       "label": "Footer logo (optional, uses shop name if blank)"
     },
     {
+      "type": "checkbox",
+      "id": "logo_invert",
+      "label": "Invert logo to white",
+      "default": false,
+      "info": "Enable if your logo is dark and needs to show on a dark background"
+    },
+    {
       "type": "text",
       "id": "tagline",
       "label": "Tagline",
-      "default": "A sanctuary for the senses. Where every visit is a quiet act of self-love."
+      "default": "A short tagline that describes your brand or shop."
     },
     {
       "type": "text",
@@ -142,7 +160,7 @@
       "type": "text",
       "id": "menu_title_1",
       "label": "Column heading",
-      "default": "Treatments"
+      "default": "Menu heading"
     },
     {
       "type": "link_list",
@@ -199,25 +217,31 @@
       "type": "text",
       "id": "address",
       "label": "Address",
-      "default": "147 King St W, Waterloo"
+      "default": "123 Your Street, City, Province"
     },
     {
       "type": "text",
       "id": "phone",
       "label": "Phone",
-      "default": "+1 (519) 555-0192"
+      "default": "+1 (000) 000-0000"
     },
     {
       "type": "text",
       "id": "email",
       "label": "Email",
-      "default": "hello@lumierespa.ca"
+      "default": "hello@yourstore.com"
     },
     {
       "type": "textarea",
       "id": "hours",
       "label": "Opening hours",
-      "default": "Mon\u2013Fri: 9am \u2013 8pm\nSat: 9am \u2013 6pm\nSun: 10am \u2013 5pm"
+      "default": "Mon–Fri: 9am – 5pm\nSat: 10am – 4pm\nSun: Closed"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
     }
   ]
 }
