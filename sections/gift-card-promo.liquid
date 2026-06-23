@@ -24,8 +24,8 @@
         <em>{{ section.settings.card_name | default: shop.name }}</em>
       </div>
       <div class="gift-card-mock__value" id="GiftCardValue" style="color:{{ section.settings.card_value_color | default: '#FFFFFF' }};">{{ section.settings.denom_2 | default: '100' | prepend: '$' }}</div>
-      <div class="gift-card-mock__label" style="color:{{ section.settings.card_label_color | default: '#b8a48c' }};">{{ section.settings.card_label | default: 'Gift Card · Salon & Spa' }}</div>
-      <div class="gift-card-mock__num" style="color:{{ section.settings.card_label_color | default: '#b8a48c' }};">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {{ section.settings.card_last4 | default: '4821' }}</div>
+      <div class="gift-card-mock__label" style="color:{{ section.settings.card_label_color | default: '#ddd3c5' }};">{{ section.settings.card_label | default: 'Gift Card · Salon & Spa' }}</div>
+      <div class="gift-card-mock__num" style="color:{{ section.settings.card_label_color | default: '#ddd3c5' }};">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {{ section.settings.card_last4 | default: '4821' }}</div>
     </div>
   </div>
 </section>
@@ -124,7 +124,7 @@
     { "type": "color", "id": "card_border", "label": "Card border", "default": "#C4A265" },
     { "type": "color", "id": "card_logo_color", "label": "Brand name colour", "default": "#C4A265" },
     { "type": "color", "id": "card_value_color", "label": "Amount colour", "default": "#FFFFFF" },
-    { "type": "color", "id": "card_label_color", "label": "Label & number colour", "default": "#b8a48c" },
+    { "type": "color", "id": "card_label_color", "label": "Label & number colour", "default": "#ddd3c5" },
     {
       "type": "header",
       "content": "Custom denomination button"
