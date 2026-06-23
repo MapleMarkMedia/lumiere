@@ -19,13 +19,13 @@
     </div>
   </div>
   <div class="gift-promo__visual" aria-hidden="true"{% if section.settings.card_bg_image != blank %} style="background-image:url('{{ section.settings.card_bg_image | image_url: width: 1200 }}');background-size:cover;background-position:center;"{% endif %}>
-    <div class="gift-card-mock">
-      <div class="gift-card-mock__logo">
+    <div class="gift-card-mock" style="background-color:{{ section.settings.card_bg | default: '#1a100a' }};border-color:{{ section.settings.card_border | default: '#C4A265' }};">
+      <div class="gift-card-mock__logo" style="color:{{ section.settings.card_logo_color | default: '#C4A265' }};">
         <em>{{ section.settings.card_name | default: shop.name }}</em>
       </div>
-      <div class="gift-card-mock__value" id="GiftCardValue">{{ section.settings.denom_2 | default: '100' | prepend: '$' }}</div>
-      <div class="gift-card-mock__label">{{ section.settings.card_label | default: 'Gift Card · Salon & Spa' }}</div>
-      <div class="gift-card-mock__num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {{ section.settings.card_last4 | default: '4821' }}</div>
+      <div class="gift-card-mock__value" id="GiftCardValue" style="color:{{ section.settings.card_value_color | default: '#FFFFFF' }};">{{ section.settings.denom_2 | default: '100' | prepend: '$' }}</div>
+      <div class="gift-card-mock__label" style="color:{{ section.settings.card_label_color | default: '#b8a48c' }};">{{ section.settings.card_label | default: 'Gift Card · Salon & Spa' }}</div>
+      <div class="gift-card-mock__num" style="color:{{ section.settings.card_label_color | default: '#b8a48c' }};">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {{ section.settings.card_last4 | default: '4821' }}</div>
     </div>
   </div>
 </section>
@@ -119,6 +119,12 @@
       "label": "Card panel background image",
       "info": "Replaces the dark background behind the animated gift card"
     },
+    { "type": "header", "content": "Card Colours" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#1a100a" },
+    { "type": "color", "id": "card_border", "label": "Card border", "default": "#C4A265" },
+    { "type": "color", "id": "card_logo_color", "label": "Brand name colour", "default": "#C4A265" },
+    { "type": "color", "id": "card_value_color", "label": "Amount colour", "default": "#FFFFFF" },
+    { "type": "color", "id": "card_label_color", "label": "Label & number colour", "default": "#b8a48c" },
     {
       "type": "header",
       "content": "Custom denomination button"
