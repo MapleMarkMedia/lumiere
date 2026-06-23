@@ -340,8 +340,8 @@ ul,ol{list-style:none}
 .gift-card-mock:hover{transform:rotate(0) scale(1.02)}
 .gift-card-mock__logo{font-family:var(--serif);font-size:1.3rem;color:var(--gold);letter-spacing:.06em;margin-bottom:2.5rem;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .gift-card-mock__value{font-family:var(--serif);font-size:3.2rem;color:var(--white);font-weight:300;line-height:1;margin-bottom:.4rem;transition:all .4s var(--ease);text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.gift-card-mock__label{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(220,205,185,.85);margin-bottom:2rem}
-.gift-card-mock__num{font-size:.72rem;letter-spacing:.18em;color:rgba(201,186,168,.65)}
+.gift-card-mock__label{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#ddd3c5;margin-bottom:2rem}
+.gift-card-mock__num{font-size:.72rem;letter-spacing:.18em;color:#ddd3c5}
 
 /* ============================================================
    PRODUCT PAGE
