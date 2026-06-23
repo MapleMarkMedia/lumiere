@@ -9,7 +9,7 @@
     "button_primary_text": "#FEFCFA",
     "button_border_radius": 40,
     "card_show_vendor": true,
-    "card_quick_add": false,
+    "card_quick_add": true,
     "cart_type": "drawer",
     "show_announcement": true,
     "announcement_text": "Free shipping on orders over $75 \u00b7 Use code LUMIERE10 for 10% off your first visit",
