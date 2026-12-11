@@ -4,7 +4,7 @@
       "type": "main-list-collections",
       "settings": {
         "heading": "All Collections",
-        "columns": 3
+        "columns": "3"
       }
     }
   },
