@@ -27,7 +27,7 @@
               <div class="product-gallery__thumbs">
                 {%- for media in product.media -%}
                   {%- assign thumb_src = media | image_url: width: 160 -%}
-                  <button class="product-gallery__thumb{% if forloop.first %} product-gallery__thumb--active{% endif %}" data-target="{{ media.id }}" aria-label="View image {{ forloop.index }}">
+                  <button class="product-gallery__thumb{% if forloop.first %} product-gallery__thumb--active{% endif %}" data-target="{{ media.id }}" aria-label="{{ 'accessibility.view_image' | t: index: forloop.index }}">
                     <img src="{{ thumb_src }}" alt="{{ media.alt | escape }}" loading="lazy" width="80" height="80">
                   </button>
                 {%- endfor -%}
@@ -87,11 +87,11 @@
 
           {%- if section.settings.show_quantity -%}
             <div class="product-form__qty">
-              <label class="product-form__qty-label" for="Qty-{{ section.id }}">Quantity</label>
+              <label class="product-form__qty-label" for="Qty-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
               <div class="qty-selector">
-                <button type="button" class="qty-btn qty-btn--minus" aria-label="Decrease">&#8722;</button>
-                <input type="number" id="Qty-{{ section.id }}" name="quantity" value="1" min="1" class="qty-input" aria-label="Quantity">
-                <button type="button" class="qty-btn qty-btn--plus" aria-label="Increase">+</button>
+                <button type="button" class="qty-btn qty-btn--minus" aria-label="{{ 'accessibility.decrease_quantity' | t }}">&#8722;</button>
+                <input type="number" id="Qty-{{ section.id }}" name="quantity" value="1" min="1" class="qty-input" aria-label="{{ 'products.product.quantity' | t }}">
+                <button type="button" class="qty-btn qty-btn--plus" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
               </div>
             </div>
           {%- endif -%}

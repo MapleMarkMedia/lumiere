@@ -1,0 +1,11 @@
+# Defence-in-depth for plain `shopify theme push` / `theme dev` / `theme pull`:
+# merchant-owned data must never be overwritten from this repo.
+# The supported deploy path is `node scripts/rollout.mjs` (see ROLLOUT.md).
+config/settings_data.json
+templates/*.json
+templates/**/*.json
+sections/*.json
+locales/*.json
+scripts/*
+.rollout/*
+*.md

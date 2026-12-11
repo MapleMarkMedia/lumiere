@@ -593,3 +593,10 @@ ul,ol{list-style:none}
 .color-scheme-4 .rte{color:rgba(249,246,242,.8)}
 .color-scheme-3 a:not(.btn),
 .color-scheme-4 a:not(.btn){color:var(--gold)}
+
+/* Respect reduced-motion preference (WCAG 2.3.3 / 2.2.2) */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
