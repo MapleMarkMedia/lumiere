@@ -10,6 +10,12 @@
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
   const on = (el, ev, fn, opts) => el && el.addEventListener(ev, fn, opts);
   const off = (el, ev, fn) => el && el.removeEventListener(ev, fn);
+  /* Hide/show a panel for both assistive tech and keyboard users (aria-hidden + inert). */
+  const setHidden = (el, hidden) => {
+    if (!el) return;
+    el.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+    if (hidden) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+  };
 
   /* ── TOAST ── */
   const Toast = {
@@ -41,8 +47,9 @@
     close() {
       this.el.classList.remove('is-open');
       document.body.style.overflow = '';
-      this.callbacks.forEach(fn => fn());
+      const callbacks = this.callbacks;
       this.callbacks = [];
+      callbacks.forEach(fn => fn());
     }
   };
 
@@ -101,7 +108,7 @@
     open() {
       if (!this.nav) return;
       this.nav.classList.add('is-open');
-      this.nav.setAttribute('aria-hidden', 'false');
+      setHidden(this.nav, false);
       this.toggle.setAttribute('aria-expanded', 'true');
       this.toggle.classList.add('is-open');
       Overlay.open(() => this.close());
@@ -111,7 +118,7 @@
     close() {
       if (!this.nav) return;
       this.nav.classList.remove('is-open');
-      this.nav.setAttribute('aria-hidden', 'true');
+      setHidden(this.nav, true);
       this.toggle.setAttribute('aria-expanded', 'false');
       this.toggle.classList.remove('is-open');
       Overlay.close();
@@ -138,14 +145,14 @@
     open() {
       if (!this.bar) return;
       this.bar.classList.add('is-open');
-      this.bar.setAttribute('aria-hidden', 'false');
+      setHidden(this.bar, false);
       this.toggle.setAttribute('aria-expanded', 'true');
       setTimeout(() => this.input && this.input.focus(), 50);
     },
     close() {
       if (!this.bar) return;
       this.bar.classList.remove('is-open');
-      this.bar.setAttribute('aria-hidden', 'true');
+      setHidden(this.bar, true);
       this.toggle.setAttribute('aria-expanded', 'false');
     }
   };
@@ -201,7 +208,7 @@
     open() {
       if (!this.drawer) return;
       this.drawer.classList.add('is-open');
-      this.drawer.setAttribute('aria-hidden', 'false');
+      setHidden(this.drawer, false);
       this.toggle.setAttribute('aria-expanded', 'true');
       Overlay.open(() => this.close());
       this.releaseFocus = trapFocus(this.drawer);
@@ -211,7 +218,7 @@
     close() {
       if (!this.drawer) return;
       this.drawer.classList.remove('is-open');
-      this.drawer.setAttribute('aria-hidden', 'true');
+      setHidden(this.drawer, true);
       this.toggle.setAttribute('aria-expanded', 'false');
       Overlay.close();
       if (this.releaseFocus) { this.releaseFocus(); this.releaseFocus = null; }

@@ -43,13 +43,31 @@
   {{ 'lumiere.css' | asset_url | stylesheet_tag }}
 
   <style>
+    {%- comment -%}
+      Colour scheme CSS.
+      --mist / --deep override the bg + text tokens so ALL descendants respond to the scheme.
+      --scheme-btn-bg / --scheme-btn-label are dedicated button-only tokens — they never
+      touch heading or body text, so "Button background" in the editor only affects buttons.
+    {%- endcomment -%}
+    {%- for scheme in settings.color_schemes -%}
+      {%- assign s = scheme.settings -%}
+      .color-{{ scheme.id }} {
+        /* section shell */
+        background-color:      {{ s.background }};
+        color:                 {{ s.text }};
+        /* text tokens — headings + body inherit from these */
+        --mist:                {{ s.background }};
+        --linen:               {{ s.background | color_mix: s.text, 88 }};
+        --deep:                {{ s.text }};
+        /* button-only tokens — never used for text/headings */
+        --scheme-btn-bg:       {{ s.button }};
+        --scheme-btn-label:    {{ s.button_label }};
+        --scheme-btn-bg-hover: {{ s.button | color_darken: 12 }};
+        /* secondary/link colour */
+        --scheme-link:         {{ s.secondary_button_label }};
+      }
+    {%- endfor %}
     :root {
-      --earth:   {{ settings.color_primary | default: '#5C4A35' }};
-      --gold:    {{ settings.color_accent | default: '#C4A265' }};
-      --mist:    {{ settings.color_background | default: '#F9F6F2' }};
-      --deep:    {{ settings.color_text | default: '#2C2420' }};
-      --btn-bg:  {{ settings.button_primary_bg | default: '#5C4A35' }};
-      --btn-txt: {{ settings.button_primary_text | default: '#FEFCFA' }};
       --btn-r:   {{ settings.button_border_radius | default: 40 }}px;
       {%- if settings.font_heading.family -%}
       --serif:   {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families | default: 'Georgia, serif' }};
@@ -58,15 +76,14 @@
       --sans:    {{ settings.font_body.family }}, {{ settings.font_body.fallback_families | default: 'sans-serif' }};
       {%- endif -%}
     }
-    .btn--primary, .btn-primary { background: var(--btn-bg); color: var(--btn-txt); border-radius: var(--btn-r); }
-    .btn--ghost, .btn-ghost, .btn--nav { border-radius: var(--btn-r); }
-    {%- unless settings.show_announcement %}.announcement-bar { display: none; }{%- endunless -%}
-    {%- if settings.custom_css != blank %}{{ settings.custom_css }}{%- endif -%}
+    {%- if settings.custom_css != blank -%}
+    {{ settings.custom_css }}
+    {%- endif -%}
   </style>
 </head>
 
 <body class="template-{{ template.name }}">
-  <a class="skip-to-content" href="#MainContent">Skip to content</a>
+  <a class="skip-to-content" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
   {%- section 'header' -%}
 
@@ -80,6 +97,6 @@
   <div id="LumiereOverlay" class="site-overlay" aria-hidden="true"></div>
   <div id="LumiereToast" class="toast" role="status" aria-live="polite"></div>
 
-  {{ 'lumiere.js' | asset_url | script_tag }}
+  <script src="{{ 'lumiere.js' | asset_url }}" defer></script>
 </body>
 </html>

@@ -41,7 +41,7 @@
       <span class="product-badge product-badge--sale">Sale</span>
     {%- endif -%}
 
-    <button class="product-card__wish" aria-label="Wishlist" data-id="{{ product.id }}">
+    <button class="product-card__wish" aria-label="{{ 'accessibility.wishlist' | t }}" data-id="{{ product.id }}">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
     </button>
   </div>
@@ -62,7 +62,7 @@
       {%- endif -%}
       {%- if product.available and settings.card_quick_add -%}
         {%- if product.variants.size == 1 -%}
-          <button class="product-card__add" aria-label="Add to cart" data-variant-id="{{ product.first_available_variant.id }}">
+          <button class="product-card__add" aria-label="{{ 'accessibility.add_to_cart' | t }}" data-variant-id="{{ product.first_available_variant.id }}">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
         {%- else -%}

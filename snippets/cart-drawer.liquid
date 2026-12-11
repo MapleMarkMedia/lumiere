@@ -1,10 +1,10 @@
-<div class="cart-drawer" id="CartDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping cart">
+<div class="cart-drawer" id="CartDrawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="{{ 'accessibility.shopping_cart' | t }}">
   <div class="cart-drawer__inner">
     <div class="cart-drawer__header">
       <h2 class="cart-drawer__title">Your Bag
         <span class="cart-drawer__count" id="CartDrawerCount">({{ cart.item_count }})</span>
       </h2>
-      <button class="icon-btn cart-drawer__close" id="CartDrawerClose" aria-label="Close cart">
+      <button class="icon-btn cart-drawer__close" id="CartDrawerClose" aria-label="{{ 'accessibility.close_cart' | t }}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
@@ -35,12 +35,12 @@
                 {%- endunless -%}
                 <div class="cart-item__meta">
                   <div class="qty-selector qty-selector--sm">
-                    <button class="qty-btn" data-action="decrease" data-key="{{ item.key }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Decrease">−</button>
+                    <button class="qty-btn" data-action="decrease" data-key="{{ item.key }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="{{ 'accessibility.decrease_quantity' | t }}">−</button>
                     <span class="qty-num">{{ item.quantity }}</span>
-                    <button class="qty-btn" data-action="increase" data-key="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Increase">+</button>
+                    <button class="qty-btn" data-action="increase" data-key="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
                   </div>
                   <span class="cart-item__price">{{ item.line_price | money }}</span>
-                  <button class="cart-item__remove" data-key="{{ item.key }}" data-qty="0" aria-label="Remove {{ item.title | escape }}">
+                  <button class="cart-item__remove" data-key="{{ item.key }}" data-qty="0" aria-label="{{ 'accessibility.remove_item' | t: title: item.title | escape }}">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   </button>
                 </div>

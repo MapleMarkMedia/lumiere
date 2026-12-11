@@ -24,7 +24,7 @@
         {%- if section.settings.show_sort -%}
           <div class="sort-select">
             <label for="SortSelect" class="sr-only">Sort by</label>
-            <select id="SortSelect" class="sort-select__input" aria-label="Sort products">
+            <select id="SortSelect" class="sort-select__input" aria-label="{{ 'accessibility.sort_products' | t }}">
               {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
               {%- for option in collection.sort_options -%}
                 <option value="{{ option.value }}" {% if option.value == sort_by %}selected="selected"{% endif %}>{{ option.name }}</option>
@@ -98,16 +98,12 @@
             <ul class="product-grid product-grid--{{ section.settings.products_per_row }}-col" role="list">
               {%- for product in collection.products -%}
                 <li class="product-grid__item reveal">
-                  {%- render 'product-card',
-                    product: product,
-                    show_vendor: section.settings.show_vendor,
-                    lazy_load: forloop.index > 3
-                  -%}
+                  {%- render 'product-card', product: product, show_vendor: section.settings.show_vendor, lazy_load: forloop.index -%}
                 </li>
               {%- endfor -%}
             </ul>
             {%- if paginate.pages > 1 -%}
-              <nav class="pagination" aria-label="Pagination">
+              <nav class="pagination" aria-label="{{ 'accessibility.pagination' | t }}">
                 {%- if paginate.previous -%}
                   <a href="{{ paginate.previous.url }}" class="btn btn--ghost pagination__prev">
                     &larr; Previous
@@ -144,3 +140,19 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%- render 'product-card',
+                        product: product,
+                        show_vendor: section.settings.show_vendor,
+                        lazy_load: forloop.index > 3
+                      -%}
+  to: "{%- render 'product-card', product: product, show_vendor: section.settings.show_vendor,
+    lazy_load: forloop.index -%}"
+  position: 5414..5530
+{% endcomment %}

@@ -1,4 +1,4 @@
-<section class="gift-promo color-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+<section class="gift-promo color-{{ section.settings.color_scheme }}">
   <div class="gift-promo__content">
     <div class="reveal">
       {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
@@ -11,21 +11,21 @@
             <a href="{{ section.settings.btn_url }}" class="denom-btn">{{ section.settings[key] | prepend: '$' }}</a>
           {%- endif -%}
         {%- endfor -%}
-        {%- if section.settings.show_custom_denom -%}<a href="{{ section.settings.btn_url }}" class="denom-btn">{{ section.settings.custom_denom_label | default: "Custom" }}</a>{%- endif -%}
+        <a href="{{ section.settings.btn_url }}" class="denom-btn">Custom</a>
       </div>
       {%- if section.settings.btn_text != blank -%}
         <a href="{{ section.settings.btn_url }}" class="btn btn--primary">{{ section.settings.btn_text }} &rarr;</a>
       {%- endif -%}
     </div>
   </div>
-  <div class="gift-promo__visual" aria-hidden="true"{% if section.settings.card_bg_image != blank %} style="background-image:url('{{ section.settings.card_bg_image | image_url: width: 1200 }}');background-size:cover;background-position:center;"{% endif %}>
+  <div class="gift-promo__visual" aria-hidden="true">
     <div class="gift-card-mock">
       <div class="gift-card-mock__logo">
         <em>{{ section.settings.card_name | default: shop.name }}</em>
       </div>
       <div class="gift-card-mock__value" id="GiftCardValue">{{ section.settings.denom_2 | default: '100' | prepend: '$' }}</div>
-      <div class="gift-card-mock__label">{{ section.settings.card_label | default: 'Gift Card · Salon & Spa' }}</div>
-      <div class="gift-card-mock__num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {{ section.settings.card_last4 | default: '4821' }}</div>
+      <div class="gift-card-mock__label">Gift Card &middot; Salon &amp; Spa</div>
+      <div class="gift-card-mock__num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4821</div>
     </div>
   </div>
 </section>
@@ -90,80 +90,9 @@
       "label": "Button link"
     },
     {
-      "type": "header",
-      "content": "Animated card"
-    },
-    {
       "type": "text",
       "id": "card_name",
-      "label": "Brand name on card",
-      "info": "Defaults to your shop name"
-    },
-    {
-      "type": "text",
-      "id": "card_label",
-      "label": "Card label text",
-      "default": "Gift Card · Salon & Spa",
-      "info": "The line below the card value (e.g. \"Gift Card · Salon & Spa\")"
-    },
-    {
-      "type": "text",
-      "id": "card_last4",
-      "label": "Card number last 4 digits",
-      "default": "4821",
-      "info": "Display only — shown at the bottom of the card"
-    },
-    {
-      "type": "image_picker",
-      "id": "card_bg_image",
-      "label": "Card panel background image",
-      "info": "Replaces the dark background behind the animated gift card"
-    },
-    { "type": "header", "content": "Card Colours" },
-    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#1a100a" },
-    { "type": "color", "id": "card_border", "label": "Card border", "default": "#C4A265" },
-    { "type": "color", "id": "card_logo_color", "label": "Brand name colour", "default": "#C4A265" },
-    { "type": "color", "id": "card_value_color", "label": "Amount colour", "default": "#FFFFFF" },
-    { "type": "color", "id": "card_label_color", "label": "Label & number colour", "default": "#ddd3c5" },
-    {
-      "type": "header",
-      "content": "Custom denomination button"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_custom_denom",
-      "label": "Show \"Custom\" amount button",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "custom_denom_label",
-      "label": "Custom button label",
-      "default": "Custom"
-    },
-    {
-      "type": "header",
-      "content": "Section Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
+      "label": "Name on card"
     },
     {
       "type": "color_scheme",

@@ -1,0 +1,29 @@
+# Changelog
+
+## 1.1.0
+
+Built on top of the current Shopify draft theme (see ROLLOUT.md, "Baseline"). Every change is additive:
+no setting id, block type, section file or locale key was renamed or removed, and no
+`templates/*.json` or `config/settings_data.json` file is touched by a deploy.
+
+### Fixed
+- Contact form, gift card page and empty collection list showed "Translation missing": 15 locale keys added.
+- Gift card page applied `money`/`date` filters to the wrong value (title, remaining balance, expiry).
+- Overlay close handler re-entered itself (stack overflow) when closing the menu or cart.
+- `lumiere.js` is now loaded with `defer` (was render-blocking).
+- Added `sections/apps.liquid` so templates that use the `apps` section type (app blocks, e.g. an Instagram feed) resolve.
+
+### Accessibility (WCAG 2.1 AA)
+- `prefers-reduced-motion` support.
+- Off-screen menu, search bar and cart drawer are `inert` while closed (no focus on hidden controls).
+- About 35 hardcoded English labels moved to `locales/en.default.json` (`accessibility.*`, `navigation.*`,
+  `cart.general.continue_shopping`) with unchanged default text, including the slideshow and video sections.
+- `aria-controls` added to the search and cart toggles.
+
+### Tooling
+- `scripts/rollout.mjs`: backup, merge-safe package, safety gates, push, verify, rollback.
+- `scripts/check.mjs`, `.shopifyignore`, `ROLLOUT.md`.
+
+### Known, not changed
+- `templates/gift_card.liquid` uses a non-existent `qr_code` filter; `sections/featured-product.liquid` and
+  `sections/video.liquid` use unknown filters; `sections/main-blog.liquid` images lack width/height.

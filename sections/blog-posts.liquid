@@ -1,0 +1,195 @@
+<section class="blog-posts section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
+      <div class="section-header section-header--center reveal" style="margin-bottom:2.5rem;">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="section-sub" style="margin-left:auto;margin-right:auto;">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- assign blog_handle = section.settings.blog.handle -%}
+    {%- assign post_limit = section.settings.post_count | default: 3 -%}
+    {%- assign cols = section.settings.columns | default: 3 -%}
+
+    <div class="blog-posts__grid blog-posts__grid--{{ cols }}">
+      {%- if section.settings.blog != blank -%}
+        {%- for article in section.settings.blog.articles limit: post_limit -%}
+          <article class="blog-card reveal delay-{{ forloop.index }}">
+            <a href="{{ article.url }}" class="blog-card__img-link">
+              {%- if article.image -%}
+                <img src="{{ article.image | image_url: width: 700 }}" alt="{{ article.image.alt | escape }}" width="700" height="467" loading="lazy" class="blog-card__img">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'blog-card__placeholder' }}
+              {%- endif -%}
+            </a>
+            <div class="blog-card__body">
+              {%- if section.settings.show_tags and article.tags.size > 0 -%}
+                <p class="blog-card__tag">{{ article.tags.first }}</p>
+              {%- endif -%}
+              <h3 class="blog-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+              {%- if section.settings.show_excerpt and article.excerpt_or_content != blank -%}
+                <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 100 }}</p>
+              {%- endif -%}
+              <div class="blog-card__meta">
+                {%- if section.settings.show_date -%}<span class="blog-card__date">{{ article.published_at | date: '%B %d, %Y' }}</span>{%- endif -%}
+                <a href="{{ article.url }}" class="blog-card__link">Read more &rarr;</a>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..3) -%}
+          <article class="blog-card reveal delay-{{ i }}">
+            <div class="blog-card__img-link">{{ 'image' | placeholder_svg_tag: 'blog-card__placeholder' }}</div>
+            <div class="blog-card__body">
+              <p class="blog-card__tag">Category</p>
+              <h3 class="blog-card__title">Your article title goes here</h3>
+              <p class="blog-card__excerpt">A short excerpt or summary of the article will appear here once you select a blog.</p>
+              <div class="blog-card__meta"><span class="blog-card__date">January 1, 2025</span><span class="blog-card__link">Read more &rarr;</span></div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_view_all and section.settings.blog != blank -%}
+      <div class="blog-posts__footer reveal" style="text-align:center;margin-top:3rem;">
+        <a href="{{ section.settings.blog.url }}" class="btn btn--ghost">{{ section.settings.view_all_label | default: 'View all posts' }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+.blog-posts__grid{display:grid;gap:2rem}
+.blog-posts__grid--2{grid-template-columns:repeat(2,1fr)}
+.blog-posts__grid--3{grid-template-columns:repeat(3,1fr)}
+.blog-posts__grid--4{grid-template-columns:repeat(4,1fr)}
+.blog-card{display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;background:var(--white);box-shadow:0 2px 20px rgba(92,74,53,.06);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.blog-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(92,74,53,.12)}
+.blog-card__img-link{aspect-ratio:3/2;overflow:hidden;display:block;background:var(--linen)}
+.blog-card__img,.blog-card__placeholder{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.blog-card:hover .blog-card__img{transform:scale(1.04)}
+.blog-card__body{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+.blog-card__tag{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 .6rem;font-weight:500}
+.blog-card__title{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin:0 0 .75rem;line-height:1.35}
+.blog-card__title a{color:var(--earth);text-decoration:none;transition:color .2s}
+.blog-card__title a:hover{color:var(--gold)}
+.blog-card__excerpt{font-size:.83rem;color:var(--bark);line-height:1.7;margin:0 0 1rem;flex:1}
+.blog-card__meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.blog-card__date{font-size:.75rem;color:var(--stone)}
+.blog-card__link{font-size:.75rem;color:var(--gold);font-weight:500;text-decoration:none;transition:opacity .2s}
+.blog-card__link:hover{opacity:.75}
+@media(max-width:900px){.blog-posts__grid--4,.blog-posts__grid--3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.blog-posts__grid--2,.blog-posts__grid--3,.blog-posts__grid--4{grid-template-columns:1fr}}
+</style>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "From the journal"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Latest articles"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "post_count",
+      "label": "Number of posts",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show first tag",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View all posts"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog posts",
+      "category": "Blog"
+    }
+  ]
+}
+{% endschema %}
