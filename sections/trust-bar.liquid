@@ -1,4 +1,4 @@
-<div class="trust-bar">
+<div class="trust-bar color-{{ section.settings.color_scheme }}">
   {%- for block in section.blocks -%}
     {%- unless forloop.first -%}<div class="trust-bar__divider" aria-hidden="true"></div>{%- endunless -%}
     <div class="trust-bar__item" {{ block.shopify_attributes }}>
@@ -30,20 +30,105 @@
       "type": "item",
       "name": "Trust Item",
       "settings": [
-        { "type": "select", "id": "icon", "label": "Icon", "options": [{"value":"shield","label":"Shield"},{"value":"heart","label":"Heart"},{"value":"clock","label":"Clock"},{"value":"card","label":"Credit card"},{"value":"home","label":"Home"},{"value":"leaf","label":"Leaf"},{"value":"star","label":"Star"},{"value":"truck","label":"Truck"}], "default": "shield" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Certified Estheticians" }
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "card",
+              "label": "Credit card"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Your feature heading"
+        }
       ]
     }
   ],
-  "presets": [{
-    "name": "Trust Bar",
-    "blocks": [
-      { "type": "item", "settings": { "icon": "shield", "text": "Certified Estheticians" } },
-      { "type": "item", "settings": { "icon": "leaf", "text": "100% Natural Products" } },
-      { "type": "item", "settings": { "icon": "clock", "text": "Flexible Scheduling" } },
-      { "type": "item", "settings": { "icon": "card", "text": "Gift Cards Available" } },
-      { "type": "item", "settings": { "icon": "home", "text": "Private Rooms" } }
-    ]
-  }]
+  "presets": [
+    {
+      "name": "Trust Bar",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "text": "Certified Estheticians"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "text": "100% Natural Products"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "clock",
+            "text": "Flexible Scheduling"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "card",
+            "text": "Gift Cards Available"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "home",
+            "text": "Private Rooms"
+          }
+        }
+      ],
+      "category": "Promotional"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-3"
+    }
+  ]
 }
 {% endschema %}

@@ -1,26 +1,34 @@
 {%- assign current_variant = product.selected_or_first_available_variant -%}
 {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
-<section class="product-page" aria-label="{{ product.title | escape }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+<section class="product-page" aria-label="{{ product.title | escape }}">
   <div class="container">
     <div class="product-page__layout">
 
-      <!-- Gallery -->
       <div class="product-page__gallery">
         {%- if product.media.size > 0 -%}
           <div class="product-gallery">
             <div class="product-gallery__main">
               {%- for media in product.media -%}
+                {%- assign media_src = media | image_url: width: 1000 -%}
                 <div class="product-gallery__item{% if forloop.first %} product-gallery__item--active{% endif %}" data-media-id="{{ media.id }}">
-                  <img class="product-gallery__img" src="{{ media | image_url: width: 1000 }}" alt="{{ media.alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" width="{{ media.width }}" height="{{ media.height }}">
+                  <img
+                    class="product-gallery__img"
+                    src="{{ media_src }}"
+                    alt="{{ media.alt | escape }}"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    width="{{ media.width }}"
+                    height="{{ media.height }}"
+                  >
                 </div>
               {%- endfor -%}
             </div>
             {%- if product.media.size > 1 -%}
               <div class="product-gallery__thumbs">
                 {%- for media in product.media -%}
+                  {%- assign thumb_src = media | image_url: width: 160 -%}
                   <button class="product-gallery__thumb{% if forloop.first %} product-gallery__thumb--active{% endif %}" data-target="{{ media.id }}" aria-label="View image {{ forloop.index }}">
-                    <img src="{{ media | image_url: width: 160 }}" alt="{{ media.alt | escape }}" loading="lazy" width="80" height="80">
+                    <img src="{{ thumb_src }}" alt="{{ media.alt | escape }}" loading="lazy" width="80" height="80">
                   </button>
                 {%- endfor -%}
               </div>
@@ -31,149 +39,87 @@
         {%- endif -%}
       </div>
 
-      <!-- Info -->
       <div class="product-page__info{% if section.settings.sticky_info %} product-page__info--sticky{% endif %}">
+        {%- if section.settings.show_vendor and product.vendor != blank -%}
+          <p class="product-page__vendor">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h1 class="product-page__title">{{ product.title | escape }}</h1>
+
+        <div class="product-page__price" id="price-{{ section.id }}">
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="price price--sale">{{ current_variant.price | money }}</span>
+            <span class="price price--compare">{{ current_variant.compare_at_price | money }}</span>
+          {%- else -%}
+            <span class="price">{{ current_variant.price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product-page__desc rte">{{ product.description }}</div>
+        {%- endif -%}
 
         {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}" id="ProductVariantId-{{ section.id }}">
 
-          {%- for block in section.blocks -%}
-            {%- case block.type -%}
-
-              {%- when 'title' -%}
-                <div {{ block.shopify_attributes }}>
-                  {%- if block.settings.show_vendor and product.vendor != blank -%}
-                    <p class="product-page__vendor">{{ product.vendor }}</p>
-                  {%- endif -%}
-                  <h1 class="product-page__title">{{ product.title | escape }}</h1>
-                </div>
-
-              {%- when 'price' -%}
-                <div class="product-page__price" id="price-{{ section.id }}" {{ block.shopify_attributes }}>
-                  {%- if current_variant.compare_at_price > current_variant.price -%}
-                    <span class="price price--sale">{{ current_variant.price | money }}</span>
-                    <span class="price price--compare">{{ current_variant.compare_at_price | money }}</span>
-                  {%- else -%}
-                    <span class="price">{{ current_variant.price | money }}</span>
-                  {%- endif -%}
-                </div>
-
-              {%- when 'description' -%}
-                {%- if product.description != blank -%}
-                  <div class="product-page__desc rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
-                {%- endif -%}
-
-              {%- when 'custom_text' -%}
-                {%- if block.settings.text != blank -%}
-                  <div class="product-page__desc rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
-                {%- endif -%}
-
-              {%- when 'variant_picker' -%}
-                {%- unless product.has_only_default_variant -%}
-                  <div class="product-form__variants" {{ block.shopify_attributes }}>
-                    {%- for option in product.options_with_values -%}
-                      <div class="variant-group">
-                        <label class="variant-group__label">{{ option.name }}</label>
-                        <div class="variant-group__options">
-                          {%- for value in option.values -%}
-                            {%- assign opt_id = 'Option-' | append: section.id | append: '-' | append: forloop.parentloop.index | append: '-' | append: forloop.index -%}
-                            <input type="radio" class="variant-radio sr-only" name="{{ option.name }}" value="{{ value | escape }}" id="{{ opt_id }}" {% if option.selected_value == value %}checked{% endif %} form="{{ product_form_id }}">
-                            <label class="variant-option" for="{{ opt_id }}">{{ value }}</label>
-                          {%- endfor -%}
-                        </div>
-                      </div>
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-form__variants">
+              {%- for option in product.options_with_values -%}
+                <div class="variant-group">
+                  <label class="variant-group__label">{{ option.name }}</label>
+                  <div class="variant-group__options">
+                    {%- for value in option.values -%}
+                      {%- assign opt_id = 'Option-' | append: section.id | append: '-' | append: forloop.parentloop.index | append: '-' | append: forloop.index -%}
+                      <input type="radio"
+                        class="variant-radio sr-only"
+                        name="{{ option.name }}"
+                        value="{{ value | escape }}"
+                        id="{{ opt_id }}"
+                        {% if option.selected_value == value %}checked{% endif %}
+                        form="{{ product_form_id }}">
+                      <label class="variant-option" for="{{ opt_id }}">{{ value }}</label>
                     {%- endfor -%}
                   </div>
-                {%- endunless -%}
-
-              {%- when 'quantity' -%}
-                <div class="product-form__qty" {{ block.shopify_attributes }}>
-                  <label class="product-form__qty-label" for="Qty-{{ section.id }}">Quantity</label>
-                  <div class="qty-selector">
-                    <button type="button" class="qty-btn qty-btn--minus" aria-label="Decrease">&#8722;</button>
-                    <input type="number" id="Qty-{{ section.id }}" name="quantity" value="1" min="1" class="qty-input" aria-label="Quantity">
-                    <button type="button" class="qty-btn qty-btn--plus" aria-label="Increase">+</button>
-                  </div>
                 </div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
 
-              {%- when 'buy_button' -%}
-                <div class="product-form__buttons" {{ block.shopify_attributes }}>
-                  <button type="submit" name="add" class="btn btn--primary btn--full product-form__submit" {% if current_variant.available == false %}disabled{% endif %}>
-                    {%- if current_variant.available -%}
-                      {{ block.settings.add_to_cart_text | default: 'Add to Bag' }}
-                    {%- else -%}
-                      {{ block.settings.sold_out_text | default: 'Sold Out' }}
-                    {%- endif -%}
-                  </button>
-                </div>
+          {%- if section.settings.show_quantity -%}
+            <div class="product-form__qty">
+              <label class="product-form__qty-label" for="Qty-{{ section.id }}">Quantity</label>
+              <div class="qty-selector">
+                <button type="button" class="qty-btn qty-btn--minus" aria-label="Decrease">&#8722;</button>
+                <input type="number" id="Qty-{{ section.id }}" name="quantity" value="1" min="1" class="qty-input" aria-label="Quantity">
+                <button type="button" class="qty-btn qty-btn--plus" aria-label="Increase">+</button>
+              </div>
+            </div>
+          {%- endif -%}
 
-              {%- when 'trust' -%}
-                <div class="product-trust" {{ block.shopify_attributes }}>
-                  {%- if block.settings.trust_1_text != blank -%}
-                    <div class="product-trust__item">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                      <span>{{ block.settings.trust_1_text }}</span>
-                    </div>
-                  {%- endif -%}
-                  {%- if block.settings.trust_2_text != blank -%}
-                    <div class="product-trust__item">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                      <span>{{ block.settings.trust_2_text }}</span>
-                    </div>
-                  {%- endif -%}
-                  {%- if block.settings.trust_3_text != blank -%}
-                    <div class="product-trust__item">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                      <span>{{ block.settings.trust_3_text }}</span>
-                    </div>
-                  {%- endif -%}
-                </div>
-
-              {%- when 'divider' -%}
-                <hr style="margin: {{ block.settings.spacing }}px 0; border: none; border-top: 1px solid currentColor; opacity: 0.15;" {{ block.shopify_attributes }}>
-
-              {%- when 'tab_group' -%}
-                {%- assign tab_blocks = section.blocks | where: "type", "tab" -%}
-                {%- if tab_blocks.size > 0 -%}
-                  <div class="product-tabs" style="margin-top:8px;" {{ block.shopify_attributes }}>
-                    <div class="product-tabs__nav" style="display:flex; border-bottom:1px solid rgba(0,0,0,0.12); margin-bottom:16px;">
-                      {%- for tab in tab_blocks -%}
-                        {%- if tab.settings.tab_title != blank -%}
-                          <button class="product-tab__btn" data-tab="{{ tab.id }}"
-                            style="background:none;border:none;padding:10px 20px;cursor:pointer;font-size:0.9em;font-weight:600;opacity:{% if forloop.first %}1{% else %}0.5{% endif %};border-bottom:{% if forloop.first %}2px solid currentColor{% else %}2px solid transparent{% endif %};margin-bottom:-1px;">
-                            {{ tab.settings.tab_title }}
-                          </button>
-                        {%- endif -%}
-                      {%- endfor -%}
-                    </div>
-                    {%- for tab in tab_blocks -%}
-                      {%- if tab.settings.tab_title != blank -%}
-                        <div class="product-tab__panel rte" id="tab-{{ tab.id }}" style="{% unless forloop.first %}display:none;{% endunless %}">
-                          {{ tab.settings.tab_content }}
-                        </div>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </div>
-                  <script>
-                    document.querySelectorAll('.product-tab__btn').forEach(function(btn){
-                      btn.addEventListener('click',function(){
-                        var id=this.dataset.tab;
-                        document.querySelectorAll('.product-tab__btn').forEach(function(b){b.style.opacity='0.5';b.style.borderBottom='2px solid transparent';});
-                        document.querySelectorAll('.product-tab__panel').forEach(function(p){p.style.display='none';});
-                        this.style.opacity='1';this.style.borderBottom='2px solid currentColor';
-                        var p=document.getElementById('tab-'+id);if(p)p.style.display='block';
-                      });
-                    });
-                  </script>
-                {%- endif -%}
-
-              {%- when '@app' -%}
-                {% render block %}
-
-            {%- endcase -%}
-          {%- endfor -%}
-
+          <div class="product-form__buttons">
+            <button type="submit" name="add" class="btn btn--primary btn--full product-form__submit"
+              {% if current_variant.available == false %}disabled{% endif %}>
+              {%- if current_variant.available -%}Add to Bag{%- else -%}Sold Out{%- endif -%}
+            </button>
+          </div>
         {%- endform -%}
+
+        {%- if section.settings.show_trust -%}
+          <div class="product-trust">
+            <div class="product-trust__item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Certified natural ingredients</span>
+            </div>
+            <div class="product-trust__item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>Free shipping over $75</span>
+            </div>
+            <div class="product-trust__item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>30-day returns</span>
+            </div>
+          </div>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -185,184 +131,10 @@
   "tag": "section",
   "class": "section-main-product",
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "sticky_info",
-      "label": "Sticky product info on scroll",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "Section Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 60
-    }
-  ],
-  "blocks": [
-    {
-      "type": "title",
-      "name": "Title",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "checkbox",
-          "id": "show_vendor",
-          "label": "Show vendor",
-          "default": true
-        }
-      ]
-    },
-    {
-      "type": "price",
-      "name": "Price",
-      "limit": 1,
-      "settings": []
-    },
-    {
-      "type": "description",
-      "name": "Description",
-      "limit": 1,
-      "settings": []
-    },
-    {
-      "type": "custom_text",
-      "name": "Custom text",
-      "settings": [
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "Text"
-        }
-      ]
-    },
-    {
-      "type": "variant_picker",
-      "name": "Variant picker",
-      "limit": 1,
-      "settings": []
-    },
-    {
-      "type": "quantity",
-      "name": "Quantity selector",
-      "limit": 1,
-      "settings": []
-    },
-    {
-      "type": "buy_button",
-      "name": "Buy button",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "add_to_cart_text",
-          "label": "Add to cart text",
-          "default": "Add to Bag"
-        },
-        {
-          "type": "text",
-          "id": "sold_out_text",
-          "label": "Sold out text",
-          "default": "Sold Out"
-        }
-      ]
-    },
-    {
-      "type": "trust",
-      "name": "Trust badges",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "trust_1_text",
-          "label": "Badge 1",
-          "default": "Certified natural ingredients"
-        },
-        {
-          "type": "text",
-          "id": "trust_2_text",
-          "label": "Badge 2",
-          "default": "Free shipping over $75"
-        },
-        {
-          "type": "text",
-          "id": "trust_3_text",
-          "label": "Badge 3",
-          "default": "30-day returns"
-        }
-      ]
-    },
-    {
-      "type": "divider",
-      "name": "Divider",
-      "settings": [
-        {
-          "type": "range",
-          "id": "spacing",
-          "label": "Spacing",
-          "min": 8,
-          "max": 80,
-          "step": 4,
-          "unit": "px",
-          "default": 24
-        }
-      ]
-    },
-    {
-      "type": "tab_group",
-      "name": "Tab group",
-      "limit": 1,
-      "settings": []
-    },
-    {
-      "type": "tab",
-      "name": "Tab",
-      "settings": [
-        {
-          "type": "text",
-          "id": "tab_title",
-          "label": "Tab title",
-          "default": "Details"
-        },
-        {
-          "type": "richtext",
-          "id": "tab_content",
-          "label": "Tab content"
-        }
-      ]
-    },
-    { "type": "@app" }
-  ],
-  "presets": [
-    {
-      "name": "Product",
-      "blocks": [
-        { "type": "title" },
-        { "type": "price" },
-        { "type": "description" },
-        { "type": "variant_picker" },
-        { "type": "quantity" },
-        { "type": "buy_button" },
-        { "type": "trust" }
-      ]
-    }
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+    { "type": "checkbox", "id": "show_trust", "label": "Show trust badges", "default": true },
+    { "type": "checkbox", "id": "sticky_info", "label": "Sticky product info on scroll", "default": true }
   ]
 }
 {% endschema %}

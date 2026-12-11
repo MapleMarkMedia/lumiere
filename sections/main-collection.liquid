@@ -98,11 +98,7 @@
             <ul class="product-grid product-grid--{{ section.settings.products_per_row }}-col" role="list">
               {%- for product in collection.products -%}
                 <li class="product-grid__item reveal">
-                  {%- render 'product-card',
-                    product: product,
-                    show_vendor: section.settings.show_vendor,
-                    lazy_load: forloop.index > 3
-                  -%}
+                  {%- render 'product-card', product: product, show_vendor: section.settings.show_vendor, lazy_load: forloop.index -%}
                 </li>
               {%- endfor -%}
             </ul>
@@ -144,3 +140,19 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%- render 'product-card',
+                        product: product,
+                        show_vendor: section.settings.show_vendor,
+                        lazy_load: forloop.index > 3
+                      -%}
+  to: "{%- render 'product-card', product: product, show_vendor: section.settings.show_vendor,
+    lazy_load: forloop.index -%}"
+  position: 5414..5530
+{% endcomment %}

@@ -1,13 +1,9 @@
 {%- assign menu_handle = section.settings.menu | default: 'main-menu' -%}
 
-{%- comment -%} Announcement bar — controlled by Theme Settings > Announcement bar {%- endcomment -%}
-{%- if settings.show_announcement and settings.announcement_text != blank -%}
-<div class="announcement-bar" style="background:{{ settings.announcement_bg | default: '#5C4A35' }};color:{{ settings.announcement_color | default: '#EDE4D8' }};">
-  <p class="announcement-bar__text">{{ settings.announcement_text }}</p>
-</div>
-{%- elsif settings.show_announcement -%}
-<div class="announcement-bar">
-  <p class="announcement-bar__text">Free shipping on orders over $75 &nbsp;&middot;&nbsp; Use code LUMIERE10 for 10% off</p>
+{%- comment -%} Announcement bar — editable via the Header section in the theme editor {%- endcomment -%}
+{%- if section.settings.show_announcement and section.settings.announcement_text != blank -%}
+<div class="announcement-bar" style="background:{{ section.settings.announcement_bg | default: '#5C4A35' }};color:{{ section.settings.announcement_color | default: '#EDE4D8' }};">
+  <p class="announcement-bar__text">{{ section.settings.announcement_text }}</p>
 </div>
 {%- endif -%}
 
@@ -82,7 +78,7 @@
       </button>
 
       {%- if section.settings.cta_text != blank -%}
-        <a href="{{ section.settings.cta_url | default: '/pages/contact' }}" class="btn btn--nav">
+        <a href="{{ section.settings.cta_url | default: '/pages/contact' }}" class="btn btn--nav" style="background:{{ section.settings.cta_bg | default: '#5C4A35' }};color:{{ section.settings.cta_color | default: '#FEFCFA' }};">
           {{ section.settings.cta_text }}
         </a>
       {%- endif -%}
@@ -132,7 +128,7 @@
   </ul>
   {%- if section.settings.cta_text != blank -%}
     <div class="mobile-nav__footer">
-      <a href="{{ section.settings.cta_url | default: '/pages/contact' }}" class="btn btn--primary" style="width:100%;justify-content:center;">
+      <a href="{{ section.settings.cta_url | default: '/pages/contact' }}" class="btn btn--nav" style="width:100%;justify-content:center;background:{{ section.settings.cta_bg | default: '#5C4A35' }};color:{{ section.settings.cta_color | default: '#FEFCFA' }};">
         {{ section.settings.cta_text }}
       </a>
     </div>
@@ -188,6 +184,18 @@
       "label": "Button link"
     },
     {
+      "type": "color",
+      "id": "cta_bg",
+      "label": "Button background colour",
+      "default": "#5C4A35"
+    },
+    {
+      "type": "color",
+      "id": "cta_color",
+      "label": "Button text colour",
+      "default": "#FEFCFA"
+    },
+    {
       "type": "header",
       "content": "Search"
     },
@@ -200,6 +208,30 @@
     {
       "type": "header",
       "content": "Announcement bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Free shipping on orders over $XX · Enter your own announcement text here"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bg",
+      "label": "Background colour",
+      "default": "#5C4A35"
+    },
+    {
+      "type": "color",
+      "id": "announcement_color",
+      "label": "Text colour",
+      "default": "#EDE4D8"
     }
   ]
 }

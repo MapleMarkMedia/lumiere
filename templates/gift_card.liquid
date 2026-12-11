@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money_without_trailing_zeros, currency: gift_card.currency }}</title>
+  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money_without_trailing_zeros: currency: gift_card.currency }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
   {{ 'lumiere.css' | asset_url | stylesheet_tag }}
@@ -79,3 +79,15 @@
   </div>
 </body>
 </html>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money_without_trailing_zeros,
+    currency: gift_card.currency }}"
+  to: "{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money_without_trailing_zeros:
+    currency: gift_card.currency }}"
+  position: 245..373
+{% endcomment %}

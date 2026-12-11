@@ -1,0 +1,186 @@
+<section class="mwc section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    <div class="mwc__inner mwc__inner--{{ section.settings.layout }} reveal">
+      <div class="mwc__media">
+        {%- if section.settings.video != blank -%}
+          {{
+            section.settings.video
+            | video_tag: autoplay: section.settings.autoplay, loop: section.settings.loop, muted: true,
+              controls: false, class: 'mwc__video', preload: 'none',
+              poster: section.settings.video.preview_image | image_url: width: 900
+          }}
+        {%- elsif section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 900 }}"
+            alt="{{ section.settings.image.alt | escape }}"
+            width="900" height="675"
+            loading="lazy"
+            class="mwc__img"
+          >
+        {%- else -%}
+          {{ 'hero-apparel-1' | placeholder_svg_tag: 'mwc__placeholder' }}
+        {%- endif -%}
+      </div>
+
+      <div class="mwc__content">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="mwc__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte mwc__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_url | default: '#' }}" class="btn btn--{{ section.settings.button_style | default: 'primary' }}" style="margin-top:1.75rem;">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a href="{{ section.settings.secondary_url | default: '#' }}" class="mwc__link">{{ section.settings.secondary_label }} &rarr;</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mwc__inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.mwc__inner--image_right .mwc__media{order:2}
+.mwc__inner--image_right .mwc__content{order:1}
+.mwc__media{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--linen)}
+.mwc__img,.mwc__video,.mwc__placeholder{width:100%;height:100%;object-fit:cover;display:block}
+.mwc__heading{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:300;color:var(--earth);margin:.5rem 0 1.25rem;line-height:1.2}
+.mwc__text{font-size:.95rem;color:var(--bark);line-height:1.8}
+.mwc__link{display:inline-block;font-size:.85rem;font-weight:500;color:var(--gold);text-decoration:none;margin-top:1rem;transition:opacity .2s}
+.mwc__link:hover{opacity:.75}
+@media(max-width:768px){.mwc__inner,.mwc__inner--image_right .mwc__media,.mwc__inner--image_right .mwc__content{grid-template-columns:1fr;display:block}.mwc__inner--image_right .mwc__media{order:0}.mwc__media{margin-bottom:2rem}}
+</style>
+
+{% schema %}
+{
+  "name": "Media with content",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "image_left",
+          "label": "Image left"
+        },
+        {
+          "value": "image_right",
+          "label": "Image right"
+        }
+      ],
+      "default": "image_left"
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video (Shopify-hosted, overrides image)"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop video",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A compelling headline goes here"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Body text",
+      "default": "<p>Use this section to pair rich media with a strong supporting message. Tell your brand story, highlight a key collection, or introduce a product with the context it deserves.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "ghost",
+          "label": "Ghost"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary link label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_url",
+      "label": "Secondary link URL"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media with content",
+      "category": "Image and text"
+    }
+  ]
+}
+{% endschema %}

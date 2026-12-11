@@ -1,4 +1,4 @@
-<section class="hero-banner hero-banner--{{ section.settings.layout }}" aria-label="Hero">
+<section class="hero-banner hero-banner--{{ section.settings.layout }} color-{{ section.settings.color_scheme }}" aria-label="Hero">
   <div class="hero-banner__content">
     {%- if section.settings.eyebrow != blank -%}
       <p class="eyebrow">{{ section.settings.eyebrow }}</p>
@@ -52,24 +52,117 @@
   "tag": "section",
   "class": "section-hero",
   "settings": [
-    { "type": "select", "id": "layout", "label": "Layout", "options": [{"value":"split","label":"Split (content left, image right)"},{"value":"overlay","label":"Full-width with overlay"}], "default": "split" },
-    { "type": "header", "content": "Content" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Waterloo's Premier Wellness Sanctuary" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Where skin breathes,\n& souls rest." },
-    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Step into a world of unhurried rituals, expert touch, and pure botanical care. Every treatment is a quiet ceremony — crafted just for you." },
-    { "type": "header", "content": "Primary Button" },
-    { "type": "text", "id": "btn1_text", "label": "Text", "default": "Book a Treatment" },
-    { "type": "url", "id": "btn1_url", "label": "Link" },
-    { "type": "header", "content": "Secondary Button" },
-    { "type": "text", "id": "btn2_text", "label": "Text", "default": "Explore Services" },
-    { "type": "url", "id": "btn2_url", "label": "Link" },
-    { "type": "header", "content": "Image" },
-    { "type": "image_picker", "id": "image", "label": "Hero image" },
-    { "type": "header", "content": "Floating Review Card" },
-    { "type": "checkbox", "id": "show_float_card", "label": "Show review card", "default": true },
-    { "type": "text", "id": "rating_line", "label": "Rating line", "default": "4.9 \u00b7 820 verified reviews" },
-    { "type": "text", "id": "rating_quote", "label": "Quote", "default": "\"The most peaceful two hours of my year.\"" }
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "split",
+          "label": "Split (content left, image right)"
+        },
+        {
+          "value": "overlay",
+          "label": "Full-width with overlay"
+        }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Your eyebrow text goes here"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your headline goes here"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Describe your business in a sentence or two. What makes you unique? What can customers expect?"
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "btn1_text",
+      "label": "Text",
+      "default": "Call to action"
+    },
+    {
+      "type": "url",
+      "id": "btn1_url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "btn2_text",
+      "label": "Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "btn2_url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "header",
+      "content": "Floating Review Card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_float_card",
+      "label": "Show review card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_line",
+      "label": "Rating line",
+      "default": "0.0 \u00b7 000 verified reviews"
+    },
+    {
+      "type": "text",
+      "id": "rating_quote",
+      "label": "Quote",
+      "default": "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Your customer quote goes here.\""
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
-  "presets": [{ "name": "Hero Banner" }]
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "category": "Promotional"
+    }
+  ]
 }
 {% endschema %}

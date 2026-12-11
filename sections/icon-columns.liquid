@@ -1,4 +1,4 @@
-<section class="icon-columns section-pad" style="background:{{ section.settings.bg_color }}">
+<section class="icon-columns section-pad color-{{ section.settings.color_scheme }}">
   <div class="container">
     {%- if section.settings.heading != blank -%}
       <div class="section-header section-header--center reveal" style="margin-bottom:2.5rem;">
@@ -52,30 +52,94 @@
   "tag": "section",
   "class": "section-icon-columns",
   "max_blocks": 6,
-  "blocks": [{
-    "type": "column",
-    "name": "Column",
-    "settings": [
-      { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🌿" },
-      { "type": "text", "id": "heading", "label": "Heading" },
-      { "type": "textarea", "id": "text", "label": "Text" },
-      { "type": "text", "id": "link_text", "label": "Link text" },
-      { "type": "url", "id": "link_url", "label": "Link URL" }
-    ]
-  }],
-  "settings": [
-    { "type": "color", "id": "bg_color", "label": "Background colour", "default": "#F5EFE6" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "textarea", "id": "subheading", "label": "Subheading" }
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji)",
+          "default": "\ud83c\udf3f"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
   ],
-  "presets": [{
-    "name": "Icon Columns",
-    "blocks": [
-      { "type": "column", "settings": { "icon": "🌸", "heading": "Personalized Care", "text": "Every visit begins with a conversation about how you're feeling today." } },
-      { "type": "column", "settings": { "icon": "🍃", "heading": "Clean Ingredients", "text": "Certified organic and cruelty-free products in every treatment." } },
-      { "type": "column", "settings": { "icon": "🔔", "heading": "No Rush, Ever", "text": "We never double-book or rush transitions. Your time is completely yours." } }
-    ]
-  }]
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon Columns",
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "icon": "\ud83c\udf38",
+            "heading": "Personalized Care",
+            "text": "Every visit begins with a conversation about how you're feeling today."
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon": "\ud83c\udf43",
+            "heading": "Clean Ingredients",
+            "text": "Certified organic and cruelty-free products in every treatment."
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon": "\ud83d\udd14",
+            "heading": "No Rush, Ever",
+            "text": "We never double-book or rush transitions. Your time is completely yours."
+          }
+        }
+      ],
+      "category": "Text"
+    }
+  ]
 }
 {% endschema %}

@@ -1,4 +1,4 @@
-<section class="booking-banner">
+<section class="booking-banner color-{{ section.settings.color_scheme }}">
   <div class="booking-banner__inner">
     {%- if section.settings.eyebrow != blank -%}<p class="eyebrow eyebrow--light">{{ section.settings.eyebrow }}</p>{%- endif -%}
     <h2 class="booking-banner__heading reveal">{{ section.settings.heading }}</h2>
@@ -15,12 +15,47 @@
   "tag": "section",
   "class": "section-booking-banner",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reserve Your Moment" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Reserve your moment of stillness" },
-    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Cancellations are free up to 24 hours before your appointment." },
-    { "type": "text", "id": "btn_text", "label": "Button text", "default": "Book Now" },
-    { "type": "url", "id": "btn_url", "label": "Button link" }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop Now"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Section subheading or tagline"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Add a policy or info note here"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "Book Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-3"
+    }
   ],
-  "presets": [{ "name": "Booking Banner" }]
+  "presets": [
+    {
+      "name": "Booking Banner",
+      "category": "Promotional"
+    }
+  ]
 }
 {% endschema %}
