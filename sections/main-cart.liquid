@@ -20,9 +20,9 @@
                 <p class="cart-page__item-price">{{ item.price | money }}</p>
                 <div class="cart-page__item-qty">
                   <div class="qty-selector">
-                    <button type="button" class="qty-btn" data-action="decrease" data-line="{{ forloop.index }}" aria-label="Decrease">−</button>
-                    <input type="number" value="{{ item.quantity }}" min="0" data-line="{{ forloop.index }}" class="qty-input cart-qty-input" aria-label="Quantity">
-                    <button type="button" class="qty-btn" data-action="increase" data-line="{{ forloop.index }}" aria-label="Increase">+</button>
+                    <button type="button" class="qty-btn" data-action="decrease" data-line="{{ forloop.index }}" aria-label="{{ 'accessibility.decrease_quantity' | t }}">−</button>
+                    <input type="number" value="{{ item.quantity }}" min="0" data-line="{{ forloop.index }}" class="qty-input cart-qty-input" aria-label="{{ 'products.product.quantity' | t }}">
+                    <button type="button" class="qty-btn" data-action="increase" data-line="{{ forloop.index }}" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
                   </div>
                   <button class="cart-page__remove" data-line="{{ forloop.index }}" data-qty="0">Remove</button>
                 </div>

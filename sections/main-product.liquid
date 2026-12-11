@@ -19,7 +19,7 @@
             {%- if product.media.size > 1 -%}
               <div class="product-gallery__thumbs">
                 {%- for media in product.media -%}
-                  <button class="product-gallery__thumb{% if forloop.first %} product-gallery__thumb--active{% endif %}" data-target="{{ media.id }}" aria-label="View image {{ forloop.index }}">
+                  <button class="product-gallery__thumb{% if forloop.first %} product-gallery__thumb--active{% endif %}" data-target="{{ media.id }}" aria-label="{{ 'accessibility.view_image' | t: index: forloop.index }}">
                     <img src="{{ media | image_url: width: 160 }}" alt="{{ media.alt | escape }}" loading="lazy" width="80" height="80">
                   </button>
                 {%- endfor -%}
@@ -88,11 +88,11 @@
 
               {%- when 'quantity' -%}
                 <div class="product-form__qty" {{ block.shopify_attributes }}>
-                  <label class="product-form__qty-label" for="Qty-{{ section.id }}">Quantity</label>
+                  <label class="product-form__qty-label" for="Qty-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
                   <div class="qty-selector">
-                    <button type="button" class="qty-btn qty-btn--minus" aria-label="Decrease">&#8722;</button>
-                    <input type="number" id="Qty-{{ section.id }}" name="quantity" value="1" min="1" class="qty-input" aria-label="Quantity">
-                    <button type="button" class="qty-btn qty-btn--plus" aria-label="Increase">+</button>
+                    <button type="button" class="qty-btn qty-btn--minus" aria-label="{{ 'accessibility.decrease_quantity' | t }}">&#8722;</button>
+                    <input type="number" id="Qty-{{ section.id }}" name="quantity" value="1" min="1" class="qty-input" aria-label="{{ 'products.product.quantity' | t }}">
+                    <button type="button" class="qty-btn qty-btn--plus" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
                   </div>
                 </div>
 
@@ -135,12 +135,11 @@
               {%- when 'tab_group' -%}
                 {%- assign tab_blocks = section.blocks | where: "type", "tab" -%}
                 {%- if tab_blocks.size > 0 -%}
-                  <div class="product-tabs" style="margin-top:8px;" {{ block.shopify_attributes }}>
-                    <div class="product-tabs__nav" style="display:flex; border-bottom:1px solid rgba(0,0,0,0.12); margin-bottom:16px;">
+                  <div class="product-tabs" data-product-tabs {{ block.shopify_attributes }}>
+                    <div class="product-tabs__nav" role="tablist">
                       {%- for tab in tab_blocks -%}
                         {%- if tab.settings.tab_title != blank -%}
-                          <button class="product-tab__btn" data-tab="{{ tab.id }}"
-                            style="background:none;border:none;padding:10px 20px;cursor:pointer;font-size:0.9em;font-weight:600;opacity:{% if forloop.first %}1{% else %}0.5{% endif %};border-bottom:{% if forloop.first %}2px solid currentColor{% else %}2px solid transparent{% endif %};margin-bottom:-1px;">
+                          <button type="button" class="product-tab__btn" role="tab" id="tab-btn-{{ tab.id }}" data-tab="{{ tab.id }}" aria-controls="tab-{{ tab.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
                             {{ tab.settings.tab_title }}
                           </button>
                         {%- endif -%}
@@ -148,23 +147,12 @@
                     </div>
                     {%- for tab in tab_blocks -%}
                       {%- if tab.settings.tab_title != blank -%}
-                        <div class="product-tab__panel rte" id="tab-{{ tab.id }}" style="{% unless forloop.first %}display:none;{% endunless %}">
+                        <div class="product-tab__panel rte" role="tabpanel" id="tab-{{ tab.id }}" aria-labelledby="tab-btn-{{ tab.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
                           {{ tab.settings.tab_content }}
                         </div>
                       {%- endif -%}
                     {%- endfor -%}
                   </div>
-                  <script>
-                    document.querySelectorAll('.product-tab__btn').forEach(function(btn){
-                      btn.addEventListener('click',function(){
-                        var id=this.dataset.tab;
-                        document.querySelectorAll('.product-tab__btn').forEach(function(b){b.style.opacity='0.5';b.style.borderBottom='2px solid transparent';});
-                        document.querySelectorAll('.product-tab__panel').forEach(function(p){p.style.display='none';});
-                        this.style.opacity='1';this.style.borderBottom='2px solid currentColor';
-                        var p=document.getElementById('tab-'+id);if(p)p.style.display='block';
-                      });
-                    });
-                  </script>
                 {%- endif -%}
 
               {%- when '@app' -%}

@@ -1,11 +1,14 @@
 {% layout none %}
+{%- assign gc_initial = gift_card.initial_value | money_without_trailing_zeros: gift_card.currency -%}
+{%- assign gc_balance = gift_card.balance | money -%}
+{%- assign gc_expiry = gift_card.expires_on | time_tag: format: 'date' -%}
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money_without_trailing_zeros, currency: gift_card.currency }}</title>
+  <title>{{ 'gift_cards.issued.title' | t: value: gc_initial }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
   {{ 'lumiere.css' | asset_url | stylesheet_tag }}
@@ -46,7 +49,7 @@
     <div class="gift-card__card">
       <div class="gift-card__amount">
         {%- if gift_card.balance != gift_card.initial_value -%}
-          <p class="gift-card__balance">{{ 'gift_cards.issued.remaining_html' | t: balance: gift_card.balance | money }}</p>
+          <p class="gift-card__balance">{{ 'gift_cards.issued.remaining_html' | t: balance: gc_balance }}</p>
         {%- endif -%}
         {{ gift_card.initial_value | money_without_trailing_zeros: gift_card.currency }}
       </div>
@@ -60,7 +63,7 @@
     </div>
 
     {%- if gift_card.expired and gift_card.enabled -%}
-      <p>{{ 'gift_cards.issued.expired' | t: expiry: gift_card.expires_on | date: format: 'basic' }}</p>
+      <p>{{ 'gift_cards.issued.expired' | t: expiry: gc_expiry }}</p>
     {%- endif -%}
 
     {%- if gift_card.enabled == false -%}

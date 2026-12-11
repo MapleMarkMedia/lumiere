@@ -10,6 +10,12 @@
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
   const on = (el, ev, fn, opts) => el && el.addEventListener(ev, fn, opts);
   const off = (el, ev, fn) => el && el.removeEventListener(ev, fn);
+  /* Hide/show a panel for both assistive tech and keyboard users (aria-hidden + inert). */
+  const setHidden = (el, hidden) => {
+    if (!el) return;
+    el.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+    if (hidden) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+  };
 
   /* ── TOAST ── */
   const Toast = {
@@ -41,8 +47,9 @@
     close() {
       this.el.classList.remove('is-open');
       document.body.style.overflow = '';
-      this.callbacks.forEach(fn => fn());
+      const callbacks = this.callbacks;
       this.callbacks = [];
+      callbacks.forEach(fn => fn());
     }
   };
 
@@ -84,6 +91,40 @@
     }
   };
 
+  /* ── PRODUCT TABS (WAI-ARIA tabs pattern; delegated so it survives editor re-renders) ── */
+  const ProductTabs = {
+    select(btn) {
+      const group = btn.closest('[data-product-tabs]');
+      if (!group) return;
+      $$('[role="tab"]', group).forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.tabIndex = active ? 0 : -1;
+        const panel = document.getElementById(b.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !active;
+      });
+      btn.focus();
+    },
+    init() {
+      on(document, 'click', e => {
+        const btn = e.target.closest('[data-product-tabs] [role="tab"]');
+        if (btn) this.select(btn);
+      });
+      on(document, 'keydown', e => {
+        const btn = e.target.closest('[data-product-tabs] [role="tab"]');
+        if (!btn) return;
+        const tabs = $$('[role="tab"]', btn.closest('[data-product-tabs]'));
+        const i = tabs.indexOf(btn);
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); this.select(next); }
+      });
+    }
+  };
+
   /* ── MOBILE NAV ── */
   const MobileNav = {
     nav: null,
@@ -101,7 +142,7 @@
     open() {
       if (!this.nav) return;
       this.nav.classList.add('is-open');
-      this.nav.setAttribute('aria-hidden', 'false');
+      setHidden(this.nav, false);
       this.toggle.setAttribute('aria-expanded', 'true');
       this.toggle.classList.add('is-open');
       Overlay.open(() => this.close());
@@ -111,7 +152,7 @@
     close() {
       if (!this.nav) return;
       this.nav.classList.remove('is-open');
-      this.nav.setAttribute('aria-hidden', 'true');
+      setHidden(this.nav, true);
       this.toggle.setAttribute('aria-expanded', 'false');
       this.toggle.classList.remove('is-open');
       Overlay.close();
@@ -138,14 +179,14 @@
     open() {
       if (!this.bar) return;
       this.bar.classList.add('is-open');
-      this.bar.setAttribute('aria-hidden', 'false');
+      setHidden(this.bar, false);
       this.toggle.setAttribute('aria-expanded', 'true');
       setTimeout(() => this.input && this.input.focus(), 50);
     },
     close() {
       if (!this.bar) return;
       this.bar.classList.remove('is-open');
-      this.bar.setAttribute('aria-hidden', 'true');
+      setHidden(this.bar, true);
       this.toggle.setAttribute('aria-expanded', 'false');
     }
   };
@@ -201,7 +242,7 @@
     open() {
       if (!this.drawer) return;
       this.drawer.classList.add('is-open');
-      this.drawer.setAttribute('aria-hidden', 'false');
+      setHidden(this.drawer, false);
       this.toggle.setAttribute('aria-expanded', 'true');
       Overlay.open(() => this.close());
       this.releaseFocus = trapFocus(this.drawer);
@@ -211,7 +252,7 @@
     close() {
       if (!this.drawer) return;
       this.drawer.classList.remove('is-open');
-      this.drawer.setAttribute('aria-hidden', 'true');
+      setHidden(this.drawer, true);
       this.toggle.setAttribute('aria-expanded', 'false');
       Overlay.close();
       if (this.releaseFocus) { this.releaseFocus(); this.releaseFocus = null; }
@@ -592,6 +633,7 @@
     Toast.init();
     Overlay.init();
     Header.init();
+    ProductTabs.init();
     MobileNav.init();
     SearchBar.init();
     CartDrawer.init();

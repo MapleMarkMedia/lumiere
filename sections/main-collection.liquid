@@ -24,7 +24,7 @@
         {%- if section.settings.show_sort -%}
           <div class="sort-select">
             <label for="SortSelect" class="sr-only">Sort by</label>
-            <select id="SortSelect" class="sort-select__input" aria-label="Sort products">
+            <select id="SortSelect" class="sort-select__input" aria-label="{{ 'accessibility.sort_products' | t }}">
               {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
               {%- for option in collection.sort_options -%}
                 <option value="{{ option.value }}" {% if option.value == sort_by %}selected="selected"{% endif %}>{{ option.name }}</option>
@@ -107,7 +107,7 @@
               {%- endfor -%}
             </ul>
             {%- if paginate.pages > 1 -%}
-              <nav class="pagination" aria-label="Pagination">
+              <nav class="pagination" aria-label="{{ 'accessibility.pagination' | t }}">
                 {%- if paginate.previous -%}
                   <a href="{{ paginate.previous.url }}" class="btn btn--ghost pagination__prev">
                     &larr; Previous

@@ -573,3 +573,18 @@ ul,ol{list-style:none}
   .product-grid--2-col,.product-grid--3-col{grid-template-columns:1fr}
   .cart-page__layout{grid-template-columns:1fr}
 }
+
+/* ── Product tabs (accessible tabs pattern; replaces former inline styles) ── */
+.product-tabs{margin-top:8px}
+.product-tabs__nav{display:flex;flex-wrap:wrap;border-bottom:1px solid rgba(0,0,0,.12);margin-bottom:16px}
+.product-tab__btn{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 20px;cursor:pointer;font:inherit;font-size:.9em;font-weight:600;color:inherit;opacity:.75}
+.product-tab__btn[aria-selected="true"]{opacity:1;border-bottom-color:currentColor}
+.product-tab__btn:hover{opacity:1}
+.product-tab__panel[hidden]{display:none}
+
+/* ── Respect reduced-motion preference (WCAG 2.3.3 / 2.2.2) ── */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}

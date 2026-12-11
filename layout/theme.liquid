@@ -61,12 +61,11 @@
     .btn--primary, .btn-primary { background: var(--btn-bg); color: var(--btn-txt); border-radius: var(--btn-r); }
     .btn--ghost, .btn-ghost, .btn--nav { border-radius: var(--btn-r); }
     {%- unless settings.show_announcement %}.announcement-bar { display: none; }{%- endunless -%}
-    {%- if settings.custom_css != blank %}{{ settings.custom_css }}{%- endif -%}
   </style>
 </head>
 
 <body class="template-{{ template.name }}">
-  <a class="skip-to-content" href="#MainContent">Skip to content</a>
+  <a class="skip-to-content" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
   {%- section 'header' -%}
 
@@ -80,6 +79,6 @@
   <div id="LumiereOverlay" class="site-overlay" aria-hidden="true"></div>
   <div id="LumiereToast" class="toast" role="status" aria-live="polite"></div>
 
-  {{ 'lumiere.js' | asset_url | script_tag }}
+  <script src="{{ 'lumiere.js' | asset_url }}" defer></script>
 </body>
 </html>
