@@ -51,8 +51,8 @@ ul,ol{list-style:none}
 .section-pad{padding:clamp(3.5rem,8vw,7rem) var(--gutter)}
 
 /* ── TYPOGRAPHY ── */
-.eyebrow{font-size:.63rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:400;display:inline-flex;align-items:center;gap:.75rem;margin-bottom:.9rem}
-.eyebrow::before,.eyebrow::after{content:'';display:block;width:22px;height:1px;background:var(--gold)}
+.eyebrow{font-size:.63rem;letter-spacing:.26em;text-transform:uppercase;color:var(--scheme-text,var(--gold));font-weight:400;display:inline-flex;align-items:center;gap:.75rem;margin-bottom:.9rem}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:22px;height:1px;background:var(--scheme-text,var(--gold))}
 .eyebrow--light{color:rgba(196,162,101,.75)}
 .eyebrow--light::before,.eyebrow--light::after{background:rgba(196,162,101,.4)}
 .section-heading{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.1;color:var(--deep)}
@@ -184,6 +184,8 @@ ul,ol{list-style:none}
 .hero-banner--overlay .hero-banner__media{position:absolute;inset:0}
 .hero-banner--overlay::after{content:'';position:absolute;inset:0;background:rgba(44,36,32,.45);z-index:1}
 .hero-banner--overlay .hero-banner__heading,.hero-banner--overlay .hero-banner__sub{color:var(--white)}
+.hero-banner--overlay .eyebrow{color:var(--gold)}
+.hero-banner--overlay .eyebrow::before,.hero-banner--overlay .eyebrow::after{background:var(--gold)}
 
 .hero-banner__content{display:flex;flex-direction:column;justify-content:center;padding:clamp(3rem,8vw,7rem) clamp(2rem,6vw,6rem);animation:fadeUp .9s var(--ease) .1s both}
 .hero-banner__heading{font-family:var(--serif);font-size:clamp(3rem,6vw,5.5rem);font-weight:300;line-height:1.06;color:var(--scheme-text,var(--earth));margin-bottom:1.5rem;white-space:pre-wrap}
@@ -588,7 +590,7 @@ ul,ol{list-style:none}
 .color-scheme-3 .section-sub,
 .color-scheme-4 .section-sub{color:var(--scheme-text-muted,rgba(249,246,242,.75))}
 .color-scheme-3 .eyebrow,
-.color-scheme-4 .eyebrow{color:var(--gold)}
+.color-scheme-4 .eyebrow{color:var(--scheme-text,var(--gold))}
 .color-scheme-3 .rte,
 .color-scheme-4 .rte{color:var(--scheme-text-muted,rgba(249,246,242,.8))}
 .color-scheme-3 a:not(.btn),
