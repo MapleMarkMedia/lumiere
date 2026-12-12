@@ -1,4 +1,4 @@
-<section class="carousel-section section-pad color-{{ section.settings.color_scheme }}">
+<section class="carousel-section section-pad color-{{ section.settings.color_scheme }}" data-carousel>
   <div class="container">
     {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
       <div class="section-header section-header--{{ section.settings.header_align }} reveal" style="margin-bottom:2rem;">
@@ -60,10 +60,10 @@
     </div>
 
     {%- if section.settings.show_arrows -%}
-      <button class="carousel-section__arrow carousel-section__arrow--prev" data-target="carousel-{{ section.id }}" aria-label="Scroll left">
+      <button type="button" class="carousel-section__arrow carousel-section__arrow--prev" data-target="carousel-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 4l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
-      <button class="carousel-section__arrow carousel-section__arrow--next" data-target="carousel-{{ section.id }}" aria-label="Scroll right">
+      <button type="button" class="carousel-section__arrow carousel-section__arrow--next" data-target="carousel-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     {%- endif -%}
@@ -92,19 +92,10 @@
 .carousel-section__arrow:hover{box-shadow:0 4px 20px rgba(44,36,32,.18)}
 .carousel-section__arrow--prev{left:-.5rem}
 .carousel-section__arrow--next{right:-.5rem}
+.carousel-section__arrow:disabled{opacity:.35;cursor:default;box-shadow:none}
 @media(max-width:768px){.carousel-section__arrow{display:none}}
 </style>
 
-<script>
-document.querySelectorAll('.carousel-section__arrow').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var track = document.getElementById(this.dataset.target);
-    var item = track.querySelector('.carousel-section__item');
-    var w = item ? item.offsetWidth + 20 : 300;
-    track.scrollBy({ left: this.classList.contains('carousel-section__arrow--next') ? w : -w, behavior: 'smooth' });
-  });
-});
-</script>
 
 {% schema %}
 {

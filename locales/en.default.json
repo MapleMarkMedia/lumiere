@@ -43,7 +43,14 @@
         "one": "{{ count }} item",
         "other": "{{ count }} items"
       },
-      "continue_shopping": "Continue Shopping"
+      "continue_shopping": "Continue Shopping",
+    "shop_link": "Shop the Boutique",
+    "drawer_note": "Taxes and shipping calculated at checkout.",
+    "remove": "Remove",
+    "added_toast": "{{ title }} added to your bag",
+    "add_error": "Couldn't add to bag. Please try again.",
+    "update_error": "Couldn't update your bag. Please try again.",
+    "updated": "Bag updated"
     }
   },
   "collections": {
@@ -109,6 +116,9 @@
     "previous_slide": "Previous slide",
     "next_slide": "Next slide",
     "go_to_slide": "Go to slide {{ index }}",
+    "slide_n_of_total": "{{ index }} of {{ total }}",
+    "pause_slideshow": "Pause slideshow",
+    "play_slideshow": "Play slideshow",
     "play_video": "Play video",
     "scroll_left": "Scroll left",
     "scroll_right": "Scroll right",

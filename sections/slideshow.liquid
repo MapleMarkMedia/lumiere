@@ -1,7 +1,11 @@
-<section class="slideshow color-{{ section.settings.color_scheme }}" style="--slideshow-h:{{ section.settings.slide_height | default: '70' }}vh">
-  <div class="slideshow__track" id="slideshow-{{ section.id }}" aria-label="{{ 'accessibility.slideshow' | t }}">
+<section class="slideshow color-{{ section.settings.color_scheme }}" style="--slideshow-h:{{ section.settings.slide_height | default: '70' }}vh"
+  data-slideshow data-autoplay="{{ section.settings.autoplay | default: false }}" data-speed="{{ section.settings.autoplay_speed | default: 5000 }}"
+  role="region" aria-roledescription="carousel" aria-label="{{ 'accessibility.slideshow' | t }}">
+  <div class="slideshow__track" id="slideshow-{{ section.id }}">
     {%- for block in section.blocks -%}
-      <div class="slideshow__slide {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }} aria-hidden="{% unless forloop.first %}true{% endunless %}">
+      <div class="slideshow__slide {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }}
+        role="group" aria-roledescription="slide" aria-label="{{ 'accessibility.slide_n_of_total' | t: index: forloop.index, total: section.blocks.size | escape }}"
+        {% unless forloop.first %}aria-hidden="true" inert{% endunless %}>
         {%- if block.settings.image -%}
           <img
             src="{{ block.settings.image | image_url: width: 2000 }}"
@@ -35,15 +39,23 @@
   </div>
 
   {%- if section.blocks.size > 1 -%}
-    <button class="slideshow__arrow slideshow__arrow--prev" aria-label="{{ 'accessibility.previous_slide' | t }}">
+    <button type="button" class="slideshow__arrow slideshow__arrow--prev" aria-label="{{ 'accessibility.previous_slide' | t }}">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 4l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <button class="slideshow__arrow slideshow__arrow--next" aria-label="{{ 'accessibility.next_slide' | t }}">
+    <button type="button" class="slideshow__arrow slideshow__arrow--next" aria-label="{{ 'accessibility.next_slide' | t }}">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
+    {%- if section.settings.autoplay -%}
+      <button type="button" class="slideshow__pause" aria-pressed="false"
+        data-label-pause="{{ 'accessibility.pause_slideshow' | t | escape }}" data-label-play="{{ 'accessibility.play_slideshow' | t | escape }}"
+        aria-label="{{ 'accessibility.pause_slideshow' | t }}">
+        <svg class="slideshow__pause-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg>
+        <svg class="slideshow__play-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg>
+      </button>
+    {%- endif -%}
     <div class="slideshow__dots">
       {%- for block in section.blocks -%}
-        <button class="slideshow__dot {% if forloop.first %}is-active{% endif %}" aria-label="{{ 'accessibility.go_to_slide' | t: index: forloop.index }}"></button>
+        <button type="button" class="slideshow__dot {% if forloop.first %}is-active{% endif %}" aria-label="{{ 'accessibility.go_to_slide' | t: index: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
       {%- endfor -%}
     </div>
   {%- endif -%}
@@ -68,44 +80,18 @@
 .slideshow__dots{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;z-index:2}
 .slideshow__dot{width:8px;height:8px;border-radius:50%;background:rgba(249,246,242,.45);border:none;cursor:pointer;padding:0;transition:background .2s,transform .2s}
 .slideshow__dot.is-active{background:var(--white);transform:scale(1.25)}
+.slideshow__pause{position:absolute;bottom:1.1rem;right:1.5rem;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(249,246,242,.18);border:1px solid rgba(249,246,242,.3);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(8px)}
+.slideshow__pause:hover{background:rgba(249,246,242,.32)}
+.slideshow__pause .slideshow__play-icon{display:none}
+.slideshow__pause[aria-pressed="true"] .slideshow__pause-icon{display:none}
+.slideshow__pause[aria-pressed="true"] .slideshow__play-icon{display:block}
+.slideshow__dot{position:relative}
+.slideshow__dot::after{content:"";position:absolute;inset:-10px}
+.slideshow__slide[inert]{visibility:hidden}
+.slideshow{touch-action:pan-y}
 @media(max-width:768px){.slideshow__arrow{display:none}}
 </style>
 
-<script>
-(function(){
-  var el = document.getElementById('slideshow-{{ section.id }}');
-  if(!el) return;
-  var section = el.closest('.slideshow');
-  var slides = el.querySelectorAll('.slideshow__slide');
-  var dots = section.querySelectorAll('.slideshow__dot');
-  var current = 0;
-  var timer;
-
-  function goTo(n){
-    slides[current].classList.remove('is-active');
-    slides[current].setAttribute('aria-hidden','true');
-    dots[current] && dots[current].classList.remove('is-active');
-    current = (n + slides.length) % slides.length;
-    slides[current].classList.add('is-active');
-    slides[current].setAttribute('aria-hidden','false');
-    dots[current] && dots[current].classList.add('is-active');
-  }
-
-  {% if section.settings.autoplay %}
-  function startTimer(){ timer = setInterval(function(){ goTo(current + 1); }, {{ section.settings.autoplay_speed | default: 5000 }}); }
-  function stopTimer(){ clearInterval(timer); }
-  startTimer();
-  section.addEventListener('mouseenter', stopTimer);
-  section.addEventListener('mouseleave', startTimer);
-  {% endif %}
-
-  var prev = section.querySelector('.slideshow__arrow--prev');
-  var next = section.querySelector('.slideshow__arrow--next');
-  prev && prev.addEventListener('click', function(){ goTo(current - 1); });
-  next && next.addEventListener('click', function(){ goTo(current + 1); });
-  dots.forEach(function(dot, i){ dot.addEventListener('click', function(){ goTo(i); }); });
-})();
-</script>
 
 {% schema %}
 {

@@ -706,3 +706,9 @@ ul,ol{list-style:none}
 
 .app-blocks{max-width:var(--max);margin:0 auto;padding:1rem var(--gutter)}
 .app-blocks__item+.app-blocks__item{margin-top:1rem}
+
+/* Cart: busy states while a change is in flight */
+.cart-drawer.is-busy .cart-drawer__body{opacity:.65;pointer-events:none;transition:opacity .15s}
+.cart-item.is-updating{opacity:.5}
+.cart-page__layout.is-busy{opacity:.65;pointer-events:none;transition:opacity .15s}
+.product-form__submit.is-adding{opacity:.7;cursor:progress}

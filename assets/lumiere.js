@@ -157,6 +157,21 @@
     }
   };
 
+  /* ── CART HELPERS ── */
+  const Cart = {
+    // Turn a failed Shopify response into something worth showing (e.g. "All 3 are in your bag")
+    async errorFrom(res, fallback) {
+      try {
+        const data = await res.clone().json();
+        return data.description || data.message || fallback;
+      } catch (e) { return fallback; }
+    },
+    msg(key, fallback) {
+      const d = document.getElementById('CartDrawer');
+      return (d && d.dataset[key]) || fallback;
+    }
+  };
+
   /* ── CART DRAWER ── */
   const CartDrawer = {
     drawer: null,
@@ -165,6 +180,7 @@
     continue_btn: null,
     badge: null,
     releaseFocus: null,
+    busy: false,
 
     init() {
       this.drawer = $('#CartDrawer');
@@ -174,15 +190,14 @@
       this.badge = $('#CartBadge');
 
       on(this.toggle, 'click', () => this.isOpen() ? this.close() : this.open());
-      on(this.close_btn, 'click', () => this.close());
-      on(this.continue_btn, 'click', () => this.close());
+      this.bindClose();
 
-      // Qty & remove buttons (delegated)
+      // Qty & remove buttons (delegated, so they survive every drawer refresh)
       on(document, 'click', e => {
         const qtyBtn = e.target.closest('.qty-btn[data-key]');
         const removeBtn = e.target.closest('.cart-item__remove[data-key]');
-        if (qtyBtn) { e.preventDefault(); this.updateItem(qtyBtn.dataset.key, parseInt(qtyBtn.dataset.qty)); }
-        if (removeBtn) { e.preventDefault(); this.updateItem(removeBtn.dataset.key, 0); }
+        if (qtyBtn) { e.preventDefault(); this.updateItem(qtyBtn.dataset.key, parseInt(qtyBtn.dataset.qty, 10), qtyBtn.dataset.action); }
+        if (removeBtn) { e.preventDefault(); this.updateItem(removeBtn.dataset.key, 0, 'remove'); }
       });
 
       // Quick add buttons
@@ -198,38 +213,54 @@
         e.preventDefault();
         // Quantity and variant controls can sit outside the <form> (linked through the form attribute)
         const variantId = form.elements['id'].value;
-        const qty = parseInt(form.elements['quantity']?.value || 1);
+        const qty = parseInt(form.elements['quantity']?.value || 1, 10);
         const btn = form.querySelector('.product-form__submit');
         this.addItem(variantId, qty, btn);
       });
     },
 
+    bindClose() {
+      this.close_btn = $('#CartDrawerClose');
+      this.continue_btn = $('#CartContinue');
+      on(this.close_btn, 'click', () => this.close());
+      on(this.continue_btn, 'click', () => this.close());
+    },
+
     isOpen() { return this.drawer && this.drawer.classList.contains('is-open'); },
 
     open() {
-      if (!this.drawer) return;
+      if (!this.drawer || this.isOpen()) return;
       this.drawer.classList.add('is-open');
       setHidden(this.drawer, false);
-      this.toggle.setAttribute('aria-expanded', 'true');
+      this.toggle && this.toggle.setAttribute('aria-expanded', 'true');
       Overlay.open(() => this.close());
       this.releaseFocus = trapFocus(this.drawer);
       this.close_btn && this.close_btn.focus();
     },
 
     close() {
-      if (!this.drawer) return;
+      if (!this.drawer || !this.isOpen()) return;
       this.drawer.classList.remove('is-open');
       setHidden(this.drawer, true);
-      this.toggle.setAttribute('aria-expanded', 'false');
+      this.toggle && this.toggle.setAttribute('aria-expanded', 'false');
       Overlay.close();
       if (this.releaseFocus) { this.releaseFocus(); this.releaseFocus = null; }
       this.toggle && this.toggle.focus();
     },
 
+    setBusy(state) {
+      this.busy = state;
+      if (this.drawer) {
+        this.drawer.classList.toggle('is-busy', state);
+        this.drawer.setAttribute('aria-busy', state ? 'true' : 'false');
+      }
+    },
+
     async addItem(variantId, quantity, triggerEl) {
+      if (this.busy) return;
+      this.setBusy(true);
       if (triggerEl) {
         triggerEl.disabled = true;
-        triggerEl.dataset.originalText = triggerEl.textContent;
         triggerEl.classList.add('is-adding');
       }
       try {
@@ -238,11 +269,12 @@
           headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
           body: JSON.stringify({ id: variantId, quantity })
         });
-        if (!res.ok) throw new Error('Add to cart failed');
+        if (!res.ok) throw new Error(await Cart.errorFrom(res, Cart.msg('msgAddError', 'Couldn\'t add to bag. Please try again.')));
         const item = await res.json();
         await this.refreshDrawer();
+        this.setBusy(false);
         this.open();
-        Toast.show(`${item.product_title} added to your bag 🛍`);
+        Toast.show(Cart.msg('msgAdded', '%TITLE% added to your bag').replace('%TITLE%', item.product_title));
         if (triggerEl) {
           triggerEl.classList.remove('is-adding');
           triggerEl.classList.add('is-added');
@@ -252,30 +284,51 @@
           }, 1200);
         }
       } catch (err) {
-        console.error(err);
-        Toast.show('Couldn\'t add to bag. Please try again.');
+        this.setBusy(false);
+        Toast.show(err.message || Cart.msg('msgAddError', 'Couldn\'t add to bag. Please try again.'), 4500);
         if (triggerEl) { triggerEl.disabled = false; triggerEl.classList.remove('is-adding'); }
       }
     },
 
-    async updateItem(key, quantity) {
+    async updateItem(key, quantity, action) {
+      if (this.busy) return;
+      this.setBusy(true);
+      const row = $$('.cart-item', this.drawer).find(li => li.dataset.key === key);
+      row && row.classList.add('is-updating');
       try {
         const res = await fetch('/cart/change.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
           body: JSON.stringify({ id: key, quantity })
         });
-        if (!res.ok) throw new Error('Cart update failed');
+        if (!res.ok) throw new Error(await Cart.errorFrom(res, Cart.msg('msgUpdateError', 'Couldn\'t update your bag. Please try again.')));
         await this.refreshDrawer();
+        this.restoreFocus(key, action, quantity);
       } catch (err) {
-        console.error(err);
-        Toast.show('Couldn\'t update bag. Please try again.');
+        row && row.classList.remove('is-updating');
+        Toast.show(err.message || Cart.msg('msgUpdateError', 'Couldn\'t update your bag. Please try again.'), 4500);
       }
+      this.setBusy(false);
+    },
+
+    // The drawer markup is replaced on every change, so put keyboard focus back where the person was
+    restoreFocus(key, action, quantity) {
+      if (!this.isOpen()) return;
+      let target = null;
+      if (quantity > 0) {
+        target = $$('.qty-btn[data-key]', this.drawer).find(b => b.dataset.key === key && b.dataset.action === action);
+      }
+      if (!target) {
+        // Nothing left to adjust: move to the first control that is actually visible (the footer is hidden for an empty bag)
+        const visible = el => el && el.offsetParent !== null;
+        target = [$('.cart-item .qty-btn[data-key]', this.drawer), $('#CartContinue', this.drawer), $('#CartDrawerShopLink', this.drawer), this.close_btn].find(visible);
+      }
+      target && target.focus();
     },
 
     async refreshDrawer() {
       try {
-        const res = await fetch('/?sections=cart-drawer');
+        const res = await fetch('/?sections=cart-drawer', { headers: { 'X-Requested-With': 'XMLHttpRequest' }, cache: 'no-store' });
         const data = await res.json();
         if (data['cart-drawer']) {
           const tmp = document.createElement('div');
@@ -283,11 +336,7 @@
           const newDrawer = tmp.querySelector('#CartDrawer');
           if (newDrawer && this.drawer) {
             this.drawer.innerHTML = newDrawer.innerHTML;
-            // Re-bind close buttons inside refreshed drawer
-            this.close_btn = this.drawer.querySelector('#CartDrawerClose');
-            this.continue_btn = this.drawer.querySelector('#CartContinue');
-            on(this.close_btn, 'click', () => this.close());
-            on(this.continue_btn, 'click', () => this.close());
+            this.bindClose();
           }
         }
         await this.refreshCount();
@@ -298,7 +347,7 @@
 
     async refreshCount() {
       try {
-        const res = await fetch('/cart.js');
+        const res = await fetch('/cart.js', { cache: 'no-store' });
         const cart = await res.json();
         const count = cart.item_count;
         $$('#CartBadge, #CartDrawerCount').forEach(el => {
@@ -409,17 +458,32 @@
 
   /* ── QTY SELECTOR (product page) ── */
   const QtySelector = {
+    clamp(input, value) {
+      const min = parseInt(input.min, 10);
+      const max = parseInt(input.max, 10);
+      let v = isNaN(value) ? (isNaN(min) ? 1 : min) : value;
+      if (!isNaN(min)) v = Math.max(min, v);
+      else v = Math.max(1, v);
+      if (!isNaN(max)) v = Math.min(max, v);
+      return v;
+    },
     init() {
       on(document, 'click', e => {
         const btn = e.target.closest('.qty-btn');
-        if (!btn || btn.dataset.key) return; // cart drawer handled separately
+        // Cart drawer (data-key) and cart page (data-line) buttons are handled by their own modules
+        if (!btn || btn.dataset.key || btn.dataset.line) return;
         const wrap = btn.closest('.qty-selector');
         if (!wrap) return;
         const input = wrap.querySelector('.qty-input');
         if (!input) return;
-        const current = parseInt(input.value) || 1;
+        const current = parseInt(input.value, 10) || 1;
         const delta = btn.classList.contains('qty-btn--minus') ? -1 : 1;
-        input.value = Math.max(1, current + delta);
+        input.value = this.clamp(input, current + delta);
+      });
+      on(document, 'change', e => {
+        const input = e.target.closest && e.target.closest('.qty-input');
+        if (!input || input.classList.contains('cart-qty-input')) return;
+        input.value = this.clamp(input, parseInt(input.value, 10));
       });
     }
   };
@@ -590,6 +654,8 @@
 
   /* ── CART PAGE QTY ── */
   const CartPage = {
+    busy: false,
+    timer: null,
     init() {
       on(document, 'click', e => {
         const btn = e.target.closest('.qty-btn[data-line]');
@@ -597,27 +663,66 @@
         if (btn) {
           const input = btn.closest('.qty-selector')?.querySelector('.cart-qty-input');
           if (input) {
-            const action = btn.dataset.action;
-            const current = parseInt(input.value) || 1;
-            input.value = action === 'decrease' ? Math.max(0, current - 1) : current + 1;
-            this.updateLine(parseInt(btn.dataset.line), parseInt(input.value));
+            const current = parseInt(input.value, 10) || 0;
+            const next = btn.dataset.action === 'decrease' ? Math.max(0, current - 1) : current + 1;
+            input.value = next;
+            this.queue(parseInt(btn.dataset.line, 10), next, btn.dataset.action);
           }
         }
-        if (removeBtn) this.updateLine(parseInt(removeBtn.dataset.line), 0);
+        if (removeBtn) this.queue(parseInt(removeBtn.dataset.line, 10), 0, 'remove', 0);
+      });
+      // Typing a quantity
+      on(document, 'change', e => {
+        const input = e.target.closest && e.target.closest('.cart-qty-input');
+        if (!input) return;
+        const v = Math.max(0, parseInt(input.value, 10) || 0);
+        input.value = v;
+        this.queue(parseInt(input.dataset.line, 10), v, 'input', 0);
       });
     },
-    async updateLine(line, qty) {
+    // Quick repeated clicks on +/- are combined into one request
+    queue(line, qty, action, delay = 350) {
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.updateLine(line, qty, action), delay);
+    },
+    async updateLine(line, qty, action) {
+      if (this.busy) { this.queue(line, qty, action, 200); return; }
+      const layout = $('.cart-page__layout');
+      this.busy = true;
+      layout && layout.classList.add('is-busy');
       try {
         const res = await fetch('/cart/change.js', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
           body: JSON.stringify({ line, quantity: qty })
         });
-        if (!res.ok) throw new Error();
-        window.location.reload();
-      } catch(e) {
-        Toast.show('Couldn\'t update cart. Please try again.');
+        if (!res.ok) throw new Error(await Cart.errorFrom(res, Cart.msg('msgUpdateError', 'Couldn\'t update your bag. Please try again.')));
+        await this.refresh(line, action, qty);
+        CartDrawer.refreshDrawer();
+      } catch (e) {
+        layout && layout.classList.remove('is-busy');
+        Toast.show(e.message || Cart.msg('msgUpdateError', 'Couldn\'t update your bag. Please try again.'), 4500);
+        await this.refresh(line, action, -1).catch(() => {});
       }
+      this.busy = false;
+    },
+    // Re-render the cart section in place (no page reload, no scroll jump)
+    async refresh(line, action, qty) {
+      const holder = $('.cart-page__layout')?.closest('.shopify-section') || $('.cart-page')?.closest('.shopify-section');
+      if (!holder) { window.location.reload(); return; }
+      const id = holder.id.replace('shopify-section-', '');
+      const res = await fetch(window.location.pathname + '?section_id=' + encodeURIComponent(id), { cache: 'no-store' });
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const fresh = doc.querySelector('.shopify-section') || doc.body;
+      holder.innerHTML = fresh.innerHTML;
+      let target = null;
+      if (qty !== 0) target = $$('.qty-btn[data-line]', holder).find(b => parseInt(b.dataset.line, 10) === line && b.dataset.action === action) || $$('.cart-qty-input', holder).find(i => parseInt(i.dataset.line, 10) === line);
+      if (!target) target = $('.qty-btn[data-line]', holder);
+      target && target.focus();
+      CartDrawer.refreshCount();
+      const msg = Cart.msg('msgUpdated', '');
+      if (msg && qty !== -1) Toast.show(msg, 1800);
     }
   };
 
@@ -655,6 +760,137 @@
     }
   };
 
+  const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── SLIDESHOW ── */
+  const Slideshow = {
+    init(root) {
+      $$('[data-slideshow]', root || document).forEach(el => { if (!el._slideshow) el._slideshow = this.create(el); });
+    },
+    create(el) {
+      const slides = $$('.slideshow__slide', el);
+      const dots = $$('.slideshow__dot', el);
+      const prev = $('.slideshow__arrow--prev', el);
+      const next = $('.slideshow__arrow--next', el);
+      const pauseBtn = $('.slideshow__pause', el);
+      const track = $('.slideshow__track', el);
+      const speed = Math.max(2000, parseInt(el.dataset.speed, 10) || 5000);
+      const wantsAutoplay = el.dataset.autoplay === 'true' && slides.length > 1;
+      let current = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
+      let timer = null;
+      let userPaused = reducedMotion();   // never start moving on its own for people who asked for less motion
+      let hovering = false;
+      let focusInside = false;
+      let editorHold = false;
+
+      const go = n => {
+        if (slides.length < 2) return;
+        slides[current].classList.remove('is-active');
+        slides[current].setAttribute('aria-hidden', 'true');
+        slides[current].inert = true;
+        dots[current] && (dots[current].classList.remove('is-active'), dots[current].removeAttribute('aria-current'));
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('is-active');
+        slides[current].removeAttribute('aria-hidden');
+        slides[current].inert = false;
+        dots[current] && (dots[current].classList.add('is-active'), dots[current].setAttribute('aria-current', 'true'));
+      };
+
+      const running = () => wantsAutoplay && !userPaused && !hovering && !focusInside && !editorHold && !document.hidden;
+      const sync = () => {
+        clearInterval(timer);
+        timer = null;
+        // Screen readers hear slide changes only when the show is not moving by itself
+        track && track.setAttribute('aria-live', running() ? 'off' : 'polite');
+        if (running()) timer = setInterval(() => go(current + 1), speed);
+        if (pauseBtn) {
+          pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+          pauseBtn.setAttribute('aria-label', userPaused ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause);
+        }
+      };
+
+      const step = dir => { go(current + dir); sync(); };
+      prev && on(prev, 'click', () => step(-1));
+      next && on(next, 'click', () => step(1));
+      dots.forEach((d, i) => on(d, 'click', () => { go(i); sync(); }));
+      pauseBtn && on(pauseBtn, 'click', () => { userPaused = !userPaused; sync(); });
+
+      on(el, 'mouseenter', () => { hovering = true; sync(); });
+      on(el, 'mouseleave', () => { hovering = false; sync(); });
+      on(el, 'focusin', () => { focusInside = true; sync(); });
+      on(el, 'focusout', e => { if (!el.contains(e.relatedTarget)) { focusInside = false; sync(); } });
+      on(el, 'keydown', e => {
+        if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+      });
+
+      // Swipe on touch screens (the arrows are hidden on mobile)
+      let x0 = null, y0 = null;
+      on(el, 'touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      on(el, 'touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        const dy = e.changedTouches[0].clientY - y0;
+        x0 = y0 = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      on(document, 'visibilitychange', sync);
+
+      // Theme editor: show the slide being edited and hold the autoplay while editing
+      on(el, 'shopify:block:select', e => {
+        const i = slides.indexOf(e.target.closest('.slideshow__slide'));
+        if (i > -1) go(i);
+        editorHold = true; sync();
+      });
+      on(el, 'shopify:block:deselect', () => { editorHold = false; sync(); });
+
+      slides.forEach((s, i) => { if (i !== current) { s.inert = true; } });
+      sync();
+      return { go, sync };
+    }
+  };
+
+  /* ── CAROUSEL (scrolling product / image rows) ── */
+  const Carousel = {
+    init(root) {
+      $$('[data-carousel]', root || document).forEach(el => { if (!el._carousel) el._carousel = this.create(el); });
+    },
+    create(el) {
+      const track = $('.carousel-section__track', el);
+      const prev = $('.carousel-section__arrow--prev', el);
+      const next = $('.carousel-section__arrow--next', el);
+      if (!track) return null;
+
+      const stepSize = () => {
+        const item = $('.carousel-section__item', track);
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+        return item ? item.offsetWidth + gap : track.clientWidth * 0.8;
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 2;
+        const left = track.scrollLeft;
+        const rtl = getComputedStyle(track).direction === 'rtl';
+        const atStart = rtl ? left >= -2 : left <= 2;
+        const atEnd = rtl ? Math.abs(left) >= max : left >= max;
+        prev && (prev.disabled = atStart);
+        next && (next.disabled = atEnd);
+      };
+      const scrollByStep = dir => track.scrollBy({ left: dir * stepSize(), behavior: reducedMotion() ? 'auto' : 'smooth' });
+
+      prev && on(prev, 'click', () => scrollByStep(-1));
+      next && on(next, 'click', () => scrollByStep(1));
+      on(track, 'scroll', () => window.requestAnimationFrame(update), { passive: true });
+      on(track, 'keydown', e => {
+        if (e.key === 'ArrowLeft') { scrollByStep(-1); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { scrollByStep(1); e.preventDefault(); }
+      });
+      if (window.ResizeObserver) new ResizeObserver(update).observe(track);
+      update();
+      return { update };
+    }
+  };
+
   /* ── INIT ── */
   document.addEventListener('DOMContentLoaded', () => {
     Toast.init();
@@ -675,13 +911,17 @@
     CartPage.init();
     SmoothScroll.init();
     DropdownNav.init();
+    Slideshow.init();
+    Carousel.init();
   });
 
   /* ── RE-OBSERVE after Shopify section loads ── */
-  document.addEventListener('shopify:section:load', () => {
+  document.addEventListener('shopify:section:load', e => {
     ScrollReveal.observe();
     Wishlist.syncButtons();
     GiftCard.init();
+    Slideshow.init(e.target);
+    Carousel.init(e.target);
   });
 
 })();

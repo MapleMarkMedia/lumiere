@@ -1,7 +1,11 @@
-<div class="cart-drawer" id="CartDrawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="{{ 'accessibility.shopping_cart' | t }}">
+<div class="cart-drawer" id="CartDrawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="{{ 'accessibility.shopping_cart' | t }}"
+  data-msg-added="{{ 'cart.general.added_toast' | t: title: '%TITLE%' | escape }}"
+  data-msg-add-error="{{ 'cart.general.add_error' | t | escape }}"
+  data-msg-update-error="{{ 'cart.general.update_error' | t | escape }}"
+  data-msg-updated="{{ 'cart.general.updated' | t | escape }}">
   <div class="cart-drawer__inner">
     <div class="cart-drawer__header">
-      <h2 class="cart-drawer__title">Your Bag
+      <h2 class="cart-drawer__title">{{ 'cart.general.title' | t }}
         <span class="cart-drawer__count" id="CartDrawerCount">({{ cart.item_count }})</span>
       </h2>
       <button class="icon-btn cart-drawer__close" id="CartDrawerClose" aria-label="{{ 'accessibility.close_cart' | t }}">
@@ -13,8 +17,8 @@
       {%- if cart.item_count == 0 -%}
         <div class="cart-drawer__empty">
           <div class="cart-drawer__empty-icon" aria-hidden="true">🛍</div>
-          <p class="cart-drawer__empty-title">Your bag is beautifully empty.</p>
-          <a href="{{ routes.all_products_collection_url }}" class="btn btn--ghost" id="CartDrawerShopLink">Shop the Boutique</a>
+          <p class="cart-drawer__empty-title">{{ 'cart.general.empty' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--ghost" id="CartDrawerShopLink">{{ 'cart.general.shop_link' | t }}</a>
         </div>
       {%- else -%}
         <ul class="cart-drawer__items" id="CartDrawerItems" role="list">
@@ -53,14 +57,14 @@
 
     <div class="cart-drawer__footer" id="CartDrawerFooter"{% if cart.item_count == 0 %} style="display:none"{% endif %}>
       <div class="cart-drawer__total-row">
-        <span>Subtotal</span>
+        <span>{{ 'cart.general.subtotal' | t }}</span>
         <span id="CartDrawerTotal">{{ cart.total_price | money }}</span>
       </div>
-      <p class="cart-drawer__note">Taxes and shipping calculated at checkout.</p>
+      <p class="cart-drawer__note">{{ 'cart.general.drawer_note' | t }}</p>
       <a href="{{ routes.checkout }}" class="btn btn--primary btn--full">
-        Checkout &rarr;
+        {{ 'cart.general.checkout' | t }} &rarr;
       </a>
-      <button class="cart-drawer__continue" id="CartContinue">Continue Shopping</button>
+      <button class="cart-drawer__continue" id="CartContinue">{{ 'cart.general.continue_shopping' | t }}</button>
     </div>
   </div>
 </div>

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Wrapper so the cart drawer can be re-rendered through the Section Rendering API after cart changes.
+  The drawer itself is included in layout/theme.liquid.
+{%- endcomment -%}
+{%- render 'cart-drawer' -%}
+
+{% schema %}
+{
+  "name": "Cart drawer"
+}
+{% endschema %}

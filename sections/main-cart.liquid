@@ -24,7 +24,7 @@
                     <input type="number" value="{{ item.quantity }}" min="0" data-line="{{ forloop.index }}" class="qty-input cart-qty-input" aria-label="{{ 'products.product.quantity' | t }}">
                     <button type="button" class="qty-btn" data-action="increase" data-line="{{ forloop.index }}" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
                   </div>
-                  <button class="cart-page__remove" data-line="{{ forloop.index }}" data-qty="0">Remove</button>
+                  <button class="cart-page__remove" data-line="{{ forloop.index }}" data-qty="0">{{ 'cart.general.remove' | t }}</button>
                 </div>
               </div>
               <div class="cart-page__item-total">{{ item.line_price | money }}</div>
