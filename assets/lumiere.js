@@ -408,31 +408,73 @@
   /* ── COLLECTION FILTER ── */
   const CollectionFilter = {
     init() {
-      const toggle = $('#FilterToggle');
       const panel = $('#FilterPanel');
-      if (!toggle || !panel) return;
+      const toggle = $('#FilterToggle');
+      const form = $('#FilterForm');
+      const closeBtn = $('#FilterClose');
 
-      on(toggle, 'click', () => {
-        const open = panel.style.display === 'block';
-        panel.style.display = open ? 'none' : 'block';
-        toggle.setAttribute('aria-expanded', !open);
-      });
+      if (panel && form) {
+        // The panel is a drawer (position: fixed) on small screens or when chosen in the section settings
+        const isDrawer = () => window.getComputedStyle(panel).position === 'fixed';
+        const open = () => {
+          panel.classList.add('is-open');
+          if (toggle) toggle.setAttribute('aria-expanded', 'true');
+          Overlay.open(shut);
+          if (closeBtn) closeBtn.focus();
+        };
+        function shut() {
+          if (!panel.classList.contains('is-open')) return;
+          panel.classList.remove('is-open');
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.focus();
+          }
+          Overlay.close();
+        }
+        on(toggle, 'click', () => (panel.classList.contains('is-open') ? shut() : open()));
+        on(closeBtn, 'click', shut);
 
-      // Filter group toggles
-      $$('.filter-group__toggle').forEach(btn => {
-        on(btn, 'click', () => {
-          const expanded = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', !expanded);
-          const body = btn.nextElementSibling;
-          if (body) body.style.display = expanded ? 'none' : 'block';
+        // Collapsible groups
+        $$('.filter-group__toggle', panel).forEach(btn => {
+          on(btn, 'click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            const body = document.getElementById(btn.getAttribute('aria-controls'));
+            if (body) body.hidden = expanded;
+          });
         });
-      });
 
-      // Sort select
+        // "Show more" on long lists
+        $$('[data-filter-more]', panel).forEach(btn => {
+          on(btn, 'click', () => {
+            const list = btn.previousElementSibling;
+            if (!list) return;
+            const collapsed = list.hasAttribute('data-collapsed');
+            if (collapsed) list.removeAttribute('data-collapsed'); else list.setAttribute('data-collapsed', '');
+            btn.setAttribute('aria-expanded', String(collapsed));
+            btn.textContent = collapsed ? btn.dataset.less : btn.dataset.more;
+          });
+        });
+
+        // Sidebar: apply as soon as something changes. Drawer: wait for "Show results".
+        let timer;
+        on(form, 'change', () => {
+          if (isDrawer()) return;
+          clearTimeout(timer);
+          timer = setTimeout(() => form.requestSubmit(), 350);
+        });
+        // Keep the URL tidy: don't send empty price fields
+        on(form, 'submit', () => {
+          $$('input[type="number"]', form).forEach(input => { if (input.value === '') input.disabled = true; });
+        });
+      }
+
+      // Sort select (works with or without filters)
       const sortSelect = $('#SortSelect');
       on(sortSelect, 'change', () => {
         const url = new URL(window.location.href);
         url.searchParams.set('sort_by', sortSelect.value);
+        url.searchParams.delete('page');
         window.location.href = url.toString();
       });
     }

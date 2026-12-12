@@ -69,6 +69,8 @@
         --scheme-text:         {{ s.text }};
         --scheme-text-muted:   {{ s.text | color_mix: s.background, 78 }};
         --scheme-text-soft:    {{ s.text | color_mix: s.background, 60 }};
+        /* card surface: a touch lighter than the section background */
+        --scheme-card:         {{ s.background | color_lighten: 3 }};
       }
     {%- endfor %}
     :root {

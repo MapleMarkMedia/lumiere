@@ -53,6 +53,21 @@
         "other": "{{ count }} products"
       },
       "no_collections": "No collections found."
+    },
+    "filter": {
+      "title": "Filters",
+      "active": "Active filters",
+      "close": "Close filters",
+      "clear_all": "Clear all",
+      "show_results": {
+        "one": "Show {{ count }} result",
+        "other": "Show {{ count }} results"
+      },
+      "show_more": "Show more",
+      "show_less": "Show less",
+      "min_price": "Min price",
+      "max_price": "Max price",
+      "remove": "Remove filter: {{ label }}"
     }
   },
   "accessibility": {

@@ -1,0 +1,160 @@
+{%- comment -%}
+  Collection filter panel (Shopify storefront filtering).
+  Filters are defined in the Search & Discovery app; this snippet only renders them.
+  Accepts: collection, clear_url
+  - list / boolean filters: checkboxes, size-style pills (short labels) or colour swatches
+    (when the filter value has a swatch configured in Search & Discovery)
+  - price_range filters: min / max fields
+{%- endcomment -%}
+<aside class="filter-panel" id="FilterPanel" aria-label="{{ 'collections.filter.title' | t }}">
+  <form class="filter-form" id="FilterForm" action="{{ collection.url }}" method="get">
+    {%- if collection.sort_by != blank -%}
+      <input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">
+    {%- endif -%}
+
+    <div class="filter-panel__head">
+      <h2 class="filter-panel__title">{{ 'collections.filter.title' | t }}</h2>
+      <button type="button" class="filter-panel__close" id="FilterClose" aria-label="{{ 'collections.filter.close' | t }}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="filter-panel__scroll">
+      {%- for filter in collection.filters -%}
+        {%- assign group_id = 'FilterGroup-' | append: forloop.index -%}
+        <div class="filter-group">
+          <button type="button" class="filter-group__toggle" aria-expanded="true" aria-controls="{{ group_id }}">
+            {{ filter.label }}
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+
+          <div class="filter-group__body" id="{{ group_id }}">
+            {%- case filter.type -%}
+              {%- when 'boolean', 'list' -%}
+                {%- liquid
+                  assign has_swatch = false
+                  assign all_short = true
+                  assign extra_active = false
+                  for value in filter.values
+                    if value.swatch != blank
+                      assign has_swatch = true
+                    endif
+                    if value.label.size > 5
+                      assign all_short = false
+                    endif
+                    if forloop.index > 6 and value.active
+                      assign extra_active = true
+                    endif
+                  endfor
+                  assign colour_label = false
+                  assign label_down = filter.label | downcase
+                  if label_down contains 'colo'
+                    assign colour_label = true
+                  endif
+                  assign list_mode = 'rows'
+                  if has_swatch
+                    assign list_mode = 'swatches'
+                  elsif all_short and filter.values.size > 1
+                    assign list_mode = 'pills'
+                  endif
+                -%}
+
+                {%- if list_mode == 'swatches' -%}
+                  <ul class="filter-swatches" role="list">
+                    {%- for value in filter.values -%}
+                      <li>
+                        <label class="filter-swatch-btn" title="{{ value.label | escape }} ({{ value.count }})">
+                          <input class="filter-swatch-btn__input" type="checkbox"
+                            name="{{ value.param_name }}" value="{{ value.value }}"
+                            {% if value.active %}checked{% endif %}
+                            {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                          <span class="filter-swatch-btn__dot"
+                            style="{% if value.swatch.image %}background-image:url({{ value.swatch.image | image_url: width: 64 }});{% elsif value.swatch.color %}background-color:{{ value.swatch.color }};{% endif %}"></span>
+                          <span class="sr-only">{{ value.label }} ({{ value.count }})</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+
+                {%- elsif list_mode == 'pills' -%}
+                  <ul class="filter-pills" role="list">
+                    {%- for value in filter.values -%}
+                      <li class="filter-pill">
+                        <label>
+                          <input class="filter-pill__input" type="checkbox"
+                            name="{{ value.param_name }}" value="{{ value.value }}"
+                            {% if value.active %}checked{% endif %}
+                            {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                          <span class="filter-pill__text">{{ value.label }}</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+
+                {%- else -%}
+                  {%- assign collapsible = false -%}
+                  {%- if filter.values.size > 6 and extra_active == false -%}{%- assign collapsible = true -%}{%- endif -%}
+                  <ul class="filter-list" role="list"{% if collapsible %} data-collapsed{% endif %}>
+                    {%- for value in filter.values -%}
+                      <li class="filter-list__item{% if forloop.index > 6 %} filter-list__item--extra{% endif %}">
+                        <label class="filter-list__label">
+                          <input class="filter-list__input" type="checkbox"
+                            name="{{ value.param_name }}" value="{{ value.value }}"
+                            {% if value.active %}checked{% endif %}
+                            {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                          <span class="filter-list__box" aria-hidden="true"></span>
+                          {%- if colour_label -%}
+                            <span class="filter-list__dot" aria-hidden="true" style="background:{{ value.label | downcase | remove: ' ' | escape }}"></span>
+                          {%- endif -%}
+                          <span class="filter-list__text">{{ value.label }}</span>
+                          <span class="filter-list__count">({{ value.count }})</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                  {%- if collapsible -%}
+                    <button type="button" class="filter-more" data-filter-more aria-expanded="false"
+                      data-more="{{ 'collections.filter.show_more' | t }}" data-less="{{ 'collections.filter.show_less' | t }}">{{ 'collections.filter.show_more' | t }}</button>
+                  {%- endif -%}
+                {%- endif -%}
+
+              {%- when 'price_range' -%}
+                <div class="filter-price">
+                  <div class="filter-price__field">
+                    <label class="filter-price__label" for="Filter-{{ forloop.index }}-min">{{ 'collections.filter.min_price' | t }}</label>
+                    <span class="filter-price__input-wrap">
+                      <span class="filter-price__currency" aria-hidden="true">{{ cart.currency.symbol }}</span>
+                      <input class="filter-price__input" type="number" inputmode="decimal" id="Filter-{{ forloop.index }}-min"
+                        name="{{ filter.min_value.param_name }}"
+                        {% if filter.min_value.value != blank %}value="{{ filter.min_value.value | divided_by: 100.0 | floor }}"{% endif %}
+                        placeholder="{{ filter.range_min | divided_by: 100.0 | floor }}"
+                        min="0">
+                    </span>
+                  </div>
+                  <span class="filter-price__sep" aria-hidden="true">&ndash;</span>
+                  <div class="filter-price__field">
+                    <label class="filter-price__label" for="Filter-{{ forloop.index }}-max">{{ 'collections.filter.max_price' | t }}</label>
+                    <span class="filter-price__input-wrap">
+                      <span class="filter-price__currency" aria-hidden="true">{{ cart.currency.symbol }}</span>
+                      <input class="filter-price__input" type="number" inputmode="decimal" id="Filter-{{ forloop.index }}-max"
+                        name="{{ filter.max_value.param_name }}"
+                        {% if filter.max_value.value != blank %}value="{{ filter.max_value.value | divided_by: 100.0 | ceil }}"{% endif %}
+                        placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}"
+                        min="0">
+                    </span>
+                  </div>
+                </div>
+            {%- endcase -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="filter-panel__foot">
+      <a href="{{ clear_url }}" class="filter-panel__clear">{{ 'collections.filter.clear_all' | t }}</a>
+      <button type="submit" class="btn btn--primary btn--sm filter-panel__apply">
+        {{ 'collections.filter.show_results' | t: count: collection.products_count }}
+      </button>
+    </div>
+  </form>
+</aside>

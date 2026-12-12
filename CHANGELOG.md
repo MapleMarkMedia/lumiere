@@ -7,6 +7,8 @@ no setting id, block type, section file or locale key was renamed or removed, an
 `templates/*.json` or `config/settings_data.json` file is touched by a deploy.
 
 ### Fixed
+- Collection filters did nothing: the panel had no `<form>` so the checkboxes could not submit. Rebuilt as a working form with active-filter chips, clear all, colour swatches (from Search & Discovery swatches), size pills, styled price fields, show-more on long lists, and a drawer on mobile. New optional section settings: filter layout, panel background, text and accent colours.
+- Product cards follow the colour scheme (card surface, title, price, vendor, add button) and product images fill the card media area (the image link was inline, leaving grey bars).
 - Product grids centre an incomplete last row instead of left-aligning it (collection, featured collection, search, recommendations, blog). Column counts and breakpoints are unchanged.
 - Colour schemes now recolour text: eyebrow labels (and their lines), hero heading and sub-text, outline buttons, section sub-text, rich text and links, stats, feature lists, booking banner and footer text follow the scheme's Text and Secondary button / link colours. Previously these used fixed brand browns, so editing a scheme's Text colour had no effect. No setting ids changed; sections with the default light scheme show slightly darker text (scheme Text default #2C2420 instead of #5C4A35).
 - Contact form, gift card page and empty collection list showed "Translation missing": 15 locale keys added.

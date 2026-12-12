@@ -1,4 +1,32 @@
-<section class="collection-page" aria-label="{{ collection.title | escape }}">
+{%- liquid
+  assign has_filters = false
+  if section.settings.show_filter and collection.filters.size > 0
+    assign has_filters = true
+  endif
+  assign filter_active_count = 0
+  for f in collection.filters
+    if f.type == 'price_range'
+      if f.min_value.value != blank or f.max_value.value != blank
+        assign filter_active_count = filter_active_count | plus: 1
+      endif
+    else
+      assign filter_active_count = filter_active_count | plus: f.active_values.size
+    endif
+  endfor
+  assign clear_url = collection.url
+  if collection.sort_by != blank
+    assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by
+  endif
+-%}
+{%- capture filter_vars -%}
+  {%- if section.settings.filter_bg != blank -%}--fl-bg:{{ section.settings.filter_bg }};{%- endif -%}
+  {%- if section.settings.filter_text != blank -%}--fl-text:{{ section.settings.filter_text }};{%- endif -%}
+  {%- if section.settings.filter_accent != blank -%}
+    --fl-accent:{{ section.settings.filter_accent }};
+    {%- if section.settings.filter_accent | color_brightness > 150 -%}--fl-on-accent:#2C2420;{%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+<section class="collection-page{% if section.settings.filter_layout == 'drawer' %} collection-page--filters-drawer{% endif %}"{% if filter_vars != blank %} style="{{ filter_vars | strip_newlines }}"{% endif %} aria-label="{{ collection.title | escape }}">
   <div class="collection-page__header">
     <div class="container">
       <h1 class="collection-page__title">{{ collection.title | escape }}</h1>
@@ -15,10 +43,11 @@
         {%- if collection.products_count == 1 -%} product{%- else -%} products{%- endif -%}
       </p>
       <div class="collection-page__controls">
-        {%- if section.settings.show_filter -%}
+        {%- if has_filters -%}
           <button class="btn btn--ghost btn--sm filter-toggle" id="FilterToggle" aria-expanded="false" aria-controls="FilterPanel">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-            Filter
+            {{ 'collections.filter.title' | t }}
+            <span class="filter-toggle__count"{% if filter_active_count == 0 %} hidden{% endif %}>{{ filter_active_count }}</span>
           </button>
         {%- endif -%}
         {%- if section.settings.show_sort -%}
@@ -35,61 +64,35 @@
       </div>
     </div>
 
-    <div class="collection-page__layout">
-      {%- if section.settings.show_filter -%}
-        <aside class="filter-panel" id="FilterPanel" aria-hidden="true">
-          {%- for filter in collection.filters -%}
-            <div class="filter-group">
-              <button class="filter-group__toggle" aria-expanded="true">
-                {{ filter.label }}
-                <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              </button>
-              <div class="filter-group__body">
-                {%- case filter.type -%}
-                  {%- when 'boolean', 'list' -%}
-                    <ul class="filter-list" role="list">
-                      {%- for value in filter.values -%}
-                        <li class="filter-list__item">
-                          <label class="filter-list__label">
-                            <input class="filter-list__input"
-                              type="checkbox"
-                              name="{{ value.param_name }}"
-                              value="{{ value.value }}"
-                              {% if value.active %}checked{% endif %}
-                              {% if value.count == 0 and value.active == false %}disabled{% endif %}
-                              onchange="this.form.submit()">
-                            <span class="filter-list__text">{{ value.label }}</span>
-                            <span class="filter-list__count">({{ value.count }})</span>
-                          </label>
-                        </li>
-                      {%- endfor -%}
-                    </ul>
-                  {%- when 'price_range' -%}
-                    <div class="price-filter">
-                      <div class="price-filter__inputs">
-                        <div class="price-filter__field">
-                          <label for="Filter-{{ filter.param_name }}-min">Min price</label>
-                          <input type="number" id="Filter-{{ filter.param_name }}-min"
-                            name="{{ filter.min_value.param_name }}"
-                            value="{{ filter.min_value.value | divided_by: 100 | ceil }}"
-                            placeholder="{{ filter.range_min | divided_by: 100 | ceil }}"
-                            min="0" class="price-filter__input">
-                        </div>
-                        <div class="price-filter__field">
-                          <label for="Filter-{{ filter.param_name }}-max">Max price</label>
-                          <input type="number" id="Filter-{{ filter.param_name }}-max"
-                            name="{{ filter.max_value.param_name }}"
-                            value="{{ filter.max_value.value | divided_by: 100 | ceil }}"
-                            placeholder="{{ filter.range_max | divided_by: 100 | ceil }}"
-                            min="0" class="price-filter__input">
-                        </div>
-                      </div>
-                    </div>
-                {%- endcase -%}
-              </div>
-            </div>
-          {%- endfor -%}
-        </aside>
+    {%- if has_filters and filter_active_count > 0 -%}
+      <div class="filter-active" aria-label="{{ 'collections.filter.active' | t }}">
+        {%- for f in collection.filters -%}
+          {%- if f.type == 'price_range' -%}
+            {%- if f.min_value.value != blank or f.max_value.value != blank -%}
+              {%- assign pmin = f.min_value.value | default: f.range_min -%}
+              {%- assign pmax = f.max_value.value | default: f.range_max -%}
+              {%- capture price_chip %}{{ pmin | money_without_trailing_zeros }} &ndash; {{ pmax | money_without_trailing_zeros }}{% endcapture -%}
+              <a class="filter-chip" href="{{ f.url_to_remove }}" aria-label="{{ 'collections.filter.remove' | t: label: price_chip | strip_html }}">
+                {{ price_chip }}
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </a>
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in f.active_values -%}
+              <a class="filter-chip" href="{{ value.url_to_remove }}" aria-label="{{ 'collections.filter.remove' | t: label: value.label }}">
+                {{ value.label }}
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <a class="filter-active__clear" href="{{ clear_url }}">{{ 'collections.filter.clear_all' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    <div class="collection-page__layout{% unless has_filters %} collection-page__layout--full{% endunless %}">
+      {%- if has_filters -%}
+        {%- render 'collection-filters', collection: collection, clear_url: clear_url -%}
       {%- endif -%}
 
       <div class="collection-products">
@@ -136,7 +139,21 @@
     { "type": "range", "id": "products_per_row", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
     { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
     { "type": "checkbox", "id": "show_filter", "label": "Enable filters", "default": true },
-    { "type": "checkbox", "id": "show_sort", "label": "Enable sorting", "default": true }
+    { "type": "checkbox", "id": "show_sort", "label": "Enable sorting", "default": true },
+    { "type": "header", "content": "Filter display" },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "Filter layout",
+      "options": [
+        { "value": "sidebar", "label": "Sidebar on desktop, drawer on mobile" },
+        { "value": "drawer", "label": "Drawer on all screens" }
+      ],
+      "default": "sidebar"
+    },
+    { "type": "color", "id": "filter_bg", "label": "Filter panel background", "info": "Leave empty for the default white." },
+    { "type": "color", "id": "filter_text", "label": "Filter text colour", "info": "Leave empty for the default browns." },
+    { "type": "color", "id": "filter_accent", "label": "Filter accent colour", "info": "Ticked boxes, selected sizes, colour rings and active filter chips. Leave empty for the default brown." }
   ]
 }
 {% endschema %}
