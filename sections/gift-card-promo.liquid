@@ -30,9 +30,12 @@
   </div>
 </section>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Gift Card Promo",
+  "blocks": [{ "type": "@app" }],
   "tag": "section",
   "class": "section-gift-promo",
   "settings": [

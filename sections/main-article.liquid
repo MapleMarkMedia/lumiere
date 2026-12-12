@@ -14,6 +14,9 @@
     </div>
   </div>
 </article>
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
-{ "name": "Article", "settings": [] }
+{ "name": "Article",
+  "blocks": [{ "type": "@app" }], "settings": [] }
 {% endschema %}

@@ -11,9 +11,12 @@
   </div>
 </section>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Rich Text",
+  "blocks": [{ "type": "@app" }],
   "tag": "section",
   "class": "section-rich-text",
   "settings": [

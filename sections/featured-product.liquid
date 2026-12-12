@@ -91,9 +91,12 @@ document.querySelectorAll('.featured-prod__thumb').forEach(function(thumb){
 });
 </script>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Featured product",
+  "blocks": [{ "type": "@app" }],
   "tag": "section",
   "class": "section",
   "disabled_on": {

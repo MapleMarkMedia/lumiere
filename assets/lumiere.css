@@ -703,3 +703,6 @@ ul,ol{list-style:none}
   .reveal{opacity:1;transform:none}
   .marquee-track{animation:none}
 }
+
+.app-blocks{max-width:var(--max);margin:0 auto;padding:1rem var(--gutter)}
+.app-blocks__item+.app-blocks__item{margin-top:1rem}

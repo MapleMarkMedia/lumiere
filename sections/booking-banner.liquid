@@ -9,9 +9,12 @@
   </div>
 </section>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Booking Banner",
+  "blocks": [{ "type": "@app" }],
   "tag": "section",
   "class": "section-booking-banner",
   "settings": [

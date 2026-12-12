@@ -53,9 +53,12 @@
 .newsletter__success{font-size:1rem;color:var(--earth);font-family:var(--serif);padding:1rem;background:var(--linen);border-radius:var(--r-md)}
 </style>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Newsletter",
+  "blocks": [{ "type": "@app" }],
   "tag": "section",
   "class": "section",
   "disabled_on": {

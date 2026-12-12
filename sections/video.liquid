@@ -69,9 +69,12 @@ document.querySelectorAll('.video-section__embed-wrap').forEach(function(wrap) {
 });
 </script>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Video",
+  "blocks": [{ "type": "@app" }],
   "tag": "section",
   "class": "section",
   "disabled_on": {

@@ -87,9 +87,12 @@
   </div>
 </section>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Image with Text",
+  "blocks": [{ "type": "@app" }],
   "tag": "section",
   "class": "section-image-text",
   "settings": [

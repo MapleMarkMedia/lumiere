@@ -1,0 +1,14 @@
+{%- comment -%}
+  Renders the app blocks a merchant added to a section.
+  Usage: {% render 'app-blocks', blocks: section.blocks %}
+{%- endcomment -%}
+{%- capture app_blocks_html -%}
+  {%- for block in blocks -%}
+    {%- if block.type == '@app' -%}
+      <div class="app-blocks__item" {{ block.shopify_attributes }}>{% render block %}</div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if app_blocks_html contains 'app-blocks__item' -%}
+  <div class="app-blocks">{{ app_blocks_html }}</div>
+{%- endif -%}

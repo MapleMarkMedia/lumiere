@@ -7,6 +7,7 @@ no setting id, block type, section file or locale key was renamed or removed, an
 `templates/*.json` or `config/settings_data.json` file is touched by a deploy.
 
 ### Added (optional)
+- App blocks (`@app`) can now be added to: Blog posts, Booking banner, Contact form, Featured product, Gift card promo, Image with text, Media with content, Newsletter, Rich text, Video, and the Page, Blog and Article main sections. They render below the section content through the new `app-blocks` snippet. The footer is not included (it has three link-list settings, which Shopify does not allow alongside blocks, and removing them would break saved footers).
 - New **Custom section** (`sections/section.liquid`): an empty canvas that takes any theme block or app block, with colour scheme, width, alignment, minimum height, background image with overlay and spacing settings.
 - New theme-block library in `/blocks`, usable in the Custom section and nestable: Group (row/column, nestable), Heading, Text, Button, Image, Divider, Spacer, Video (upload, YouTube or Vimeo), Accordion with rows, Custom Liquid, Email signup, Social links, Payment icons, Product and Product grid. All are opt-in; no existing section or template changes.
 - Product page is block-driven: vendor, title, price, star rating, description, variant picker, quantity, buy buttons (optional dynamic checkout), trust badges, text, collapsible tab, divider, custom Liquid and app blocks (`@app`), in any order. Product pages with no blocks render exactly as before from the existing section settings.

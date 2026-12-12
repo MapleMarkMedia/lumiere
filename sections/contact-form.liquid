@@ -57,9 +57,12 @@
   textarea.field__input { resize:vertical; min-height:140px; }
 </style>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Contact Form",
+  "blocks": [{ "type": "@app" }],
   "settings": [
     {
       "type": "text",

@@ -54,9 +54,12 @@
 @media(max-width:768px){.mwc__inner,.mwc__inner--image_right .mwc__media,.mwc__inner--image_right .mwc__content{grid-template-columns:1fr;display:block}.mwc__inner--image_right .mwc__media{order:0}.mwc__media{margin-bottom:2rem}}
 </style>
 
+{%- render 'app-blocks', blocks: section.blocks -%}
+
 {% schema %}
 {
   "name": "Media with content",
+  "blocks": [{ "type": "@app" }],
   "tag": "section",
   "class": "section",
   "disabled_on": {
