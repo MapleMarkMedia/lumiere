@@ -6,6 +6,9 @@ Built on top of the current Shopify draft theme (see ROLLOUT.md, "Baseline"). Ev
 no setting id, block type, section file or locale key was renamed or removed, and no
 `templates/*.json` or `config/settings_data.json` file is touched by a deploy.
 
+### Added (optional)
+- Product cards have a "Card extras" slot (static block `product-card-extras`) in the collection, featured collection, search and recommendations sections. In the theme editor, select it and use Add block to put app blocks, a star rating (reads the standard `reviews.rating` / `reviews.rating_count` metafields) or a line of text on every card. Nothing renders until blocks are added; existing templates are unchanged.
+
 ### Fixed
 - Theme-wide colours: the first colour scheme now also sets the page background, surfaces, borders, body text and header background outside scheme sections, so changing it no longer leaves the header, product page, cart and collection pages on the old warm palette.
 - Theme settings > Buttons (`button_primary_bg`, `button_primary_text`) were not used anywhere; primary buttons outside colour-scheme sections now use them (defaults match the previous look).

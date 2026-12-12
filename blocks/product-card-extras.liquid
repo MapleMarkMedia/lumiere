@@ -1,0 +1,19 @@
+{%- comment -%}
+  Extension slot inside every product card (collection grids, featured collection, search, recommendations).
+  In the theme editor, open a section that shows products, select "Card extras" and use "Add block" to add
+  app blocks (for example star ratings from a reviews app), a star rating, or a line of text.
+  Blocks added here appear on every card in that section.
+{%- endcomment -%}
+{% content_for 'blocks' %}
+
+{% schema %}
+{
+  "name": "Card extras",
+  "tag": "div",
+  "class": "product-card__extras",
+  "blocks": [
+    { "type": "@app" },
+    { "type": "@theme" }
+  ]
+}
+{% endschema %}

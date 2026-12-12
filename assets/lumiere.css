@@ -259,6 +259,13 @@ ul,ol{list-style:none}
 .product-card__vendor{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--scheme-text-soft,var(--gold));margin-bottom:.25rem}
 .product-card__title{font-family:var(--serif);font-size:1rem;color:var(--scheme-text,var(--earth));font-weight:400;margin-bottom:.7rem;line-height:1.3}
 .product-card__title a:hover{color:var(--scheme-link,var(--gold))}
+.product-card__extras{display:flex;flex-direction:column;gap:.4rem;margin-top:.7rem;font-size:.8rem}
+.product-card__extras:not(:has(*)){display:none}
+.card-rating{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--scheme-text-soft,var(--bark))}
+.card-rating__stars{--rating:0;position:relative;display:inline-block;line-height:1;letter-spacing:2px;font-size:.85rem;color:var(--linen)}
+.card-rating__stars::before,.card-rating__stars::after{content:'\2605\2605\2605\2605\2605'}
+.card-rating__stars::after{position:absolute;left:0;top:0;width:calc(var(--rating) * 1%);overflow:hidden;white-space:nowrap;color:var(--card-star,var(--gold))}
+.card-text{margin:0;font-size:.78rem;color:var(--scheme-text-muted,var(--bark))}
 .product-card__price-row{display:flex;align-items:center;justify-content:space-between}
 .product-card__add{width:34px;height:34px;border-radius:50%;background:var(--scheme-btn-bg,var(--btn-bg,var(--earth)));color:var(--scheme-btn-label,var(--btn-label,var(--white)));display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
 .product-card__add:hover{background:var(--scheme-btn-bg-hover,var(--gold));transform:rotate(90deg)}

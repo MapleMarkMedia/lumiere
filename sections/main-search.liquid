@@ -31,7 +31,8 @@
           {%- for item in search.results -%}
             {%- if item.object_type == 'product' -%}
               <li class="product-grid__item reveal">
-                {%- render 'product-card', product: item, show_vendor: true, lazy_load: true -%}
+                {%- capture card_extras -%}{%- content_for 'block', type: 'product-card-extras', id: 'card-extras', closest.product: item -%}{%- endcapture -%}
+                {%- render 'product-card', product: item, show_vendor: true, lazy_load: true, extras: card_extras -%}
               </li>
             {%- endif -%}
           {%- endfor -%}

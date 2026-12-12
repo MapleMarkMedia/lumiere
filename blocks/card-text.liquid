@@ -1,0 +1,17 @@
+{%- comment -%} A short line of text on a product card, e.g. "Free consultation". {%- endcomment -%}
+{%- if block.settings.text != blank -%}
+  <p class="card-text"{% if block.settings.text_color != blank %} style="color:{{ block.settings.text_color }}"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Text",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "color", "id": "text_color", "label": "Text colour", "info": "Leave empty to follow the colour scheme." }
+  ],
+  "presets": [
+    { "name": "Text", "settings": { "text": "Add your own text" } }
+  ]
+}
+{% endschema %}

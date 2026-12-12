@@ -1,0 +1,33 @@
+{%- comment -%}
+  Star rating for a product card. Reads the standard reviews metafields (reviews.rating and
+  reviews.rating_count) that Shopify Product Reviews and most review apps fill in.
+  Renders nothing when the product has no rating.
+{%- endcomment -%}
+{%- liquid
+  assign rating_value = closest.product.metafields.reviews.rating.value
+  assign rating_count = closest.product.metafields.reviews.rating_count.value
+  assign scale_max = rating_value.scale_max | default: 5
+  assign rating_number = rating_value.rating | default: 0
+  assign pct = rating_number | times: 100.0 | divided_by: scale_max | round
+-%}
+{%- if rating_value != blank -%}
+  <div class="card-rating"{% if block.settings.star_color != blank %} style="--card-star:{{ block.settings.star_color }}"{% endif %} {{ block.shopify_attributes }}>
+    <span class="card-rating__stars" style="--rating:{{ pct }}" role="img" aria-label="{{ rating_number | round: 1 }} / {{ scale_max }}"></span>
+    {%- if block.settings.show_count and rating_count != blank -%}
+      <span class="card-rating__count">({{ rating_count }})</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Star rating",
+  "settings": [
+    { "type": "checkbox", "id": "show_count", "label": "Show number of reviews", "default": true },
+    { "type": "color", "id": "star_color", "label": "Star colour", "info": "Leave empty for the default gold." }
+  ],
+  "presets": [
+    { "name": "Star rating" }
+  ]
+}
+{% endschema %}

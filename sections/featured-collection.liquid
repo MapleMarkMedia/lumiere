@@ -24,7 +24,8 @@
       <ul class="product-grid product-grid--{{ columns }}-col" role="list">
         {%- for product in collection.products limit: products_to_show -%}
           <li class="product-grid__item reveal delay-{{ forloop.index | modulo: 4 | plus: 1 }}">
-            {%- render 'product-card', product: product, show_vendor: section.settings.show_vendor, lazy_load: forloop.index -%}
+            {%- capture card_extras -%}{%- content_for 'block', type: 'product-card-extras', id: 'card-extras', closest.product: product -%}{%- endcapture -%}
+            {%- render 'product-card', product: product, show_vendor: section.settings.show_vendor, lazy_load: forloop.index, extras: card_extras -%}
           </li>
         {%- endfor -%}
       </ul>

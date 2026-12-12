@@ -8,7 +8,8 @@
     <ul class="product-grid product-grid--{{ section.settings.columns }}-col" role="list">
       {%- for product in recommendations.products limit: section.settings.products_to_show -%}
         <li class="product-grid__item reveal delay-{{ forloop.index | modulo: 4 | plus: 1 }}">
-          {%- render 'product-card', product: product, show_vendor: true, lazy_load: true -%}
+          {%- capture card_extras -%}{%- content_for 'block', type: 'product-card-extras', id: 'card-extras', closest.product: product -%}{%- endcapture -%}
+          {%- render 'product-card', product: product, show_vendor: true, lazy_load: true, extras: card_extras -%}
         </li>
       {%- endfor -%}
     </ul>
