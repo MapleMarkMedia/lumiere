@@ -29,6 +29,7 @@ no setting id, block type, section file or locale key was renamed or removed, an
 - Cart page: the empty-bag message and button now use the existing `cart.general.empty` and `cart.general.shop_link` locale keys (same default text).
 
 ### Fixed
+- Contrast: with a light first colour scheme, small gold labels (eyebrows, vendor names, blog tags) and caption brown text now use deeper tones (`--gold-text`, `--bark`) so they reach the WCAG AA 4.5:1 ratio. With a dark first scheme nothing changes.
 - Contrast: active and hover menu links, testimonial stars and credit lines, and the footer copyright line were below the WCAG AA ratio with the default colours. They are darker (or lighter on dark footers) now; the header hover colour setting still overrides the menu colour.
 - Fixed three Liquid errors that were in the theme before: `truncate_words` in Featured product (now `strip_html | truncatewords`), the non-existent `iif` filter in Video, and the non-existent `qr_code` filter on the gift card page. The gift card page now outputs a `data-identifier` hook for a QR script instead of an error; no QR image is drawn until a QR script is added.
 - Product page: adding a block that is not a core block (for example an app block, text, highlights or badges) no longer hides the default title, price, quantity and add to bag. The default layout stays and the new blocks appear below it. Adding any core block (title, price, buy buttons and so on) switches to the full block layout as before.

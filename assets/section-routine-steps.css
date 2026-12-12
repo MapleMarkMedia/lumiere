@@ -3,7 +3,7 @@
 .routine__list--2{--cols:2}
 .routine__list--3{--cols:3}
 .routine__list--4{--cols:4}
-.routine__num{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--scheme-link,var(--gold));margin:0 0 .5rem}
+.routine__num{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--scheme-link,var(--gold-text,var(--gold)));margin:0 0 .5rem}
 .routine__title{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--scheme-text,var(--earth));margin:0}
 .routine__text{font-size:.84rem;line-height:1.75;color:var(--scheme-text-muted,var(--bark));margin:.55rem 0 1.25rem}
 .routine__product{margin-top:auto}

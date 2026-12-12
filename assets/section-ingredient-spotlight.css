@@ -7,7 +7,7 @@
 .ingr__media{aspect-ratio:1/1;overflow:hidden;border-radius:var(--r-md);background:var(--linen);margin-bottom:1rem}
 .ingr__media img,.ingr__media svg{width:100%;height:100%;object-fit:cover;display:block}
 .ingr__name{font-family:var(--serif);font-size:1.25rem;font-weight:400;color:var(--earth);margin:0}
-.ingr__benefit{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:.35rem 0 0}
+.ingr__benefit{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text,var(--gold));margin:.35rem 0 0}
 .ingr__desc{font-size:.82rem;line-height:1.7;color:var(--bark);margin:.65rem 0 0}
 .ingr__link{display:inline-block;margin-top:.7rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--earth);border-bottom:1px solid currentColor;padding-bottom:2px}
 @media(max-width:900px){.ingr__grid--3,.ingr__grid--4{--cols:2}}

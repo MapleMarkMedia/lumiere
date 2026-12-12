@@ -79,6 +79,14 @@
         --mist:      {{ s.background }};
         --linen:     {{ s.background | color_mix: s.text, 88 }};
         --page-text: {{ s.text }};
+        {%- assign page_bright = s.background | color_brightness -%}
+        {%- if page_bright > 128 %}
+        /* Light default scheme: slightly deeper caption brown and gold so small text meets WCAG AA (4.5:1) */
+        --bark:      #7D6548;
+        --gold-text: #8A6D32;
+        {%- else %}
+        --gold-text: #C4A265;
+        {%- endif %}
       }
       {%- endif -%}
     {%- endfor %}
