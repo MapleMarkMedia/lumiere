@@ -72,8 +72,25 @@
         /* card surface: a touch lighter than the section background */
         --scheme-card:         {{ s.background | color_lighten: 3 }};
       }
+      {%- if forloop.first -%}
+      /* The first colour scheme is the theme's default: page background, surfaces and body text outside
+         scheme sections (header, product page, cart, collection page) follow it too. */
+      :root {
+        --mist:      {{ s.background }};
+        --linen:     {{ s.background | color_mix: s.text, 88 }};
+        --page-text: {{ s.text }};
+      }
+      {%- endif -%}
     {%- endfor %}
     :root {
+      /* Theme settings > Buttons: used by primary buttons outside colour-scheme sections */
+      {%- if settings.button_primary_bg != blank -%}
+      --btn-bg:       {{ settings.button_primary_bg }};
+      --btn-bg-hover: {{ settings.button_primary_bg | color_darken: 12 }};
+      {%- endif -%}
+      {%- if settings.button_primary_text != blank -%}
+      --btn-label:    {{ settings.button_primary_text }};
+      {%- endif -%}
       --btn-r:   {{ settings.button_border_radius | default: 40 }}px;
       {%- if settings.font_heading.family -%}
       --serif:   {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families | default: 'Georgia, serif' }};

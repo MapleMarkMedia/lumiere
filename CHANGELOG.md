@@ -7,6 +7,8 @@ no setting id, block type, section file or locale key was renamed or removed, an
 `templates/*.json` or `config/settings_data.json` file is touched by a deploy.
 
 ### Fixed
+- Theme-wide colours: the first colour scheme now also sets the page background, surfaces, borders, body text and header background outside scheme sections, so changing it no longer leaves the header, product page, cart and collection pages on the old warm palette.
+- Theme settings > Buttons (`button_primary_bg`, `button_primary_text`) were not used anywhere; primary buttons outside colour-scheme sections now use them (defaults match the previous look).
 - Collection filters did nothing: the panel had no `<form>` so the checkboxes could not submit. Rebuilt as a working form with active-filter chips, clear all, colour swatches (from Search & Discovery swatches), size pills, styled price fields, show-more on long lists, and a drawer on mobile. New optional section settings: filter layout, panel background, text and accent colours.
 - Product cards follow the colour scheme (card surface, title, price, vendor, add button) and product images fill the card media area (the image link was inline, leaving grey bars).
 - Product grids centre an incomplete last row instead of left-aligning it (collection, featured collection, search, recommendations, blog). Column counts and breakpoints are unchanged.
