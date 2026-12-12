@@ -1,0 +1,12 @@
+{%- comment -%}Usage: {% render 'pagination', paginate: paginate %}{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'accessibility.pagination' | t }}">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" class="btn btn--ghost pagination__prev" rel="prev">&larr; {{ 'general.pagination.previous' | t }}</a>
+    {%- endif -%}
+    <span class="pagination__count">{{ 'general.pagination.current_page' | t: page: paginate.current_page, total: paginate.pages }}</span>
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" class="btn btn--ghost pagination__next" rel="next">{{ 'general.pagination.next' | t }} &rarr;</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

@@ -1,0 +1,34 @@
+<div class="acct">
+  <div class="acct__wrap">
+    <h1 class="acct__title">{{ 'customer.activate.title' | t }}</h1>
+    {%- form 'activate_customer_password', novalidate: 'novalidate', class: 'acct__form' -%}
+      {%- if form.errors -%}
+  <div class="form-banner form-banner--error" role="alert" tabindex="-1" data-form-errors>
+    <strong>{{ 'customer.errors.title' | t }}</strong>
+    {{ form.errors | default_errors }}
+  </div>
+{%- endif -%}
+      <div class="field">
+        <label class="field__label" for="ActivatePassword">{{ 'customer.activate.password' | t }}</label>
+        <input class="field__input" type="password" name="customer[password]" id="ActivatePassword" autocomplete="new-password" required{% if form.errors contains 'password' %} aria-invalid="true"{% endif %}>
+      </div>
+      <div class="field">
+        <label class="field__label" for="ActivatePasswordConfirm">{{ 'customer.activate.confirm' | t }}</label>
+        <input class="field__input" type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" autocomplete="new-password" required{% if form.errors contains 'password_confirmation' %} aria-invalid="true"{% endif %}>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">{{ 'customer.activate.submit' | t }}</button>
+      <button type="submit" name="decline" class="btn btn--ghost btn--full">{{ 'customer.activate.decline' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>
+<script>
+  (function () { var e = document.querySelector('[data-form-errors]'); e && e.focus(); })();
+</script>
+
+{% schema %}
+{
+  "name": "Activate account",
+  "settings": [],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}

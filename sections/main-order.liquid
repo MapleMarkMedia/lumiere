@@ -1,0 +1,78 @@
+{%- assign order_date = order.created_at | time_tag: format: 'date' -%}
+<div class="acct">
+  <div class="acct__wrap acct__wrap--wide">
+    <h1 class="acct__title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <p class="acct__muted" style="text-align:center;margin:-1rem 0 2rem">{{ 'customer.order.placed_on' | t: date: order_date }}</p>
+    {%- if order.cancelled -%}
+      {%- assign cancelled_date = order.cancelled_at | time_tag: format: 'date' -%}
+      <div class="form-banner form-banner--error" role="status">
+        {{ 'customer.order.cancelled' | t: date: cancelled_date }}
+        {%- if order.cancel_reason_label != blank %} &middot; {{ 'customer.order.cancel_reason' | t: reason: order.cancel_reason_label }}{% endif -%}
+      </div>
+    {%- endif -%}
+    <div class="acct__grid">
+      <div class="acct__card">
+        <table class="acct__table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'customer.order.product' | t }}</th>
+              <th scope="col">{{ 'customer.order.sku' | t }}</th>
+              <th scope="col" class="acct__num">{{ 'customer.order.price' | t }}</th>
+              <th scope="col" class="acct__num">{{ 'customer.order.quantity' | t }}</th>
+              <th scope="col" class="acct__num">{{ 'customer.order.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line_item in order.line_items -%}
+              <tr>
+                <td>
+                  <a href="{{ line_item.url }}">{{ line_item.title | escape }}</a>
+                  {%- if line_item.fulfillment %}
+                    <br><span class="acct__muted">{%- assign fulfilled_date = line_item.fulfillment.created_at | time_tag: format: 'date' -%}{{ 'customer.order.fulfilled_on' | t: date: fulfilled_date }}
+                    {%- if line_item.fulfillment.tracking_number != blank %} &middot; {{ 'customer.order.tracking' | t }}:
+                      {% if line_item.fulfillment.tracking_url != blank %}<a href="{{ line_item.fulfillment.tracking_url }}">{{ line_item.fulfillment.tracking_number }}</a>{% else %}{{ line_item.fulfillment.tracking_number }}{% endif %}
+                    {%- endif -%}</span>
+                  {%- endif -%}
+                </td>
+                <td>{{ line_item.sku }}</td>
+                <td class="acct__num">{{ line_item.original_price | money }}</td>
+                <td class="acct__num">{{ line_item.quantity }}</td>
+                <td class="acct__num">{{ line_item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr><td colspan="4" class="acct__num">{{ 'customer.order.subtotal' | t }}</td><td class="acct__num">{{ order.line_items_subtotal_price | money }}</td></tr>
+            {%- for discount in order.cart_level_discount_applications -%}
+              <tr><td colspan="4" class="acct__num">{{ 'customer.order.discount' | t }} ({{ discount.title }})</td><td class="acct__num">&minus;{{ discount.total_allocated_amount | money }}</td></tr>
+            {%- endfor -%}
+            {%- for shipping_method in order.shipping_methods -%}
+              <tr><td colspan="4" class="acct__num">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</td><td class="acct__num">{{ shipping_method.price | money }}</td></tr>
+            {%- endfor -%}
+            {%- for tax_line in order.tax_lines -%}
+              <tr><td colspan="4" class="acct__num">{{ 'customer.order.tax' | t }} ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%)</td><td class="acct__num">{{ tax_line.price | money }}</td></tr>
+            {%- endfor -%}
+            <tr><td colspan="4" class="acct__num"><strong>{{ 'customer.order.grand_total' | t }}</strong></td><td class="acct__num"><strong>{{ order.total_price | money_with_currency }}</strong></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="acct__card">
+        <h2>{{ 'customer.order.billing_address' | t }}</h2>
+        <p class="acct__muted">{{ 'customer.order.payment_status' | t }}: <strong>{{ order.financial_status_label }}</strong></p>
+        <address class="acct__muted" style="font-style:normal">{{ order.billing_address | format_address }}</address>
+        <h2 style="margin-top:1.5rem">{{ 'customer.order.shipping_address' | t }}</h2>
+        <p class="acct__muted">{{ 'customer.order.fulfillment_status' | t }}: <strong>{{ order.fulfillment_status_label }}</strong></p>
+        <address class="acct__muted" style="font-style:normal">{{ order.shipping_address | format_address }}</address>
+      </div>
+    </div>
+    <p class="acct__links" style="margin-top:2rem"><a href="{{ routes.account_url }}">&larr; {{ 'customer.order.back' | t }}</a></p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Order",
+  "settings": [],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}

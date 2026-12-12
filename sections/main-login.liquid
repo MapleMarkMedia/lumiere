@@ -1,0 +1,99 @@
+<div class="acct">
+  <div class="acct__wrap">
+    <div id="LoginPanel">
+      <p class="acct__eyebrow">{{ 'customer.login.eyebrow' | t }}</p>
+      <h1 class="acct__title">{{ 'customer.login.title' | t }}</h1>
+      {%- form 'customer_login', novalidate: 'novalidate', class: 'acct__form' -%}
+        {%- if form.errors -%}
+  <div class="form-banner form-banner--error" role="alert" tabindex="-1" data-form-errors>
+    <strong>{{ 'customer.errors.title' | t }}</strong>
+    {{ form.errors | default_errors }}
+  </div>
+{%- endif -%}
+        <div class="field">
+          <label class="field__label" for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+          <input class="field__input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocapitalize="off" required{% if form.errors %} aria-invalid="true"{% endif %}>
+        </div>
+        <div class="field">
+          <label class="field__label" for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+          <input class="field__input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required{% if form.errors %} aria-invalid="true"{% endif %}>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.login.submit' | t }}</button>
+        <p class="acct__links"><a href="#recover" data-recover-toggle>{{ 'customer.login.forgot' | t }}</a></p>
+      {%- endform -%}
+      <hr class="acct__sep">
+      <p class="acct__links">{{ 'customer.login.no_account' | t }} <a href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a></p>
+    </div>
+
+    <div id="RecoverPanel" hidden>
+      <h1 class="acct__title">{{ 'customer.recover.title' | t }}</h1>
+      <p class="acct__muted" style="text-align:center;margin:-1rem 0 1.5rem">{{ 'customer.recover.subtitle' | t }}</p>
+      {%- form 'recover_customer_password', class: 'acct__form', novalidate: 'novalidate' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="form-banner form-banner--ok" role="status" tabindex="-1" data-recover-success>{{ 'customer.recover.success' | t }}</div>
+        {%- endif -%}
+        {%- if form.errors -%}
+  <div class="form-banner form-banner--error" role="alert" tabindex="-1" data-form-errors>
+    <strong>{{ 'customer.errors.title' | t }}</strong>
+    {{ form.errors | default_errors }}
+  </div>
+{%- endif -%}
+        <div class="field">
+          <label class="field__label" for="RecoverEmail">{{ 'customer.login.email' | t }}</label>
+          <input class="field__input" type="email" name="email" id="RecoverEmail" autocomplete="email" autocapitalize="off" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.recover.submit' | t }}</button>
+        <p class="acct__links"><a href="#login" data-recover-toggle>{{ 'customer.recover.cancel' | t }}</a></p>
+      {%- endform -%}
+    </div>
+
+    {%- if shop.checkout.guest_login -%}
+      <hr class="acct__sep">
+      <h2 class="acct__title" style="font-size:1.4rem;margin-bottom:1rem">{{ 'customer.login.guest_title' | t }}</h2>
+      {%- form 'guest_login' -%}
+        <button type="submit" class="btn btn--ghost btn--full">{{ 'customer.login.guest_submit' | t }}</button>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var login = document.getElementById('LoginPanel');
+    var recover = document.getElementById('RecoverPanel');
+    if (!login || !recover) return;
+    function show(which, focus) {
+      var rec = which === 'recover';
+      recover.hidden = !rec;
+      login.hidden = rec;
+      if (focus) {
+        var target = rec ? document.getElementById('RecoverEmail') : document.getElementById('CustomerEmail');
+        target && target.focus();
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-recover-toggle]');
+      if (!t) return;
+      e.preventDefault();
+      var rec = t.getAttribute('href') === '#recover';
+      show(rec ? 'recover' : 'login', true);
+      history.replaceState(null, '', rec ? '#recover' : '#login');
+    });
+    // After the reset email is sent Shopify reloads the page: keep the recover panel visible
+    if (location.hash === '#recover' || document.querySelector('[data-recover-success]')) {
+      show('recover', false);
+      var ok = document.querySelector('[data-recover-success]');
+      ok && ok.focus();
+    }
+    var err = document.querySelector('#LoginPanel [data-form-errors]');
+    err && err.focus();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Login",
+  "settings": [],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}

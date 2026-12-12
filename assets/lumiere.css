@@ -749,3 +749,62 @@ ul,ol{list-style:none}
 .product-gallery__main{position:relative}
 .product-gallery__zoom{position:absolute;right:.9rem;bottom:.9rem;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--linen);background:rgba(255,255,255,.92);color:var(--earth);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .product-gallery__zoom:hover{background:#fff}
+
+/* Shared form fields (contact form, customer account pages) */
+.field{display:block}
+.field__label{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bark);margin-bottom:.5rem}
+.field__input{width:100%;padding:.85rem 1rem;border:1px solid rgba(92,74,53,.2);border-radius:8px;font-family:var(--sans);font-size:.9rem;color:var(--deep);background:var(--white,#fff);transition:border-color .2s,box-shadow .2s}
+.field__input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,162,101,.15)}
+.field__input[aria-invalid="true"]{border-color:#c0392b}
+.form-banner{border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:.88rem}
+.form-banner--error{background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.35);color:#8e2a1f}
+.form-banner--ok{background:rgba(168,181,160,.18);border:1px solid var(--sage);color:var(--earth)}
+.form-banner ul{margin:.4rem 0 0 1.1rem;padding:0}
+.form-error{color:#c0392b;font-size:.8rem;margin-top:.3rem}
+
+/* Customer account pages */
+.acct{padding:clamp(3.5rem,8vw,6.5rem) var(--gutter);background:var(--sand,var(--mist))}
+.acct__wrap{max-width:440px;margin:0 auto;width:100%}
+.acct__wrap--wide{max-width:var(--max)}
+.acct__eyebrow{font-size:.63rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 .75rem;text-align:center}
+.acct__title{font-family:var(--serif);font-size:clamp(2rem,4vw,2.6rem);font-weight:300;color:var(--earth);text-align:center;margin:0 0 2rem}
+.acct__form{display:grid;gap:1.1rem}
+.acct__row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.acct__links{text-align:center;margin-top:1.1rem;font-size:.8rem;color:var(--bark)}
+.acct__links a{color:var(--earth);border-bottom:1px solid var(--stone)}
+.acct__sep{border:none;border-top:1px solid var(--linen);margin:1.75rem 0}
+.acct__grid{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start}
+.acct__card{background:var(--white,#fff);border:1px solid var(--linen);border-radius:var(--r-lg);padding:1.75rem}
+.acct__card h2{font-family:var(--serif);font-size:1.3rem;font-weight:400;color:var(--earth);margin:0 0 1rem}
+.acct__table{width:100%;border-collapse:collapse;font-size:.85rem;color:var(--bark)}
+.acct__table th{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;text-align:left;font-weight:500;padding:.5rem .5rem .5rem 0;border-bottom:1px solid var(--linen);color:var(--earth)}
+.acct__table td{padding:.8rem .5rem .8rem 0;border-bottom:1px solid var(--linen);vertical-align:top}
+.acct__table td a{color:var(--earth);font-weight:500}
+.acct__num{text-align:right}
+.acct__muted{color:var(--bark);font-size:.85rem}
+.acct__addr{border:1px solid var(--linen);border-radius:var(--r-md);padding:1.1rem;margin-bottom:1rem;font-size:.88rem;color:var(--bark)}
+.acct__addr address{font-style:normal;line-height:1.7}
+.acct__badge{display:inline-block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:var(--linen);color:var(--earth);padding:.15rem .55rem;border-radius:999px;margin-bottom:.5rem}
+.acct__actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.9rem}
+.acct__edit{margin-top:1rem;border-top:1px solid var(--linen);padding-top:1rem}
+.acct details>summary{cursor:pointer;font-size:.8rem;color:var(--earth);list-style:none}
+.acct details>summary::-webkit-details-marker{display:none}
+.acct .check{display:flex;gap:.6rem;align-items:center;font-size:.85rem;color:var(--bark)}
+@media(max-width:800px){.acct__grid{grid-template-columns:1fr}.acct__row{grid-template-columns:1fr}.acct__table th:nth-child(n+4),.acct__table td:nth-child(n+4){display:none}}
+
+/* Article comments, search extras, newsletter errors */
+.article-comments{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--linen)}
+.article-comments__heading{font-family:var(--serif);font-size:1.6rem;font-weight:300;color:var(--earth);margin:0 0 1.25rem}
+.article-comments__sub{font-family:var(--serif);font-size:1.25rem;font-weight:400;color:var(--earth);margin:2rem 0 1rem}
+.article-comments__list{list-style:none;margin:0;padding:0}
+.article-comments__item{padding:1rem 0;border-bottom:1px solid var(--linen)}
+.article-comments__meta{font-size:.78rem;color:var(--bark);margin:0 0 .4rem}
+.article-comments__empty,.article-comments__note{font-size:.88rem;color:var(--bark)}
+.article-comments__form{display:grid;gap:1rem}
+.search-other__heading{font-family:var(--serif);font-size:1.3rem;font-weight:300;color:var(--earth);margin:2.5rem 0 1rem}
+.search-other{list-style:none;margin:0;padding:0}
+.search-other__item{padding:1rem 0;border-bottom:1px solid var(--linen)}
+.search-other__title{font-family:var(--serif);font-size:1.1rem;color:var(--earth)}
+.search-other__excerpt{margin:.35rem 0 0;font-size:.85rem;color:var(--bark)}
+.newsletter__error{margin:0 0 .75rem;font-size:.85rem;color:#c0392b}
+.newsletter__error ul{margin:0;padding:0;list-style:none}

@@ -9,6 +9,52 @@
       <h1 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--earth);line-height:1.1;">{{ article.title }}</h1>
     </header>
     <div class="rte" style="max-width:680px;margin:0 auto;">{{ article.content }}</div>
+    {%- if blog.comments_enabled? -%}
+      <section class="article-comments" id="comments" aria-labelledby="CommentsHeading">
+        <h2 class="article-comments__heading" id="CommentsHeading">{{ 'blogs.article.comments' | t }}</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- if article.comments_count > 0 -%}
+            <ul class="article-comments__list" role="list">
+              {%- for comment in article.comments -%}
+                <li class="article-comments__item" id="{{ comment.id }}">
+                  <p class="article-comments__meta"><strong>{{ comment.author | escape }}</strong> &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
+                  <div class="rte">{{ comment.content }}</div>
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- render 'pagination', paginate: paginate -%}
+          {%- else -%}
+            <p class="article-comments__empty">{{ 'blogs.article.no_comments' | t }}</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'article-comments__form', novalidate: 'novalidate' -%}
+          <h3 class="article-comments__sub">{{ 'blogs.article.leave_comment' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <div class="form-banner form-banner--ok" role="status">
+              {%- if blog.moderated? -%}{{ 'blogs.article.success_moderated' | t }}{%- else -%}{{ 'blogs.article.success' | t }}{%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="form-banner form-banner--error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          {%- if blog.moderated? -%}<p class="article-comments__note">{{ 'blogs.article.moderated' | t }}</p>{%- endif -%}
+          <div class="field">
+            <label class="field__label" for="CommentAuthor">{{ 'blogs.article.name' | t }}</label>
+            <input class="field__input" type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="CommentEmail">{{ 'blogs.article.email' | t }}</label>
+            <input class="field__input" type="email" id="CommentEmail" name="comment[email]" value="{{ form.email }}" autocomplete="email" autocapitalize="off" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="CommentBody">{{ 'blogs.article.message' | t }}</label>
+            <textarea class="field__input" id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">{{ 'blogs.article.post' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
     <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--linen);">
       <a href="{{ blog.url }}" class="btn btn--ghost">&larr; Back to {{ blog.title }}</a>
     </div>

@@ -1,0 +1,135 @@
+<div class="acct">
+  <div class="acct__wrap acct__wrap--wide" style="max-width:760px">
+    <h1 class="acct__title">{{ 'customer.addresses.title' | t }}</h1>
+    {%- paginate customer.addresses by 5 -%}
+      {%- for address in customer.addresses -%}
+        {%- assign edit_form_id = 'EditAddress-' | append: address.id -%}
+        <div class="acct__addr" data-address>
+          {%- if address == customer.default_address -%}<span class="acct__badge">{{ 'customer.addresses.default' | t }}</span>{%- endif -%}
+          <address>{{ address | format_address }}</address>
+          <div class="acct__actions">
+            <details>
+              <summary class="btn btn--ghost btn--sm">{{ 'customer.addresses.edit' | t }}</summary>
+              <div class="acct__edit">
+                {%- form 'customer_address', address, class: 'acct__form', id: edit_form_id -%}
+                  {%- if form.errors -%}
+  <div class="form-banner form-banner--error" role="alert" tabindex="-1" data-form-errors>
+    <strong>{{ 'customer.errors.title' | t }}</strong>
+    {{ form.errors | default_errors }}
+  </div>
+{%- endif -%}
+        <div class="acct__row">
+          <div class="field"><label class="field__label" for="Edit{{ address.id }}First">{{ 'customer.addresses.first_name' | t }}</label>
+            <input class="field__input" type="text" id="Edit{{ address.id }}First" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+          <div class="field"><label class="field__label" for="Edit{{ address.id }}Last">{{ 'customer.addresses.last_name' | t }}</label>
+            <input class="field__input" type="text" id="Edit{{ address.id }}Last" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label class="field__label" for="Edit{{ address.id }}Company">{{ 'customer.addresses.company' | t }}</label>
+          <input class="field__input" type="text" id="Edit{{ address.id }}Company" name="address[company]" value="{{ form.company }}" autocomplete="organization"></div>
+        <div class="field"><label class="field__label" for="Edit{{ address.id }}Addr1">{{ 'customer.addresses.address1' | t }}</label>
+          <input class="field__input" type="text" id="Edit{{ address.id }}Addr1" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+        <div class="field"><label class="field__label" for="Edit{{ address.id }}Addr2">{{ 'customer.addresses.address2' | t }}</label>
+          <input class="field__input" type="text" id="Edit{{ address.id }}Addr2" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+        <div class="acct__row">
+          <div class="field"><label class="field__label" for="Edit{{ address.id }}City">{{ 'customer.addresses.city' | t }}</label>
+            <input class="field__input" type="text" id="Edit{{ address.id }}City" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+          <div class="field"><label class="field__label" for="Edit{{ address.id }}Zip">{{ 'customer.addresses.zip' | t }}</label>
+            <input class="field__input" type="text" id="Edit{{ address.id }}Zip" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></div>
+        </div>
+        <div class="acct__row">
+          <div class="field"><label class="field__label" for="Edit{{ address.id }}Country">{{ 'customer.addresses.country' | t }}</label>
+            <select class="field__input" id="Edit{{ address.id }}Country" name="address[country]" autocomplete="country-name">{{ all_country_option_tags }}</select></div>
+          <div class="field"><label class="field__label" for="Edit{{ address.id }}Province">{{ 'customer.addresses.province' | t }}</label>
+            <input class="field__input" type="text" id="Edit{{ address.id }}Province" name="address[province]" value="{{ form.province }}" autocomplete="address-level1"></div>
+        </div>
+        <div class="field"><label class="field__label" for="Edit{{ address.id }}Phone">{{ 'customer.addresses.phone' | t }}</label>
+          <input class="field__input" type="tel" id="Edit{{ address.id }}Phone" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+        <label class="check"><input type="checkbox" id="Edit{{ address.id }}Default" name="address[default]" value="1"{% if form.default %} checked{% endif %}> {{ 'customer.addresses.set_default' | t }}</label>
+
+                  <div class="acct__actions">
+                    <button type="submit" class="btn btn--primary btn--sm">{{ 'customer.addresses.save' | t }}</button>
+                  </div>
+                {%- endform -%}
+              </div>
+            </details>
+            <button type="button" class="btn btn--ghost btn--sm" data-address-delete data-url="{{ address.url }}" data-form="EditAddress-{{ address.id }}" data-confirm="{{ 'customer.addresses.confirm_delete' | t }}">{{ 'customer.addresses.delete' | t }}</button>
+          </div>
+        </div>
+      {%- else -%}
+        <p class="acct__muted" style="text-align:center">{{ 'customer.addresses.none' | t }}</p>
+      {%- endfor -%}
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+
+    <div class="acct__card" style="margin-top:2rem">
+      <h2>{{ 'customer.addresses.add' | t }}</h2>
+      {%- form 'customer_address', customer.new_address, class: 'acct__form', id: 'NewAddress' -%}
+        {%- if form.errors -%}
+  <div class="form-banner form-banner--error" role="alert" tabindex="-1" data-form-errors>
+    <strong>{{ 'customer.errors.title' | t }}</strong>
+    {{ form.errors | default_errors }}
+  </div>
+{%- endif -%}
+        <div class="acct__row">
+          <div class="field"><label class="field__label" for="NewFirst">{{ 'customer.addresses.first_name' | t }}</label>
+            <input class="field__input" type="text" id="NewFirst" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+          <div class="field"><label class="field__label" for="NewLast">{{ 'customer.addresses.last_name' | t }}</label>
+            <input class="field__input" type="text" id="NewLast" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label class="field__label" for="NewCompany">{{ 'customer.addresses.company' | t }}</label>
+          <input class="field__input" type="text" id="NewCompany" name="address[company]" value="{{ form.company }}" autocomplete="organization"></div>
+        <div class="field"><label class="field__label" for="NewAddr1">{{ 'customer.addresses.address1' | t }}</label>
+          <input class="field__input" type="text" id="NewAddr1" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+        <div class="field"><label class="field__label" for="NewAddr2">{{ 'customer.addresses.address2' | t }}</label>
+          <input class="field__input" type="text" id="NewAddr2" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+        <div class="acct__row">
+          <div class="field"><label class="field__label" for="NewCity">{{ 'customer.addresses.city' | t }}</label>
+            <input class="field__input" type="text" id="NewCity" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+          <div class="field"><label class="field__label" for="NewZip">{{ 'customer.addresses.zip' | t }}</label>
+            <input class="field__input" type="text" id="NewZip" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></div>
+        </div>
+        <div class="acct__row">
+          <div class="field"><label class="field__label" for="NewCountry">{{ 'customer.addresses.country' | t }}</label>
+            <select class="field__input" id="NewCountry" name="address[country]" autocomplete="country-name">{{ all_country_option_tags }}</select></div>
+          <div class="field"><label class="field__label" for="NewProvince">{{ 'customer.addresses.province' | t }}</label>
+            <input class="field__input" type="text" id="NewProvince" name="address[province]" value="{{ form.province }}" autocomplete="address-level1"></div>
+        </div>
+        <div class="field"><label class="field__label" for="NewPhone">{{ 'customer.addresses.phone' | t }}</label>
+          <input class="field__input" type="tel" id="NewPhone" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+        <label class="check"><input type="checkbox" id="NewDefault" name="address[default]" value="1"{% if form.default %} checked{% endif %}> {{ 'customer.addresses.set_default' | t }}</label>
+
+        <div class="acct__actions">
+          <button type="submit" class="btn btn--primary">{{ 'customer.addresses.save' | t }}</button>
+        </div>
+      {%- endform -%}
+    </div>
+    <p class="acct__links" style="margin-top:2rem"><a href="{{ routes.account_url }}">&larr; {{ 'customer.addresses.back' | t }}</a></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Delete uses the address's own form for its security token
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-address-delete]');
+      if (!btn) return;
+      if (!window.confirm(btn.getAttribute('data-confirm'))) return;
+      var form = document.getElementById(btn.getAttribute('data-form'));
+      var tokenInput = form && form.querySelector('input[name="authenticity_token"]');
+      var body = new URLSearchParams({ _method: 'delete' });
+      if (tokenInput) body.set('authenticity_token', tokenInput.value);
+      btn.disabled = true;
+      fetch(btn.getAttribute('data-url'), { method: 'POST', body: body, credentials: 'same-origin' })
+        .then(function () { window.location.reload(); })
+        .catch(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Addresses",
+  "settings": [],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}

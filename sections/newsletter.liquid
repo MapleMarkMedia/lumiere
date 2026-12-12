@@ -14,8 +14,11 @@
       {%- form 'customer', id: 'newsletter-form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         {%- if form.posted_successfully? -%}
-          <p class="newsletter__success">{{ section.settings.success_message | default: 'Thank you for subscribing!' }}</p>
+          <p class="newsletter__success" role="status">{{ section.settings.success_message | default: 'Thank you for subscribing!' }}</p>
         {%- else -%}
+          {%- if form.errors -%}
+            <div class="newsletter__error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
           <div class="newsletter__form">
             <input
               type="email"
@@ -24,7 +27,8 @@
               class="newsletter__input"
               placeholder="{{ section.settings.placeholder | default: 'Enter your email address' }}"
               required
-              autocomplete="email"
+              autocomplete="email"{% if form.errors %}
+              aria-invalid="true"{% endif %}
               aria-label="{{ section.settings.placeholder | default: 'Enter your email address' }}"
             >
             <button type="submit" class="newsletter__btn btn btn--{{ section.settings.button_style | default: 'primary' }}">

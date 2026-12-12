@@ -156,5 +156,133 @@
   },
   "navigation": {
     "all_items": "All {{ title }}"
+  },
+
+  "customer": {
+    "errors": {
+      "title": "Please fix the following:"
+    },
+    "login": {
+      "eyebrow": "Welcome Back",
+      "title": "Sign In",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign In",
+      "forgot": "Forgot password?",
+      "no_account": "Don't have an account?",
+      "create": "Create one",
+      "guest_title": "Continue as a guest",
+      "guest_submit": "Continue"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "subtitle": "We will send you an email to reset your password.",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create Account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create",
+      "have_account": "Already have an account?",
+      "sign_in": "Sign in"
+    },
+    "account": {
+      "title": "My Account",
+      "order_history": "Order History",
+      "no_orders": "You haven't placed any orders yet.",
+      "shop_now": "Shop Now",
+      "order": "Order",
+      "date": "Date",
+      "payment_status": "Payment",
+      "fulfillment_status": "Fulfillment",
+      "total": "Total",
+      "details": "Account Details",
+      "view_addresses": "View addresses ({{ count }})",
+      "sign_out": "Sign Out"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "placed_on": "Placed on {{ date }}",
+      "cancelled": "Order cancelled {{ date }}",
+      "cancel_reason": "Reason: {{ reason }}",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "discount": "Discount",
+      "grand_total": "Total",
+      "billing_address": "Billing address",
+      "shipping_address": "Shipping address",
+      "fulfilled_on": "Fulfilled {{ date }}",
+      "tracking": "Tracking number",
+      "not_fulfilled": "Not fulfilled",
+      "back": "Back to account",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "add": "Add a new address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "default": "Default",
+      "set_default": "Set as default address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province/State",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "save": "Save address",
+      "cancel": "Cancel",
+      "confirm_delete": "Are you sure you want to delete this address?",
+      "none": "No addresses saved yet.",
+      "back": "Back to account"
+    },
+    "reset": {
+      "title": "Reset Password",
+      "password": "New password",
+      "confirm": "Confirm password",
+      "submit": "Reset password"
+    },
+    "activate": {
+      "title": "Activate Account",
+      "password": "Password",
+      "confirm": "Confirm password",
+      "submit": "Activate account",
+      "decline": "Decline invitation"
+    }
+  },
+
+  "blogs": {
+    "article": {
+      "comments": "Comments",
+      "leave_comment": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post comment",
+      "success": "Your comment was posted.",
+      "success_moderated": "Your comment was submitted and will appear once it has been approved.",
+      "moderated": "Comments are approved before they appear.",
+      "no_comments": "No comments yet.",
+      "back": "Back to {{ blog }}"
+    }
+  },
+  "search_page": {
+    "other_results": "Pages and articles"
   }
 }

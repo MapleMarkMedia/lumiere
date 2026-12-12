@@ -26,22 +26,53 @@
           <p style="font-size:.85rem;">Try a different search term, or <a href="{{ routes.collections_url }}" style="color:var(--earth);">browse all products</a>.</p>
         </div>
       {%- else -%}
-        <p style="font-size:.78rem;color:var(--bark);margin-bottom:1.5rem;">{{ search.results_count }} results</p>
-        <ul class="product-grid product-grid--3-col" role="list">
+        {%- paginate search.results by section.settings.results_per_page -%}
+          {%- assign terms = search.terms | escape -%}
+          <p role="status" style="font-size:.78rem;color:var(--bark);margin-bottom:1.5rem;">{{ 'general.search.results_with_count' | t: count: search.results_count, terms: terms }}</p>
+          {%- assign product_count = 0 -%}
+          {%- assign other_count = 0 -%}
           {%- for item in search.results -%}
             {%- if item.object_type == 'product' -%}
-              <li class="product-grid__item reveal">
-                {%- capture card_extras -%}{%- content_for 'block', type: 'product-card-extras', id: 'card-extras', closest.product: item -%}{%- endcapture -%}
-                {%- render 'product-card', product: item, show_vendor: true, lazy_load: true, extras: card_extras -%}
-              </li>
+              {%- assign product_count = product_count | plus: 1 -%}
+            {%- else -%}
+              {%- assign other_count = other_count | plus: 1 -%}
             {%- endif -%}
           {%- endfor -%}
-        </ul>
+          {%- if product_count > 0 -%}
+            <ul class="product-grid product-grid--3-col" role="list">
+              {%- for item in search.results -%}
+                {%- if item.object_type == 'product' -%}
+                  <li class="product-grid__item reveal">
+                    {%- capture card_extras -%}{%- content_for 'block', type: 'product-card-extras', id: 'card-extras', closest.product: item -%}{%- endcapture -%}
+                    {%- render 'product-card', product: item, show_vendor: true, lazy_load: true, extras: card_extras -%}
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if other_count > 0 -%}
+            <h2 class="search-other__heading">{{ 'search_page.other_results' | t }}</h2>
+            <ul class="search-other" role="list">
+              {%- for item in search.results -%}
+                {%- unless item.object_type == 'product' -%}
+                  <li class="search-other__item">
+                    <a href="{{ item.url }}" class="search-other__title">{{ item.title | escape }}</a>
+                    <p class="search-other__excerpt">{{ item.content | strip_html | truncate: 160 }}</p>
+                  </li>
+                {%- endunless -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endpaginate -%}
       {%- endif -%}
     {%- endif -%}
   </div>
 </section>
 
 {% schema %}
-{ "name": "Search Results", "settings": [] }
+{ "name": "Search Results",
+  "settings": [
+    { "type": "range", "id": "results_per_page", "label": "Results per page", "min": 6, "max": 50, "step": 2, "default": 24 }
+  ] }
 {% endschema %}

@@ -14,6 +14,9 @@
   {%- endif -%}
 
   {%- form 'contact', id: 'ContactForm' -%}
+    {%- if form.errors -%}
+      <div class="form-banner form-banner--error" role="alert">{{ form.errors | default_errors }}</div>
+    {%- endif -%}
     {%- if form.posted_successfully? -%}
       <div class="form-success" role="status" style="background:rgba(168,181,160,.15);border:1px solid var(--sage);border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:2rem;">
         <p style="color:var(--earth);font-family:var(--serif);font-size:1.1rem;">{{ 'contact.form.post_success' | t }}</p>
@@ -27,10 +30,7 @@
       </div>
       <div class="field">
         <label class="field__label" for="ContactFormEmail">{{ 'contact.form.email' | t }} <span aria-hidden="true">*</span></label>
-        <input class="field__input" autocomplete="email" type="email" id="ContactFormEmail" name="contact[email]" autocorrect="off" autocapitalize="off" value="{%- if form.email -%}{{ form.email }}{%- elsif customer -%}{{ customer.email }}{%- endif -%}" placeholder="{{ 'contact.form.email' | t }}" required>
-        {%- if form.errors contains 'email' -%}
-          <p class="form-error" style="color:#c0392b;font-size:.8rem;margin-top:.3rem;">{{ 'contact.form.error' | t }}</p>
-        {%- endif -%}
+        <input class="field__input" autocomplete="email" type="email" id="ContactFormEmail" name="contact[email]"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %} autocorrect="off" autocapitalize="off" value="{%- if form.email -%}{{ form.email }}{%- elsif customer -%}{{ customer.email }}{%- endif -%}" placeholder="{{ 'contact.form.email' | t }}" required>
       </div>
       <div class="field">
         <label class="field__label" for="ContactFormPhone">{{ 'contact.form.phone' | t }}</label>

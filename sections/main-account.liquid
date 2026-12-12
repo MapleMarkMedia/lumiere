@@ -1,0 +1,58 @@
+<div class="acct">
+  <div class="acct__wrap acct__wrap--wide">
+    <h1 class="acct__title">{{ 'customer.account.title' | t }}</h1>
+    <div class="acct__grid">
+      <div class="acct__card">
+        <h2>{{ 'customer.account.order_history' | t }}</h2>
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <table class="acct__table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'customer.account.order' | t }}</th>
+                  <th scope="col">{{ 'customer.account.date' | t }}</th>
+                  <th scope="col">{{ 'customer.account.payment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.account.fulfillment_status' | t }}</th>
+                  <th scope="col" class="acct__num">{{ 'customer.account.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td class="acct__num">{{ order.total_price | money }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+            {%- render 'pagination', paginate: paginate -%}
+          {%- else -%}
+            <p class="acct__muted">{{ 'customer.account.no_orders' | t }}</p>
+            <a href="{{ routes.collections_url }}" class="btn btn--ghost btn--sm" style="margin-top:1rem">{{ 'customer.account.shop_now' | t }}</a>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+      <div class="acct__card">
+        <h2>{{ 'customer.account.details' | t }}</h2>
+        <p class="acct__muted"><strong>{{ customer.name }}</strong></p>
+        <p class="acct__muted">{{ customer.email }}</p>
+        {%- if customer.default_address -%}
+          <address class="acct__muted" style="font-style:normal;margin:.75rem 0">{{ customer.default_address | format_address }}</address>
+        {%- endif -%}
+        <p><a href="{{ routes.account_addresses_url }}" class="acct__muted" style="color:var(--earth);border-bottom:1px solid var(--stone)">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a></p>
+        <a href="{{ routes.account_logout_url }}" class="btn btn--ghost btn--sm" style="margin-top:1.25rem">{{ 'customer.account.sign_out' | t }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Account",
+  "settings": [],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}
