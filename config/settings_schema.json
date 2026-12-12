@@ -217,5 +217,37 @@
         "default": "#EDE4D8"
       }
     ]
+  },
+  {
+    "name": "Apps",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Controls how app blocks and app embeds sit inside the theme. Add app blocks from the section's Add block menu."
+      },
+      {
+        "type": "range",
+        "id": "app_block_spacing",
+        "label": "Space around app blocks",
+        "min": 0,
+        "max": 64,
+        "step": 4,
+        "unit": "px",
+        "default": 24
+      },
+      {
+        "type": "checkbox",
+        "id": "app_inherit_fonts",
+        "label": "Use theme font in app blocks",
+        "info": "Apps that set their own font keep it.",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "app_accent",
+        "label": "App accent colour",
+        "info": "Shared with apps as the CSS variable --app-accent. Leave empty to follow the button colour."
+      }
+    ]
   }
 ]

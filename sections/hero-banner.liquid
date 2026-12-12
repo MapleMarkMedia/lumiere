@@ -66,6 +66,7 @@
     {%- endif -%}
   </div>
 </section>
+{%- render 'app-blocks', blocks: section.blocks -%}
 
 {% schema %}
 {
@@ -180,6 +181,7 @@
     }
   ],
   "blocks": [
+    { "type": "@app" },
     {
       "type": "review_card",
       "name": "Review card",

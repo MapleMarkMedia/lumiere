@@ -44,18 +44,27 @@
 
       <div class="product-page__info{% if section.settings.sticky_info %} product-page__info--sticky{% endif %}">
         {%- comment -%}
-          Blocks. With no blocks added, the original layout is rendered from the section settings, so existing
-          product pages keep looking the same. Once a merchant adds blocks, the blocks decide the layout.
+          Layout. Two modes:
+          1. Default layout (no core blocks): the original layout is rendered from the section settings, so existing
+             product pages keep looking the same. Any other blocks the merchant adds (app blocks, text, highlights,
+             badges and so on) are shown after it, so adding an app block never removes the buy box.
+          2. Block layout (at least one core block such as title, price or buy buttons is added): the blocks decide
+             the whole layout and order.
           Variant, quantity and button blocks are tied together through the `form` attribute.
         {%- endcomment -%}
-        {%- if section.blocks.size > 0 -%}
+        {%- assign core_types = 'vendor,title,price,description,variant_picker,quantity,buy_buttons,trust_badges' | split: ',' -%}
+        {%- assign block_mode = false -%}
+        {%- for block in section.blocks -%}
+          {%- if core_types contains block.type -%}{%- assign block_mode = true -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if block_mode -%}
           {%- assign info_items = section.blocks -%}
         {%- else -%}
-          {%- assign info_items = 'vendor,title,price,description,variant_picker,quantity,buy_buttons,trust_badges' | split: ',' -%}
+          {%- assign info_items = core_types | concat: section.blocks -%}
         {%- endif -%}
 
         {%- for item in info_items -%}
-          {%- if section.blocks.size > 0 -%}
+          {%- if item.type -%}
             {%- assign btype = item.type -%}
             {%- assign bs = item.settings -%}
             {%- assign battrs = item.shopify_attributes -%}
@@ -69,7 +78,7 @@
             {%- when 'vendor' -%}
               {%- assign show_vendor_line = false -%}
               {%- if product.vendor != blank -%}
-                {%- if section.blocks.size > 0 or section.settings.show_vendor -%}{%- assign show_vendor_line = true -%}{%- endif -%}
+                {%- if block_mode or section.settings.show_vendor -%}{%- assign show_vendor_line = true -%}{%- endif -%}
               {%- endif -%}
               {%- if show_vendor_line -%}
                 <p class="product-page__vendor" {{ battrs }}>{{ product.vendor }}</p>
@@ -197,7 +206,7 @@
               {%- endif -%}
 
             {%- when 'quantity' -%}
-              {%- if section.blocks.size > 0 or section.settings.show_quantity -%}
+              {%- if block_mode or section.settings.show_quantity -%}
                 <div class="product-form__qty" {{ battrs }}>
                   <label class="product-form__qty-label" for="Qty-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
                   <div class="qty-selector">
@@ -226,7 +235,7 @@
               {%- endform -%}
 
             {%- when 'trust_badges' -%}
-              {%- if section.blocks.size > 0 or section.settings.show_trust -%}
+              {%- if block_mode or section.settings.show_trust -%}
                 {%- assign trust_1 = bs.item_1 | default: 'Certified natural ingredients' -%}
                 {%- assign trust_2 = bs.item_2 | default: 'Free shipping over $75' -%}
                 {%- assign trust_3 = bs.item_3 | default: '30-day returns' -%}
@@ -272,7 +281,8 @@
               <div class="product-page__custom" {{ battrs }}>{{ bs.custom_liquid }}</div>
 
             {%- when '@app' -%}
-              {% render item %}
+              {%- capture app_html -%}{% render item %}{%- endcapture -%}
+              {%- if app_html != blank -%}<div class="product-page__app">{{ app_html }}</div>{%- endif -%}
           {%- endcase -%}
         {%- endfor -%}
       </div>

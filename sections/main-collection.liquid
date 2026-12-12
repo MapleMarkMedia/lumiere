@@ -134,10 +134,12 @@
     </div>
   </div>
 </section>
+{%- render 'app-blocks', blocks: section.blocks -%}
 
 {% schema %}
 {
   "name": "Collection",
+  "blocks": [{ "type": "@app" }],
   "settings": [
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 12 },
     { "type": "range", "id": "products_per_row", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },

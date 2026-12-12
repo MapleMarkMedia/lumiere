@@ -54,10 +54,12 @@
     .collections-grid--2-col, .collections-grid--3-col, .collections-grid--4-col { grid-template-columns: 1fr !important; }
   }
 </style>
+{%- render 'app-blocks', blocks: section.blocks -%}
 
 {% schema %}
 {
   "name": "Collection List",
+  "blocks": [{ "type": "@app" }],
   "settings": [
     {
       "type": "text",

@@ -704,8 +704,10 @@ ul,ol{list-style:none}
   .marquee-track{animation:none}
 }
 
-.app-blocks{max-width:var(--max);margin:0 auto;padding:1rem var(--gutter)}
-.app-blocks__item+.app-blocks__item{margin-top:1rem}
+.app-blocks{max-width:var(--max);margin:0 auto;padding:var(--app-gap,24px) var(--gutter)}
+.app-blocks__item+.app-blocks__item{margin-top:var(--app-gap,24px)}
+.product-page__app{margin:var(--app-gap,24px) 0}
+.app-fonts .shopify-app-block{font-family:var(--sans)}
 
 /* Cart: busy states while a change is in flight */
 .cart-drawer.is-busy .cart-drawer__body{opacity:.65;pointer-events:none;transition:opacity .15s}

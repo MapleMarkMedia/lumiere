@@ -92,6 +92,13 @@
       --btn-label:    {{ settings.button_primary_text }};
       {%- endif -%}
       --btn-r:   {{ settings.button_border_radius | default: 40 }}px;
+      /* Theme settings > Apps: shared with app blocks */
+      --app-gap: {{ settings.app_block_spacing | default: 24 }}px;
+      {%- if settings.app_accent != blank %}
+      --app-accent: {{ settings.app_accent }};
+      {%- else %}
+      --app-accent: var(--btn-bg, var(--earth));
+      {%- endif %}
       {%- if settings.font_heading.family -%}
       --serif:   {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families | default: 'Georgia, serif' }};
       {%- endif -%}
@@ -105,7 +112,7 @@
   </style>
 </head>
 
-<body class="template-{{ template.name }}" data-lb-zoom="{{ 'accessibility.zoom_image' | t }}" data-lb-close="{{ 'accessibility.close' | t }}" data-lb-prev="{{ 'accessibility.previous' | t }}" data-lb-next="{{ 'accessibility.next' | t }}">
+<body class="template-{{ template.name }}{% if settings.app_inherit_fonts %} app-fonts{% endif %}" data-lb-zoom="{{ 'accessibility.zoom_image' | t }}" data-lb-close="{{ 'accessibility.close' | t }}" data-lb-prev="{{ 'accessibility.previous' | t }}" data-lb-next="{{ 'accessibility.next' | t }}">
   <a class="skip-to-content" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
   {%- section 'header' -%}

@@ -23,8 +23,10 @@ no setting id, block type, section file or locale key was renamed or removed, an
 - Product cards: a `badge:Name` product tag shows as a badge (sold out and sale still take priority), and shade or colour options show swatch dots and a shade count.
 - Cart drawer: free shipping progress bar, controlled by the new Theme settings > Cart > Free shipping threshold (0 hides it).
 - New `beauty.*` locale group; existing keys untouched.
+- Apps: new Theme settings > Apps group (space around app blocks, use theme font in app blocks, app accent colour shared as `--app-accent`). App blocks can now be added to the cart page, collection page, search results, collection list and hero banner. App blocks on the product page are spaced consistently and empty ones leave no gap.
 
 ### Fixed
+- Product page: adding a block that is not a core block (for example an app block, text, highlights or badges) no longer hides the default title, price, quantity and add to bag. The default layout stays and the new blocks appear below it. Adding any core block (title, price, buy buttons and so on) switches to the full block layout as before.
 - The Custom section and its blocks now load their CSS from explicit asset files (`section-custom.css`, `block-*.css`) instead of inline stylesheet tags, which Shopify did not load on the pages tested.
 - Collection filters, sorting and pagination no longer reload the page: the product area, filter chips, result count and filter panel are re-rendered in place (Section Rendering API), the panel keeps its open groups, scroll position and keyboard focus, the browser Back button steps through filter states, and any failure falls back to a normal page load.
 - Product gallery: thumbnails mark the current image for assistive tech and move with the arrow keys, images can be swiped on touch screens, and the image opens in a full-screen view (zoom button or click) with previous/next and Escape. Labels come from the locale file.

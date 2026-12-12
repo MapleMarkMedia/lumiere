@@ -49,6 +49,8 @@
     {%- endif -%}
   </div>
 </section>
+{%- render 'app-blocks', blocks: section.blocks -%}
 {% schema %}
-{ "name": "Cart", "settings": [{ "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true }] }
+{ "name": "Cart", "blocks": [{ "type": "@app" }],
+  "settings": [{ "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true }] }
 {% endschema %}
