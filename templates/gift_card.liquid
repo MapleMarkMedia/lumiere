@@ -71,7 +71,7 @@
     {%- endif -%}
 
     <div class="gift-card__qr">
-      {{ gift_card.qr_identifier | qr_code: 160 }}
+      <div class="gift-card__qr-code" data-identifier="{{ gift_card.qr_identifier }}"></div>
     </div>
 
     <div class="gift-card__actions">

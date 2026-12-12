@@ -4,7 +4,7 @@
 -%}
 
 <section class="video-section section-pad color-{{ section.settings.color_scheme }}">
-  <div class="{{ section.settings.full_width | iif: 'container-full', 'container' }}">
+  <div class="{% if section.settings.full_width %}container-full{% else %}container{% endif %}">
 
     {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
       <div class="section-header section-header--center reveal" style="margin-bottom:2rem;">

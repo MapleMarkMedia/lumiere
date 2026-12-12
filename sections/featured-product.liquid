@@ -49,7 +49,7 @@
             {{ product.price | money }}
           </p>
           {%- if section.settings.show_desc and product.description != blank -%}
-            <div class="rte featured-prod__desc">{{ product.description | truncate_words: 80 }}</div>
+            <div class="rte featured-prod__desc">{{ product.description | strip_html | truncatewords: 80 }}</div>
           {%- endif -%}
           <a href="{{ product.url }}" class="btn btn--{{ section.settings.button_style | default: 'primary' }}" style="margin-top:1.5rem;">{{ section.settings.button_label | default: 'View product' }}</a>
         {%- else -%}
