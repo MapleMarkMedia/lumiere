@@ -1,0 +1,39 @@
+{%- liquid
+  assign s = block.settings
+-%}
+<div class="lm-video" style="--lm-radius:{{ s.radius }}px">
+  {%- if s.video != blank -%}
+    {{ s.video | video_tag: image_size: '1600x', loop: s.loop, controls: s.controls, autoplay: s.autoplay, muted: s.autoplay }}
+  {%- elsif s.video_url != blank -%}
+    {%- if s.video_url.type == 'youtube' -%}
+      <iframe class="lm-video__frame" src="https://www.youtube.com/embed/{{ s.video_url.id }}?rel=0{% if s.autoplay %}&autoplay=1&mute=1{% endif %}" title="{{ s.title | escape }}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    {%- elsif s.video_url.type == 'vimeo' -%}
+      <iframe class="lm-video__frame" src="https://player.vimeo.com/video/{{ s.video_url.id }}{% if s.autoplay %}?autoplay=1&muted=1{% endif %}" title="{{ s.title | escape }}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    {%- endif -%}
+  {%- else -%}
+    <div class="lm-video__placeholder">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .lm-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--lm-radius,0);overflow:hidden;background:var(--linen)}
+  .lm-video__frame,.lm-video video,.lm-video__placeholder,.lm-video__placeholder .placeholder-svg{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Video",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Uploaded video" },
+    { "type": "video_url", "id": "video_url", "label": "YouTube or Vimeo link", "accept": ["youtube", "vimeo"], "info": "Used when no video is uploaded." },
+    { "type": "text", "id": "title", "label": "Accessibility title", "default": "Video" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay (muted)", "default": false },
+    { "type": "checkbox", "id": "loop", "label": "Loop uploaded video", "default": false },
+    { "type": "checkbox", "id": "controls", "label": "Show controls on uploaded video", "default": true },
+    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "presets": [
+    { "name": "Video", "category": "Media" }
+  ]
+}
+{% endschema %}

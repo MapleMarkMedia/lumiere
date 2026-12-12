@@ -1,0 +1,13 @@
+<div class="lm-spacer" style="height:{{ block.settings.height }}px" aria-hidden="true"></div>
+
+{% schema %}
+{
+  "name": "Spacer",
+  "settings": [
+    { "type": "range", "id": "height", "label": "Height", "min": 4, "max": 200, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "presets": [
+    { "name": "Spacer", "category": "Layout" }
+  ]
+}
+{% endschema %}

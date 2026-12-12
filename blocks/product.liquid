@@ -1,0 +1,26 @@
+{%- comment -%} One chosen product, shown as a product card. {%- endcomment -%}
+{%- assign s = block.settings -%}
+{%- if s.product != blank -%}
+  <div class="lm-product">
+    {%- render 'product-card', product: s.product, show_vendor: s.show_vendor, lazy_load: true -%}
+  </div>
+{%- else -%}
+  <div class="lm-product">{%- render 'product-card-placeholder' -%}</div>
+{%- endif -%}
+
+{% stylesheet %}
+  .lm-product{width:100%;max-width:340px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true }
+  ],
+  "presets": [
+    { "name": "Product", "category": "Store" }
+  ]
+}
+{% endschema %}

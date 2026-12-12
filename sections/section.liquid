@@ -1,0 +1,90 @@
+{%- comment -%}
+  Custom section: an empty canvas for blocks. Add headings, text, images, buttons, groups, videos,
+  accordions, products, forms, custom Liquid and app blocks in any order and nest them in groups.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign width = s.content_width | default: 'page'
+-%}
+<div class="lm-section color-{{ s.color_scheme }} lm-section--{{ width }}{% if s.background_image != blank %} lm-section--has-bg{% endif %}"
+  style="--lm-pt:{{ s.padding_top }}px;--lm-pb:{{ s.padding_bottom }}px;--lm-min-h:{{ s.min_height }}vh;--lm-overlay:{{ s.overlay | divided_by: 100.0 }};">
+  {%- if s.background_image != blank -%}
+    <div class="lm-section__bg" aria-hidden="true">
+      {{ s.background_image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1200, 1600, 2000', class: 'lm-section__bg-img' }}
+    </div>
+  {%- endif -%}
+  <div class="lm-section__inner lm-justify-{{ s.vertical_align }}">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .lm-section{position:relative;padding:var(--lm-pt) 0 var(--lm-pb);min-height:var(--lm-min-h);display:flex;overflow:hidden}
+  .lm-section__inner{position:relative;z-index:1;width:100%;margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:1.25rem}
+  .lm-section--page .lm-section__inner{max-width:var(--max)}
+  .lm-section--narrow .lm-section__inner{max-width:720px}
+  .lm-section--full .lm-section__inner{max-width:none}
+  .lm-justify-start{justify-content:flex-start}
+  .lm-justify-center{justify-content:center}
+  .lm-justify-end{justify-content:flex-end}
+  .lm-section__bg{position:absolute;inset:0}
+  .lm-section__bg::after{content:'';position:absolute;inset:0;background:#000;opacity:var(--lm-overlay,0)}
+  .lm-section__bg-img{width:100%;height:100%;object-fit:cover}
+  .lm-section--has-bg{color:#fff}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Custom section",
+  "tag": "section",
+  "class": "section-custom",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Content width",
+      "options": [
+        { "value": "page", "label": "Page width" },
+        { "value": "narrow", "label": "Narrow" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "vertical_align",
+      "label": "Vertical alignment",
+      "options": [
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "start"
+    },
+    { "type": "range", "id": "min_height", "label": "Minimum height", "min": 0, "max": 100, "step": 5, "unit": "vh", "default": 0 },
+    { "type": "header", "content": "Background image" },
+    { "type": "image_picker", "id": "background_image", "label": "Image" },
+    { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Custom section",
+      "category": "Layout",
+      "blocks": {
+        "heading": { "type": "heading", "settings": { "text": "Your heading" } },
+        "text": { "type": "text", "settings": { "text": "<p>Tell your customers something here.</p>" } },
+        "button": { "type": "button", "settings": { "label": "Learn more" } }
+      },
+      "block_order": ["heading", "text", "button"]
+    }
+  ]
+}
+{% endschema %}

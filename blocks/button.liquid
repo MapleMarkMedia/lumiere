@@ -1,0 +1,39 @@
+{%- liquid
+  assign s = block.settings
+  assign btn_class = 'btn btn--primary'
+  if s.style == 'secondary'
+    assign btn_class = 'btn btn--ghost'
+  elsif s.style == 'gold'
+    assign btn_class = 'btn btn--gold'
+  endif
+-%}
+{%- if s.label != blank -%}
+  <a{% if s.link != blank %} href="{{ s.link }}"{% endif %} class="{{ btn_class }}{% if s.full_width %} btn--full{% endif %}">
+    {{ s.label | escape }}
+  </a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Button",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Shop now" },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Outline" },
+        { "value": "gold", "label": "Gold" }
+      ],
+      "default": "primary"
+    },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false }
+  ],
+  "presets": [
+    { "name": "Button", "category": "Actions" }
+  ]
+}
+{% endschema %}

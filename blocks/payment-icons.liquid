@@ -1,0 +1,22 @@
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <ul class="lm-payment" role="list">
+    {%- for type in shop.enabled_payment_types -%}
+      <li>{{ type | payment_type_svg_tag: class: 'lm-payment__icon' }}</li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .lm-payment{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+  .lm-payment__icon{height:24px;width:auto}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Payment icons",
+  "settings": [],
+  "presets": [
+    { "name": "Payment icons", "category": "Store" }
+  ]
+}
+{% endschema %}

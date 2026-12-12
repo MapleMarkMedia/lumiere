@@ -1,0 +1,63 @@
+{%- liquid
+  assign s = block.settings
+  assign ratio = s.ratio | default: 'natural'
+-%}
+{%- capture figure -%}
+  {%- if s.image != blank -%}
+    {%- if ratio == 'natural' -%}
+      {{ s.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 800, 1200, 1600', sizes: '(min-width: 1000px) 50vw, 100vw', class: 'lm-image__img' }}
+    {%- else -%}
+      {{ s.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 800, 1200, 1600', sizes: '(min-width: 1000px) 50vw, 100vw', class: 'lm-image__img lm-image__img--fill' }}
+    {%- endif -%}
+  {%- else -%}
+    <div class="lm-image__placeholder">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+  {%- endif -%}
+{%- endcapture -%}
+<div class="lm-image lm-image--{{ ratio }}" style="--lm-radius:{{ s.radius }}px;--lm-maxw:{{ s.max_width }}%;">
+  {%- if s.link != blank -%}
+    <a href="{{ s.link }}" class="lm-image__link">{{ figure }}</a>
+  {%- else -%}
+    {{ figure }}
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .lm-image{width:100%;max-width:var(--lm-maxw,100%);border-radius:var(--lm-radius,0);overflow:hidden}
+  .lm-image__link{display:block}
+  .lm-image__img{display:block;width:100%;height:auto}
+  .lm-image--square{aspect-ratio:1}
+  .lm-image--portrait{aspect-ratio:4/5}
+  .lm-image--landscape{aspect-ratio:16/10}
+  .lm-image--wide{aspect-ratio:21/9}
+  .lm-image__img--fill{height:100%;object-fit:cover}
+  .lm-image__link,.lm-image__placeholder{height:100%}
+  .lm-image__placeholder .placeholder-svg{width:100%;height:100%;background:var(--linen)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Shape",
+      "options": [
+        { "value": "natural", "label": "Natural" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "landscape", "label": "Landscape (16:10)" },
+        { "value": "wide", "label": "Wide (21:9)" }
+      ],
+      "default": "natural"
+    },
+    { "type": "range", "id": "max_width", "label": "Width", "min": 20, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "presets": [
+    { "name": "Image", "category": "Media" }
+  ]
+}
+{% endschema %}

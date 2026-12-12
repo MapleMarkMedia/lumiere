@@ -1,0 +1,40 @@
+{%- assign s = block.settings -%}
+{%- assign signup_id = 'Signup-' | append: block.id -%}
+{%- form 'customer', class: 'lm-signup', id: signup_id -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {%- if form.posted_successfully? -%}
+    <p class="lm-signup__message lm-signup__message--ok" role="status">{{ s.success_message | escape }}</p>
+  {%- else -%}
+    {%- if form.errors -%}
+      <p class="lm-signup__message lm-signup__message--error" role="alert">{{ form.errors.messages['email'] | default: form.errors | join: ', ' }}</p>
+    {%- endif -%}
+    <div class="lm-signup__row">
+      <label class="sr-only" for="SignupEmail-{{ block.id }}">{{ s.placeholder | escape }}</label>
+      <input id="SignupEmail-{{ block.id }}" class="lm-signup__input" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ s.placeholder | escape }}">
+      <button type="submit" class="btn btn--primary">{{ s.button_label | escape }}</button>
+    </div>
+  {%- endif -%}
+{%- endform -%}
+
+{% stylesheet %}
+  .lm-signup{width:100%;max-width:460px}
+  .lm-signup__row{display:flex;gap:.5rem;flex-wrap:wrap}
+  .lm-signup__input{flex:1 1 220px;min-width:0;padding:.8rem 1.2rem;border:1px solid var(--linen);border-radius:var(--r-xl);background:var(--mist);color:var(--scheme-text,var(--deep));font:inherit;outline:none}
+  .lm-signup__input:focus{border-color:var(--scheme-btn-bg,var(--earth))}
+  .lm-signup__message{margin:0;font-size:.9rem}
+  .lm-signup__message--error{color:#b3261e}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Email signup",
+  "settings": [
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Your email" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thanks for subscribing." }
+  ],
+  "presets": [
+    { "name": "Email signup", "category": "Forms" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+{%- comment -%} Container: lay blocks out in a row or column. Groups can be nested. {%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign scheme_class = ''
+  if s.color_scheme != blank and s.use_scheme
+    assign scheme_class = 'color-' | append: s.color_scheme
+  endif
+-%}
+<div class="lm-group lm-group--{{ s.direction }}{% if s.equal_width %} lm-group--equal{% endif %}{% if s.wrap %} lm-group--wrap{% endif %} {{ scheme_class }}"
+  style="--lm-gap:{{ s.gap }}px;--lm-pad:{{ s.padding }}px;--lm-radius:{{ s.radius }}px;--lm-align:{{ s.align_items }};--lm-justify:{{ s.justify }};--lm-maxw:{% if s.max_width > 0 %}{{ s.max_width }}px{% else %}none{% endif %};">
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .lm-group{display:flex;gap:var(--lm-gap);padding:var(--lm-pad);border-radius:var(--lm-radius);align-items:var(--lm-align);justify-content:var(--lm-justify);max-width:var(--lm-maxw);width:100%;box-sizing:border-box}
+  .lm-group--column{flex-direction:column}
+  .lm-group--row{flex-direction:row}
+  .lm-group--wrap{flex-wrap:wrap}
+  .lm-group--equal>*{flex:1 1 0;min-width:0}
+  @media(max-width:700px){.lm-group--row{flex-direction:column;align-items:stretch}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Group",
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        { "value": "column", "label": "Vertical" },
+        { "value": "row", "label": "Horizontal (stacks on mobile)" }
+      ],
+      "default": "column"
+    },
+    { "type": "checkbox", "id": "equal_width", "label": "Equal width children", "default": false },
+    { "type": "checkbox", "id": "wrap", "label": "Allow wrapping", "default": false },
+    {
+      "type": "select",
+      "id": "align_items",
+      "label": "Align items",
+      "options": [
+        { "value": "flex-start", "label": "Start" },
+        { "value": "center", "label": "Centre" },
+        { "value": "flex-end", "label": "End" },
+        { "value": "stretch", "label": "Stretch" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "select",
+      "id": "justify",
+      "label": "Distribute",
+      "options": [
+        { "value": "flex-start", "label": "Start" },
+        { "value": "center", "label": "Centre" },
+        { "value": "flex-end", "label": "End" },
+        { "value": "space-between", "label": "Space between" }
+      ],
+      "default": "flex-start"
+    },
+    { "type": "range", "id": "gap", "label": "Gap", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "max_width", "label": "Maximum width (0 = none)", "min": 0, "max": 1200, "step": 20, "unit": "px", "default": 0 },
+    { "type": "header", "content": "Appearance" },
+    { "type": "checkbox", "id": "use_scheme", "label": "Use a colour scheme", "default": false },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-2" },
+    { "type": "range", "id": "padding", "label": "Padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" }
+  ],
+  "presets": [
+    { "name": "Group", "category": "Layout" }
+  ]
+}
+{% endschema %}

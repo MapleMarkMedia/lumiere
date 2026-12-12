@@ -1,0 +1,35 @@
+{%- comment -%} A grid of products from a collection. {%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign cols = s.columns | default: 3
+-%}
+{%- if s.collection != blank and s.collection.products_count > 0 -%}
+  <ul class="product-grid product-grid--{{ cols }}-col" role="list" style="width:100%">
+    {%- for product in s.collection.products limit: s.count -%}
+      <li class="product-grid__item">
+        {%- render 'product-card', product: product, show_vendor: s.show_vendor, lazy_load: true -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+  <ul class="product-grid product-grid--{{ cols }}-col" role="list" style="width:100%">
+    {%- for i in (1..cols) -%}
+      <li class="product-grid__item">{%- render 'product-card-placeholder' -%}</li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "count", "label": "Products to show", "min": 2, "max": 24, "step": 1, "default": 6 },
+    { "type": "range", "id": "columns", "label": "Columns", "min": 2, "max": 5, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true }
+  ],
+  "presets": [
+    { "name": "Product grid", "category": "Store" }
+  ]
+}
+{% endschema %}

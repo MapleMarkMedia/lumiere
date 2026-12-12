@@ -1,0 +1,26 @@
+{%- assign s = block.settings -%}
+<details class="lm-accordion__row"{% if s.open %} open{% endif %}>
+  <summary class="lm-accordion__summary">{{ s.heading | escape }}</summary>
+  <div class="lm-accordion__content rte">{{ s.content }}</div>
+</details>
+
+{% stylesheet %}
+  .lm-accordion__row{border-top:1px solid var(--linen);padding:1rem 0}
+  .lm-accordion__summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.15rem;color:var(--scheme-text,var(--earth))}
+  .lm-accordion__summary::-webkit-details-marker{display:none}
+  .lm-accordion__summary::after{content:'+';font-size:1.4rem}
+  .lm-accordion__row[open] .lm-accordion__summary::after{content:'\2212'}
+  .lm-accordion__content{padding-top:.75rem;font-size:.92rem;color:var(--scheme-text-muted,var(--bark))}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Accordion row",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "richtext", "id": "content", "label": "Content" },
+    { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+  ]
+}
+{% endschema %}

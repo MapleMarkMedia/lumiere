@@ -1,0 +1,67 @@
+{%- liquid
+  assign s = block.settings
+  assign tag = s.tag | default: 'h2'
+-%}
+{%- if s.text != blank -%}
+  <{{ tag }} class="lm-heading lm-heading--{{ s.size }} lm-align-{{ s.align }}"{% if s.color != blank %} style="color:{{ s.color }}"{% endif %}>{{ s.text }}</{{ tag }}>
+{%- endif -%}
+
+{% stylesheet %}
+  .lm-heading{font-family:var(--serif);font-weight:300;line-height:1.12;margin:0;color:var(--scheme-text,var(--deep))}
+  .lm-heading--small{font-size:clamp(1.2rem,2vw,1.6rem)}
+  .lm-heading--medium{font-size:clamp(1.8rem,3.5vw,2.8rem)}
+  .lm-heading--large{font-size:clamp(2.4rem,5vw,4rem)}
+  .lm-heading--xlarge{font-size:clamp(3rem,7vw,6rem)}
+  .lm-align-left{text-align:left}
+  .lm-align-center{text-align:center}
+  .lm-align-right{text-align:right}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Heading",
+  "settings": [
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Your heading" },
+    {
+      "type": "select",
+      "id": "tag",
+      "label": "HTML tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "xlarge", "label": "Extra large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Centre" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    { "type": "color", "id": "color", "label": "Colour", "info": "Leave empty to follow the colour scheme." }
+  ],
+  "presets": [
+    { "name": "Heading", "category": "Text" }
+  ]
+}
+{% endschema %}

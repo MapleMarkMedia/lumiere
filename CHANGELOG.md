@@ -7,6 +7,8 @@ no setting id, block type, section file or locale key was renamed or removed, an
 `templates/*.json` or `config/settings_data.json` file is touched by a deploy.
 
 ### Added (optional)
+- New **Custom section** (`sections/section.liquid`): an empty canvas that takes any theme block or app block, with colour scheme, width, alignment, minimum height, background image with overlay and spacing settings.
+- New theme-block library in `/blocks`, usable in the Custom section and nestable: Group (row/column, nestable), Heading, Text, Button, Image, Divider, Spacer, Video (upload, YouTube or Vimeo), Accordion with rows, Custom Liquid, Email signup, Social links, Payment icons, Product and Product grid. All are opt-in; no existing section or template changes.
 - Product page is block-driven: vendor, title, price, star rating, description, variant picker, quantity, buy buttons (optional dynamic checkout), trust badges, text, collapsible tab, divider, custom Liquid and app blocks (`@app`), in any order. Product pages with no blocks render exactly as before from the existing section settings.
 - Product cards have a "Card extras" slot (static block `product-card-extras`) in the collection, featured collection, search and recommendations sections. In the theme editor, select it and use Add block to put app blocks, a star rating (reads the standard `reviews.rating` / `reviews.rating_count` metafields) or a line of text on every card. Nothing renders until blocks are added; existing templates are unchanged.
 

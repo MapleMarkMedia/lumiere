@@ -1,0 +1,20 @@
+{%- assign s = block.settings -%}
+<hr class="lm-divider" style="--lm-thickness:{{ s.thickness }}px;--lm-width:{{ s.width }}%;{% if s.color != blank %}--lm-line:{{ s.color }};{% endif %}">
+
+{% stylesheet %}
+  .lm-divider{border:none;border-top:var(--lm-thickness,1px) solid var(--lm-line,var(--linen));width:var(--lm-width,100%);margin:0}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Divider",
+  "settings": [
+    { "type": "range", "id": "thickness", "label": "Thickness", "min": 1, "max": 8, "step": 1, "unit": "px", "default": 1 },
+    { "type": "range", "id": "width", "label": "Width", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "color", "id": "color", "label": "Colour", "info": "Leave empty for the default line colour." }
+  ],
+  "presets": [
+    { "name": "Divider", "category": "Layout" }
+  ]
+}
+{% endschema %}

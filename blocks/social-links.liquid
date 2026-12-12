@@ -1,0 +1,34 @@
+{%- assign s = block.settings -%}
+<ul class="lm-social" role="list">
+  {%- if s.instagram != blank -%}<li><a href="{{ s.instagram }}" rel="noopener" target="_blank">Instagram</a></li>{%- endif -%}
+  {%- if s.facebook != blank -%}<li><a href="{{ s.facebook }}" rel="noopener" target="_blank">Facebook</a></li>{%- endif -%}
+  {%- if s.tiktok != blank -%}<li><a href="{{ s.tiktok }}" rel="noopener" target="_blank">TikTok</a></li>{%- endif -%}
+  {%- if s.youtube != blank -%}<li><a href="{{ s.youtube }}" rel="noopener" target="_blank">YouTube</a></li>{%- endif -%}
+  {%- if s.pinterest != blank -%}<li><a href="{{ s.pinterest }}" rel="noopener" target="_blank">Pinterest</a></li>{%- endif -%}
+  {%- if s.x != blank -%}<li><a href="{{ s.x }}" rel="noopener" target="_blank">X</a></li>{%- endif -%}
+  {%- if s.linkedin != blank -%}<li><a href="{{ s.linkedin }}" rel="noopener" target="_blank">LinkedIn</a></li>{%- endif -%}
+</ul>
+
+{% stylesheet %}
+  .lm-social{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin:0;padding:0;list-style:none}
+  .lm-social a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--scheme-link,var(--earth));text-decoration:none}
+  .lm-social a:hover{text-decoration:underline;text-underline-offset:4px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Social links",
+  "settings": [
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "facebook", "label": "Facebook" },
+    { "type": "url", "id": "tiktok", "label": "TikTok" },
+    { "type": "url", "id": "youtube", "label": "YouTube" },
+    { "type": "url", "id": "pinterest", "label": "Pinterest" },
+    { "type": "url", "id": "x", "label": "X" },
+    { "type": "url", "id": "linkedin", "label": "LinkedIn" }
+  ],
+  "presets": [
+    { "name": "Social links", "category": "Actions" }
+  ]
+}
+{% endschema %}

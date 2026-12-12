@@ -1,0 +1,52 @@
+{%- liquid
+  assign s = block.settings
+-%}
+{%- if s.text != blank -%}
+  <div class="lm-text lm-text--{{ s.size }} lm-align-{{ s.align }} rte"{% if s.color != blank %} style="color:{{ s.color }}"{% endif %}>{{ s.text }}</div>
+{%- endif -%}
+
+{% stylesheet %}
+  .lm-text{max-width:60ch;color:var(--scheme-text-muted,var(--bark));line-height:1.8}
+  .lm-text p{margin:0 0 1em}
+  .lm-text p:last-child{margin-bottom:0}
+  .lm-text--small{font-size:.85rem}
+  .lm-text--medium{font-size:1rem}
+  .lm-text--large{font-size:1.2rem}
+  .lm-align-center.lm-text{margin-left:auto;margin-right:auto}
+  .lm-align-right.lm-text{margin-left:auto}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Text",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share details about your brand, a product or an offer.</p>" },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Centre" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    { "type": "color", "id": "color", "label": "Colour", "info": "Leave empty to follow the colour scheme." }
+  ],
+  "presets": [
+    { "name": "Text", "category": "Text" }
+  ]
+}
+{% endschema %}

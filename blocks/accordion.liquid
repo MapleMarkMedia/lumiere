@@ -1,0 +1,28 @@
+{%- comment -%} A stack of expandable rows (FAQs, details, shipping info). {%- endcomment -%}
+<div class="lm-accordion">
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .lm-accordion{width:100%;border-bottom:1px solid var(--linen)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Accordion",
+  "blocks": [
+    { "type": "_accordion-row" }
+  ],
+  "presets": [
+    {
+      "name": "Accordion",
+      "category": "Text",
+      "blocks": {
+        "row1": { "type": "_accordion-row", "settings": { "heading": "Shipping", "content": "<p>Tell customers about shipping.</p>" } },
+        "row2": { "type": "_accordion-row", "settings": { "heading": "Returns", "content": "<p>Explain your returns policy.</p>" } }
+      },
+      "block_order": ["row1", "row2"]
+    }
+  ]
+}
+{% endschema %}
