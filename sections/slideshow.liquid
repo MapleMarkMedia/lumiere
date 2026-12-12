@@ -4,7 +4,7 @@
   <div class="slideshow__track" id="slideshow-{{ section.id }}">
     {%- for block in section.blocks -%}
       <div class="slideshow__slide {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }}
-        role="group" aria-roledescription="slide" aria-label="{{ 'accessibility.slide_n_of_total' | t: index: forloop.index, total: section.blocks.size | escape }}"
+        role="group" aria-roledescription="slide" aria-label="{{ 'accessibility.slide_n_of_total' | t: index: forloop.index, total: section.blocks.size }}"
         {% unless forloop.first %}aria-hidden="true" inert{% endunless %}>
         {%- if block.settings.image -%}
           <img
@@ -47,7 +47,7 @@
     </button>
     {%- if section.settings.autoplay -%}
       <button type="button" class="slideshow__pause" aria-pressed="false"
-        data-label-pause="{{ 'accessibility.pause_slideshow' | t | escape }}" data-label-play="{{ 'accessibility.play_slideshow' | t | escape }}"
+        data-label-pause="{{ 'accessibility.pause_slideshow' | t }}" data-label-play="{{ 'accessibility.play_slideshow' | t }}"
         aria-label="{{ 'accessibility.pause_slideshow' | t }}">
         <svg class="slideshow__pause-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg>
         <svg class="slideshow__play-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg>

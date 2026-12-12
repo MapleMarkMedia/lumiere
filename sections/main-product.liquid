@@ -145,9 +145,9 @@
                 <input type="hidden" name="id" value="{{ current_variant.id }}" id="ProductVariantId-{{ section.id }}">
                 <div class="product-form__buttons" {{ battrs }}>
                   <button type="submit" name="add" class="btn btn--primary btn--full product-form__submit"
-                    data-label-add="{{ 'products.product.add_to_cart' | t | escape }}"
-                    data-label-sold="{{ 'products.product.sold_out' | t | escape }}"
-                    data-label-unavailable="{{ 'products.product.unavailable' | t | escape }}"
+                    data-label-add="{{ 'products.product.add_to_cart' | t }}"
+                    data-label-sold="{{ 'products.product.sold_out' | t }}"
+                    data-label-unavailable="{{ 'products.product.unavailable' | t }}"
                     {% if current_variant.available == false %}disabled{% endif %}>
                     {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
                   </button>

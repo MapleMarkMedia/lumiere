@@ -1,8 +1,8 @@
 <div class="cart-drawer" id="CartDrawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="{{ 'accessibility.shopping_cart' | t }}"
-  data-msg-added="{{ 'cart.general.added_toast' | t: title: '%TITLE%' | escape }}"
-  data-msg-add-error="{{ 'cart.general.add_error' | t | escape }}"
-  data-msg-update-error="{{ 'cart.general.update_error' | t | escape }}"
-  data-msg-updated="{{ 'cart.general.updated' | t | escape }}">
+  data-msg-added="{{ 'cart.general.added_toast' | t: title: '%TITLE%' }}"
+  data-msg-add-error="{{ 'cart.general.add_error' | t }}"
+  data-msg-update-error="{{ 'cart.general.update_error' | t }}"
+  data-msg-updated="{{ 'cart.general.updated' | t }}">
   <div class="cart-drawer__inner">
     <div class="cart-drawer__header">
       <h2 class="cart-drawer__title">{{ 'cart.general.title' | t }}
@@ -23,6 +23,7 @@
       {%- else -%}
         <ul class="cart-drawer__items" id="CartDrawerItems" role="list">
           {%- for item in cart.items -%}
+            {%- assign remove_title = item.title | escape -%}
             <li class="cart-item" data-key="{{ item.key }}">
               <a href="{{ item.url }}" class="cart-item__img-link">
                 {%- if item.image -%}
@@ -44,7 +45,7 @@
                     <button class="qty-btn" data-action="increase" data-key="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
                   </div>
                   <span class="cart-item__price">{{ item.line_price | money }}</span>
-                  <button class="cart-item__remove" data-key="{{ item.key }}" data-qty="0" aria-label="{{ 'accessibility.remove_item' | t: title: item.title | escape }}">
+                  <button class="cart-item__remove" data-key="{{ item.key }}" data-qty="0" aria-label="{{ 'accessibility.remove_item' | t: title: remove_title }}">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   </button>
                 </div>

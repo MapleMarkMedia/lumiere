@@ -1,0 +1,90 @@
+{%- comment -%}
+  Results for the header search box. Rendered by the Predictive Search API
+  (/search/suggest?section_id=predictive-search) and injected by assets/lumiere.js.
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign products = predictive_search.resources.products
+    assign collections = predictive_search.resources.collections
+    assign pages = predictive_search.resources.pages
+    assign articles = predictive_search.resources.articles
+    assign queries = predictive_search.resources.queries
+    assign total = products.size | plus: collections.size | plus: pages.size | plus: articles.size | plus: queries.size
+    assign terms = predictive_search.terms | escape
+    assign encoded_terms = predictive_search.terms | url_encode
+    assign all_url = routes.search_url | append: '?q=' | append: encoded_terms
+  -%}
+
+  {%- if total == 0 -%}
+    <p class="search-predictive__empty">{{ 'general.search.no_results' | t: terms: terms }}</p>
+  {%- else -%}
+    <p class="sr-only">{{ 'general.search.results_with_count' | t: count: total, terms: terms }}</p>
+
+    {%- if queries.size > 0 -%}
+      <div class="search-predictive__group">
+        <h3 class="search-predictive__heading">{{ 'general.search.suggestions' | t }}</h3>
+        <ul role="presentation" class="search-predictive__list">
+          {%- for query in queries -%}
+            <li role="presentation"><a role="option" class="search-predictive__item search-predictive__item--text" href="{{ query.url }}">{{ query.styled_text }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if products.size > 0 -%}
+      <div class="search-predictive__group">
+        <h3 class="search-predictive__heading">{{ 'general.search.products' | t }}</h3>
+        <ul role="presentation" class="search-predictive__list">
+          {%- for product in products -%}
+            <li role="presentation">
+              <a role="option" class="search-predictive__item" href="{{ product.url }}">
+                <span class="search-predictive__img">
+                  {%- if product.featured_image -%}
+                    {{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
+                  {%- endif -%}
+                </span>
+                <span class="search-predictive__text">
+                  <span class="search-predictive__title">{{ product.title | escape }}</span>
+                  <span class="search-predictive__meta">{{ product.price | money }}</span>
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if collections.size > 0 -%}
+      <div class="search-predictive__group">
+        <h3 class="search-predictive__heading">{{ 'general.search.collections' | t }}</h3>
+        <ul role="presentation" class="search-predictive__list">
+          {%- for collection in collections -%}
+            <li role="presentation"><a role="option" class="search-predictive__item search-predictive__item--text" href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if pages.size > 0 or articles.size > 0 -%}
+      <div class="search-predictive__group">
+        <h3 class="search-predictive__heading">{{ 'general.search.pages' | t }}</h3>
+        <ul role="presentation" class="search-predictive__list">
+          {%- for page in pages -%}
+            <li role="presentation"><a role="option" class="search-predictive__item search-predictive__item--text" href="{{ page.url }}">{{ page.title | escape }}</a></li>
+          {%- endfor -%}
+          {%- for article in articles -%}
+            <li role="presentation"><a role="option" class="search-predictive__item search-predictive__item--text" href="{{ article.url }}">{{ article.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    <a role="option" class="search-predictive__all" href="{{ all_url }}">{{ 'general.search.view_all' | t: terms: terms }} &rarr;</a>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Predictive search"
+}
+{% endschema %}

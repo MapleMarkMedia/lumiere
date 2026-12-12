@@ -154,6 +154,85 @@
       this.bar.classList.remove('is-open');
       setHidden(this.bar, true);
       this.toggle.setAttribute('aria-expanded', 'false');
+      PredictiveSearch.clear();
+    }
+  };
+
+  /* ── PREDICTIVE SEARCH ── */
+  const PredictiveSearch = {
+    input: null, box: null, ctrl: null, timer: null, active: -1, lastQuery: '',
+    init() {
+      this.input = $('#SearchInput');
+      this.box = $('#PredictiveSearchResults');
+      if (!this.input || !this.box || !this.box.dataset.url) return;
+      on(this.input, 'input', () => this.onInput());
+      on(this.input, 'keydown', e => this.onKey(e));
+      on(this.input, 'focus', () => { if (this.box.innerHTML.trim() && this.input.value.trim().length > 1) this.show(); });
+      // Click outside the bar closes the suggestions, not the bar
+      on(document, 'click', e => { if (!e.target.closest('.search-bar')) this.hide(); });
+    },
+    onInput() {
+      const q = this.input.value.trim();
+      clearTimeout(this.timer);
+      if (q.length < 2) { this.clear(); return; }
+      if (q === this.lastQuery) { this.show(); return; }
+      this.timer = setTimeout(() => this.fetch(q), 220);
+    },
+    async fetch(q) {
+      if (this.ctrl) this.ctrl.abort();
+      this.ctrl = new AbortController();
+      const params = new URLSearchParams({ q, section_id: 'predictive-search', 'resources[limit]': '4', 'resources[limit_scope]': 'each' });
+      params.append('resources[type]', 'product,collection,page,article,query');
+      try {
+        const res = await window.fetch(this.box.dataset.url + '?' + params.toString(), { signal: this.ctrl.signal });
+        if (!res.ok) { this.clear(); return; }
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        const html = (doc.querySelector('.shopify-section') || doc.body).innerHTML.trim();
+        this.lastQuery = q;
+        this.box.innerHTML = html;
+        this.active = -1;
+        html ? this.show() : this.hide();
+      } catch (err) {
+        if (err.name !== 'AbortError') this.clear();
+      }
+    },
+    options() { return $$('[role="option"]', this.box); },
+    show() {
+      this.box.hidden = false;
+      this.input.setAttribute('aria-expanded', 'true');
+    },
+    hide() {
+      if (!this.box) return;
+      this.box.hidden = true;
+      this.input && this.input.setAttribute('aria-expanded', 'false');
+      this.input && this.input.removeAttribute('aria-activedescendant');
+      this.setActive(-1);
+    },
+    clear() {
+      if (!this.box) return;
+      clearTimeout(this.timer);
+      this.ctrl && this.ctrl.abort();
+      this.lastQuery = '';
+      this.box.innerHTML = '';
+      this.hide();
+    },
+    setActive(i) {
+      const opts = this.options();
+      opts.forEach(o => o.classList.remove('is-active'));
+      this.active = i;
+      if (i < 0 || !opts[i]) { this.input && this.input.removeAttribute('aria-activedescendant'); return; }
+      if (!opts[i].id) opts[i].id = 'psr-opt-' + i;
+      opts[i].classList.add('is-active');
+      opts[i].scrollIntoView({ block: 'nearest' });
+      this.input.setAttribute('aria-activedescendant', opts[i].id);
+    },
+    onKey(e) {
+      const open = !this.box.hidden;
+      const opts = this.options();
+      if (e.key === 'ArrowDown' && open && opts.length) { e.preventDefault(); this.setActive((this.active + 1) % opts.length); }
+      else if (e.key === 'ArrowUp' && open && opts.length) { e.preventDefault(); this.setActive(this.active <= 0 ? opts.length - 1 : this.active - 1); }
+      else if (e.key === 'Enter' && open && this.active > -1 && opts[this.active]) { e.preventDefault(); window.location.href = opts[this.active].href; }
+      else if (e.key === 'Escape' && open) { e.stopPropagation(); this.hide(); }
     }
   };
 
@@ -913,6 +992,7 @@
     DropdownNav.init();
     Slideshow.init();
     Carousel.init();
+    PredictiveSearch.init();
   });
 
   /* ── RE-OBSERVE after Shopify section loads ── */

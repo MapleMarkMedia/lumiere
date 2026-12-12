@@ -3,6 +3,12 @@
     "search": {
       "search": "Search",
       "placeholder": "Search treatments & products...",
+    "suggestions": "Suggestions",
+    "products": "Products",
+    "collections": "Collections",
+    "pages": "Pages",
+    "articles": "Articles",
+    "view_all": "Search for \u201c{{ terms }}\u201d",
       "no_results": "No results for \"{{ terms }}\"",
       "results_with_count": {
         "one": "{{ count }} result for \"{{ terms }}\"",
