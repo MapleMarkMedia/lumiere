@@ -8,10 +8,10 @@
       <div class="product-page__gallery">
         {%- if product.media.size > 0 -%}
           <div class="product-gallery">
-            <div class="product-gallery__main">
+            <div class="product-gallery__main" aria-live="polite">
               {%- for media in product.media -%}
                 {%- assign media_src = media | image_url: width: 1000 -%}
-                <div class="product-gallery__item{% if forloop.first %} product-gallery__item--active{% endif %}" data-media-id="{{ media.id }}">
+                <div class="product-gallery__item{% if forloop.first %} product-gallery__item--active{% endif %}" data-media-id="{{ media.id }}"{% if media.media_type == 'image' %} data-zoom="{{ media | image_url: width: 2000 }}"{% endif %}>
                   <img
                     class="product-gallery__img"
                     src="{{ media_src }}"
@@ -22,12 +22,15 @@
                   >
                 </div>
               {%- endfor -%}
+              <button type="button" class="product-gallery__zoom" aria-label="{{ 'accessibility.zoom_image' | t }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </button>
             </div>
             {%- if product.media.size > 1 -%}
               <div class="product-gallery__thumbs">
                 {%- for media in product.media -%}
                   {%- assign thumb_src = media | image_url: width: 160 -%}
-                  <button class="product-gallery__thumb{% if forloop.first %} product-gallery__thumb--active{% endif %}" data-target="{{ media.id }}" aria-label="{{ 'accessibility.view_image' | t: index: forloop.index }}">
+                  <button type="button" class="product-gallery__thumb{% if forloop.first %} product-gallery__thumb--active{% endif %}" data-target="{{ media.id }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'accessibility.view_image' | t: index: forloop.index }}">
                     <img src="{{ thumb_src }}" alt="{{ media.alt | escape }}" loading="lazy" width="80" height="80">
                   </button>
                 {%- endfor -%}

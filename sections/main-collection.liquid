@@ -39,7 +39,7 @@
 
   <div class="container">
     <div class="collection-page__toolbar">
-      <p class="collection-page__count">
+      <p class="collection-page__count" role="status" tabindex="-1">
         {{ collection.products_count }}
         {%- if collection.products_count == 1 -%} product{%- else -%} products{%- endif -%}
       </p>
@@ -65,6 +65,7 @@
       </div>
     </div>
 
+    <div id="FilterActive">
     {%- if has_filters and filter_active_count > 0 -%}
       <div class="filter-active" aria-label="{{ 'collections.filter.active' | t }}">
         {%- for f in collection.filters -%}
@@ -90,13 +91,14 @@
         <a class="filter-active__clear" href="{{ clear_url }}">{{ 'collections.filter.clear_all' | t }}</a>
       </div>
     {%- endif -%}
+    </div>
 
     <div class="collection-page__layout{% unless has_filters %} collection-page__layout--full{% endunless %}">
       {%- if has_filters -%}
         {%- render 'collection-filters', collection: collection, clear_url: clear_url -%}
       {%- endif -%}
 
-      <div class="collection-products">
+      <div class="collection-products" id="CollectionProducts">
         {%- paginate collection.products by section.settings.products_per_page -%}
           {%- if collection.products.size > 0 -%}
             <ul class="product-grid product-grid--{{ section.settings.products_per_row }}-col" role="list">

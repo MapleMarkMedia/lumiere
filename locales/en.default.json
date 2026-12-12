@@ -123,6 +123,8 @@
     "next_slide": "Next slide",
     "go_to_slide": "Go to slide {{ index }}",
     "slide_n_of_total": "{{ index }} of {{ total }}",
+    "zoom_image": "Open image in full screen",
+    "image_n_of_total": "Image {{ index }} of {{ total }}",
     "pause_slideshow": "Pause slideshow",
     "play_slideshow": "Play slideshow",
     "play_video": "Play video",

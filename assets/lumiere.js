@@ -458,21 +458,86 @@
 
   /* ── PRODUCT GALLERY ── */
   const ProductGallery = {
+    lightbox: null,
     init() {
-      $$('.product-gallery').forEach(gallery => {
-        const thumbs = $$('.product-gallery__thumb', gallery);
-        const items = $$('.product-gallery__item', gallery);
-        thumbs.forEach(thumb => {
-          on(thumb, 'click', () => {
-            const targetId = thumb.dataset.target;
-            thumbs.forEach(t => t.classList.remove('product-gallery__thumb--active'));
-            items.forEach(i => i.classList.remove('product-gallery__item--active'));
-            thumb.classList.add('product-gallery__thumb--active');
-            const target = items.find(i => i.dataset.mediaId === targetId);
-            if (target) target.classList.add('product-gallery__item--active');
-          });
+      $$('.product-gallery').forEach(gallery => { if (!gallery._gallery) gallery._gallery = this.create(gallery); });
+    },
+    create(gallery) {
+      const thumbs = $$('.product-gallery__thumb', gallery);
+      const items = $$('.product-gallery__item', gallery);
+      const main = $('.product-gallery__main', gallery);
+      let current = Math.max(0, items.findIndex(i => i.classList.contains('product-gallery__item--active')));
+
+      const show = (n, focusThumb) => {
+        if (!items.length) return;
+        current = (n + items.length) % items.length;
+        items.forEach((it, i) => it.classList.toggle('product-gallery__item--active', i === current));
+        thumbs.forEach(t => {
+          const on_ = t.dataset.target === items[current].dataset.mediaId;
+          t.classList.toggle('product-gallery__thumb--active', on_);
+          t.setAttribute('aria-current', on_ ? 'true' : 'false');
+          if (on_ && focusThumb) t.focus();
         });
+      };
+
+      thumbs.forEach(thumb => on(thumb, 'click', () => {
+        const i = items.findIndex(it => it.dataset.mediaId === thumb.dataset.target);
+        if (i > -1) show(i);
+      }));
+      // Arrow keys move between thumbnails
+      thumbs.forEach(thumb => on(thumb, 'keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(current + 1, true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(current - 1, true); }
+      }));
+
+      if (main) {
+        // Swipe through images on touch screens
+        let x0 = null, y0 = null;
+        on(main, 'touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        on(main, 'touchend', e => {
+          if (x0 === null || items.length < 2) { x0 = null; return; }
+          const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+          x0 = y0 = null;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) show(current + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+        // Click the image for a full-screen view
+        on(main, 'click', e => {
+          const item = e.target.closest('.product-gallery__item--active');
+          if ((item && item.dataset.zoom) || e.target.closest('.product-gallery__zoom')) this.openLightbox(items, current, show);
+        });
+      }
+    },
+
+    openLightbox(items, start, show) {
+      const sources = items.filter(i => i.dataset.zoom).map(i => ({ src: i.dataset.zoom, alt: ($('img', i) || {}).alt || '', idx: items.indexOf(i) }));
+      if (!sources.length) return;
+      let pos = Math.max(0, sources.findIndex(s => s.idx === start));
+      const total = sources.length;
+      const dlg = document.createElement('dialog');
+      dlg.className = 'lm-lightbox';
+      const label = (k, f) => (document.body.dataset[k] || f);
+      dlg.setAttribute('aria-label', label('lbZoom', 'Image'));
+      dlg.innerHTML =
+        '<button type="button" class="lm-lightbox__close" aria-label="' + label('lbClose', 'Close') + '">&times;</button>' +
+        (total > 1 ? '<button type="button" class="lm-lightbox__nav lm-lightbox__nav--prev" aria-label="' + label('lbPrev', 'Previous') + '">&#8249;</button>' +
+                     '<button type="button" class="lm-lightbox__nav lm-lightbox__nav--next" aria-label="' + label('lbNext', 'Next') + '">&#8250;</button>' : '') +
+        '<img class="lm-lightbox__img" alt="">';
+      const img = $('.lm-lightbox__img', dlg);
+      const render = () => { img.src = sources[pos].src; img.alt = sources[pos].alt; };
+      const go = d => { pos = (pos + d + total) % total; render(); show(sources[pos].idx); };
+      render();
+      document.body.appendChild(dlg);
+      dlg.showModal();
+      on(dlg, 'click', e => {
+        if (e.target.closest('.lm-lightbox__close') || e.target === dlg) dlg.close();
+        else if (e.target.closest('.lm-lightbox__nav--prev')) go(-1);
+        else if (e.target.closest('.lm-lightbox__nav--next')) go(1);
       });
+      on(dlg, 'keydown', e => {
+        if (e.key === 'ArrowLeft' && total > 1) { e.preventDefault(); go(-1); }
+        if (e.key === 'ArrowRight' && total > 1) { e.preventDefault(); go(1); }
+      });
+      on(dlg, 'close', () => dlg.remove());
     }
   };
 
@@ -568,77 +633,177 @@
   };
 
   /* ── COLLECTION FILTER ── */
+  /* Filters, sorting and pagination re-render the product area in place (Section Rendering API):
+     no page reload, no jump to the top, the filter panel keeps its state, and the URL stays shareable. */
   const CollectionFilter = {
+    panel: null, toggle: null, ctrl: null, timer: null,
+
     init() {
-      const panel = $('#FilterPanel');
-      const toggle = $('#FilterToggle');
-      const form = $('#FilterForm');
-      const closeBtn = $('#FilterClose');
-
-      if (panel && form) {
-        // The panel is a drawer (position: fixed) on small screens or when chosen in the section settings
-        const isDrawer = () => window.getComputedStyle(panel).position === 'fixed';
-        const open = () => {
-          panel.classList.add('is-open');
-          if (toggle) toggle.setAttribute('aria-expanded', 'true');
-          Overlay.open(shut);
-          if (closeBtn) closeBtn.focus();
-        };
-        function shut() {
-          if (!panel.classList.contains('is-open')) return;
-          panel.classList.remove('is-open');
-          if (toggle) {
-            toggle.setAttribute('aria-expanded', 'false');
-            toggle.focus();
-          }
-          Overlay.close();
-        }
-        on(toggle, 'click', () => (panel.classList.contains('is-open') ? shut() : open()));
-        on(closeBtn, 'click', shut);
-
-        // Collapsible groups
-        $$('.filter-group__toggle', panel).forEach(btn => {
-          on(btn, 'click', () => {
-            const expanded = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!expanded));
-            const body = document.getElementById(btn.getAttribute('aria-controls'));
-            if (body) body.hidden = expanded;
-          });
-        });
-
-        // "Show more" on long lists
-        $$('[data-filter-more]', panel).forEach(btn => {
-          on(btn, 'click', () => {
-            const list = btn.previousElementSibling;
-            if (!list) return;
-            const collapsed = list.hasAttribute('data-collapsed');
-            if (collapsed) list.removeAttribute('data-collapsed'); else list.setAttribute('data-collapsed', '');
-            btn.setAttribute('aria-expanded', String(collapsed));
-            btn.textContent = collapsed ? btn.dataset.less : btn.dataset.more;
-          });
-        });
-
-        // Sidebar: apply as soon as something changes. Drawer: wait for "Show results".
-        let timer;
-        on(form, 'change', () => {
-          if (isDrawer()) return;
-          clearTimeout(timer);
-          timer = setTimeout(() => form.requestSubmit(), 350);
-        });
-        // Keep the URL tidy: don't send empty price fields
-        on(form, 'submit', () => {
-          $$('input[type="number"]', form).forEach(input => { if (input.value === '') input.disabled = true; });
-        });
-      }
+      this.panel = $('#FilterPanel');
+      this.toggle = $('#FilterToggle');
+      if (!$('#CollectionProducts')) return;
 
       // Sort select (works with or without filters)
-      const sortSelect = $('#SortSelect');
-      on(sortSelect, 'change', () => {
+      on(document, 'change', e => {
+        const sel = e.target.closest && e.target.closest('#SortSelect');
+        if (!sel) return;
         const url = new URL(window.location.href);
-        url.searchParams.set('sort_by', sortSelect.value);
+        url.searchParams.set('sort_by', sel.value);
         url.searchParams.delete('page');
-        window.location.href = url.toString();
+        this.load(url.pathname + url.search);
       });
+
+      // Chips, "clear all" and pagination
+      on(document, 'click', e => {
+        const link = e.target.closest && e.target.closest('a.filter-chip, a.filter-active__clear, a.filter-panel__clear, .collection-products .pagination a');
+        if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        const fromPanel = link.classList.contains('filter-panel__clear');
+        const isPage = !!link.closest('.pagination');
+        this.load(link.getAttribute('href'), { focusCount: !isPage && !fromPanel, scrollTop: isPage, closeDrawer: fromPanel });
+      });
+
+      on(window, 'popstate', () => {
+        this.load(window.location.pathname + window.location.search, { push: false });
+        const sel = $('#SortSelect');
+        const sort = new URL(window.location.href).searchParams.get('sort_by');
+        if (sel && sort) sel.value = sort;
+      });
+
+      if (!this.panel) return;
+      on(this.toggle, 'click', () => (this.isOpen() ? this.shut() : this.open()));
+
+      // The panel's inside is re-rendered after each change, so listen on the panel itself
+      on(this.panel, 'click', e => {
+        if (e.target.closest('#FilterClose')) { this.shut(); return; }
+        const gt = e.target.closest('.filter-group__toggle');
+        if (gt) {
+          const expanded = gt.getAttribute('aria-expanded') === 'true';
+          gt.setAttribute('aria-expanded', String(!expanded));
+          const body = document.getElementById(gt.getAttribute('aria-controls'));
+          if (body) body.hidden = expanded;
+          return;
+        }
+        const more = e.target.closest('[data-filter-more]');
+        if (more && more.previousElementSibling) {
+          const list = more.previousElementSibling;
+          const collapsed = list.hasAttribute('data-collapsed');
+          if (collapsed) list.removeAttribute('data-collapsed'); else list.setAttribute('data-collapsed', '');
+          more.setAttribute('aria-expanded', String(collapsed));
+          more.textContent = collapsed ? more.dataset.less : more.dataset.more;
+        }
+      });
+      // Sidebar: apply as soon as something changes. Drawer: wait for "Show results".
+      on(this.panel, 'change', e => {
+        if (!e.target.closest('#FilterForm') || this.isDrawer()) return;
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.apply(), 300);
+      });
+      on(this.panel, 'submit', e => {
+        e.preventDefault();
+        clearTimeout(this.timer);
+        this.apply({ closeDrawer: true });
+      });
+    },
+
+    isDrawer() { return this.panel && window.getComputedStyle(this.panel).position === 'fixed'; },
+    isOpen() { return this.panel && this.panel.classList.contains('is-open'); },
+    open() {
+      this.panel.classList.add('is-open');
+      this.toggle && this.toggle.setAttribute('aria-expanded', 'true');
+      if (this.isDrawer()) {
+        Overlay.open(() => this.shut());
+        const c = $('#FilterClose'); c && c.focus();
+      }
+    },
+    shut() {
+      if (!this.isOpen()) return;
+      const wasDrawer = this.isDrawer();
+      this.panel.classList.remove('is-open');
+      if (this.toggle) { this.toggle.setAttribute('aria-expanded', 'false'); this.toggle.focus(); }
+      if (wasDrawer) Overlay.close();
+    },
+
+    urlFromForm() {
+      const form = $('#FilterForm');
+      const params = new URLSearchParams();
+      new FormData(form).forEach((v, k) => { if (v !== '' && v != null) params.append(k, v); });
+      params.delete('page');
+      const qs = params.toString();
+      return form.getAttribute('action') + (qs ? '?' + qs : '');
+    },
+
+    apply(opts) { this.load(this.urlFromForm(), opts); },
+
+    async load(url, opts = {}) {
+      const products = $('#CollectionProducts');
+      const holder = products && products.closest('.shopify-section');
+      if (!holder) { window.location.href = url; return; }
+      if (this.ctrl) this.ctrl.abort();
+      this.ctrl = new AbortController();
+      products.classList.add('is-loading');
+      products.setAttribute('aria-busy', 'true');
+
+      const req = new URL(url, window.location.origin);
+      req.searchParams.set('section_id', holder.id.replace('shopify-section-', ''));
+      try {
+        const res = await window.fetch(req.pathname + req.search, { signal: this.ctrl.signal });
+        if (!res.ok) throw new Error('filter request failed');
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        this.swap(doc);
+        if (opts.push !== false) window.history.pushState({ lumiereFilter: true }, '', url);
+        if (opts.scrollTop) {
+          const fresh = $('#CollectionProducts');
+          window.scrollTo({ top: fresh.getBoundingClientRect().top + window.scrollY - 140, behavior: reducedMotion() ? 'auto' : 'smooth' });
+        }
+        if (opts.focusCount) { const c = $('.collection-page__count'); c && c.focus({ preventScroll: true }); }
+        if (opts.closeDrawer && this.isDrawer()) this.shut();
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        window.location.href = url; // fall back to a normal page load
+      }
+    },
+
+    swap(doc) {
+      const replace = sel => {
+        const cur = $(sel), next = $(sel, doc);
+        if (cur && next) cur.replaceWith(next);
+      };
+      replace('.collection-page__count');
+      replace('#FilterActive');
+      replace('#CollectionProducts');
+
+      // Filter panel: refresh counts and availability but keep what the person had open
+      const curPanel = this.panel, nextPanel = $('#FilterPanel', doc);
+      if (curPanel && nextPanel) {
+        const expanded = {};
+        $$('.filter-group__toggle', curPanel).forEach(b => { expanded[b.getAttribute('aria-controls')] = b.getAttribute('aria-expanded'); });
+        const more = $$('[data-filter-more]', curPanel).map(b => b.getAttribute('aria-expanded'));
+        const scroll = curPanel.scrollTop;
+        const f = document.activeElement;
+        const focusKey = f && curPanel.contains(f) && f.name ? { name: f.name, value: f.value, type: f.type } : null;
+
+        curPanel.innerHTML = nextPanel.innerHTML;
+
+        $$('.filter-group__toggle', curPanel).forEach(b => {
+          const id = b.getAttribute('aria-controls');
+          if (expanded[id] === 'false') { b.setAttribute('aria-expanded', 'false'); const body = document.getElementById(id); if (body) body.hidden = true; }
+        });
+        $$('[data-filter-more]', curPanel).forEach((b, i) => {
+          if (more[i] === 'true') { const list = b.previousElementSibling; list && list.removeAttribute('data-collapsed'); b.setAttribute('aria-expanded', 'true'); b.textContent = b.dataset.less; }
+        });
+        curPanel.scrollTop = scroll;
+        if (focusKey) {
+          const el = $$('input', curPanel).find(i => i.name === focusKey.name && (focusKey.type === 'number' || i.value === focusKey.value));
+          el && el.focus({ preventScroll: true });
+        }
+      }
+
+      const cnt = $('.filter-toggle__count'), ncnt = $('.filter-toggle__count', doc);
+      if (cnt && ncnt) { cnt.textContent = ncnt.textContent; cnt.hidden = ncnt.hidden; }
+
+      ScrollReveal.observe && ScrollReveal.observe();
+      Wishlist.syncButtons && Wishlist.syncButtons();
     }
   };
 
