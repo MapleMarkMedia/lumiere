@@ -835,3 +835,5 @@ ul,ol{list-style:none}
 .pp-plan__title{flex:1}
 .pp-plan__price{font-weight:500}
 .pp-plan__save{margin-left:.5rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;background:var(--blush);padding:.15rem .5rem;border-radius:999px;font-weight:400}
+.cart-item__plan,.cart-page__item-plan{font-size:.75rem;letter-spacing:.02em;color:var(--scheme-text-muted,var(--bark));margin:.1rem 0 0}
+.cart-item__was,.cart-page__item-was{opacity:.65;font-size:.85em;margin-right:.25rem}

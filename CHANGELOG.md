@@ -7,6 +7,7 @@ no setting id, block type, section file or locale key was renamed or removed, an
 `templates/*.json` or `config/settings_data.json` file is touched by a deploy.
 
 ### Added (optional)
+- Cart drawer and cart page now show the subscription plan name on subscription lines, with the original price struck through when a plan discount applies. No existing setting or key changed.
 - Predictive search in the header: suggestions for products, collections, pages, articles and search terms while typing, with arrow-key navigation, Escape to close the list, and a "Search for ..." shortcut. It uses Shopify's Predictive Search API through the new `predictive-search` section; if the API is unavailable the search box behaves as before. New locale keys under `general.search`.
 - App blocks (`@app`) can now be added to: Blog posts, Booking banner, Contact form, Featured product, Gift card promo, Image with text, Media with content, Newsletter, Rich text, Video, and the Page, Blog and Article main sections. They render below the section content through the new `app-blocks` snippet. The footer is not included (it has three link-list settings, which Shopify does not allow alongside blocks, and removing them would break saved footers).
 - New **Custom section** (`sections/section.liquid`): an empty canvas that takes any theme block or app block, with colour scheme, width, alignment, minimum height, background image with overlay and spacing settings.

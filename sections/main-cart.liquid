@@ -17,7 +17,10 @@
                 {%- unless item.product.has_only_default_variant -%}
                   <p class="cart-page__item-variant">{{ item.variant.title }}</p>
                 {%- endunless -%}
-                <p class="cart-page__item-price">{{ item.price | money }}</p>
+                {%- if item.selling_plan_allocation -%}
+                  <p class="cart-page__item-plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                {%- endif -%}
+                <p class="cart-page__item-price">{%- if item.original_price > item.price -%}<s class="cart-page__item-was">{{ item.original_price | money }}</s> {% endif -%}{{ item.price | money }}</p>
                 <div class="cart-page__item-qty">
                   <div class="qty-selector">
                     <button type="button" class="qty-btn" data-action="decrease" data-line="{{ forloop.index }}" aria-label="{{ 'accessibility.decrease_quantity' | t }}">−</button>

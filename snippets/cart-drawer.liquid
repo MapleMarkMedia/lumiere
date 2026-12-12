@@ -39,13 +39,16 @@
                 {%- unless item.product.has_only_default_variant -%}
                   <p class="cart-item__variant">{{ item.variant.title }}</p>
                 {%- endunless -%}
+                {%- if item.selling_plan_allocation -%}
+                  <p class="cart-item__plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                {%- endif -%}
                 <div class="cart-item__meta">
                   <div class="qty-selector qty-selector--sm">
                     <button class="qty-btn" data-action="decrease" data-key="{{ item.key }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="{{ 'accessibility.decrease_quantity' | t }}">−</button>
                     <span class="qty-num">{{ item.quantity }}</span>
                     <button class="qty-btn" data-action="increase" data-key="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="{{ 'accessibility.increase_quantity' | t }}">+</button>
                   </div>
-                  <span class="cart-item__price">{{ item.line_price | money }}</span>
+                  <span class="cart-item__price">{%- if item.original_line_price > item.line_price -%}<s class="cart-item__was">{{ item.original_line_price | money }}</s> {% endif -%}{{ item.line_price | money }}</span>
                   <button class="cart-item__remove" data-key="{{ item.key }}" data-qty="0" aria-label="{{ 'accessibility.remove_item' | t: title: remove_title }}">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   </button>
