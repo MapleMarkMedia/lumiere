@@ -1,3 +1,4 @@
+{{ 'block-image.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = block.settings
   assign ratio = s.ratio | default: 'natural'
@@ -20,19 +21,6 @@
     {{ figure }}
   {%- endif -%}
 </div>
-
-{% stylesheet %}
-  .lm-image{width:100%;max-width:var(--lm-maxw,100%);border-radius:var(--lm-radius,0);overflow:hidden}
-  .lm-image__link{display:block}
-  .lm-image__img{display:block;width:100%;height:auto}
-  .lm-image--square{aspect-ratio:1}
-  .lm-image--portrait{aspect-ratio:4/5}
-  .lm-image--landscape{aspect-ratio:16/10}
-  .lm-image--wide{aspect-ratio:21/9}
-  .lm-image__img--fill{height:100%;object-fit:cover}
-  .lm-image__link,.lm-image__placeholder{height:100%}
-  .lm-image__placeholder .placeholder-svg{width:100%;height:100%;background:var(--linen)}
-{% endstylesheet %}
 
 {% schema %}
 {

@@ -111,7 +111,7 @@
                 <div class="product-form__variants" {{ battrs }}>
                   {%- for option in product.options_with_values -%}
                     <div class="variant-group">
-                      <span class="variant-group__label" id="OptionLabel-{{ section.id }}-{{ forloop.index }}">{{ option.name }}</span>
+                      <span class="variant-group__label" id="OptionLabel-{{ section.id }}-{{ forloop.index }}">{{ option.name }}{%- if bs.show_selected_value != false -%}<span class="variant-group__value" data-selected-value>{{ option.selected_value }}</span>{%- endif -%}</span>
                       <div class="variant-group__options" role="radiogroup" aria-labelledby="OptionLabel-{{ section.id }}-{{ forloop.index }}">
                         {%- for value in option.values -%}
                           {%- assign opt_id = 'Option-' | append: section.id | append: '-' | append: forloop.parentloop.index | append: '-' | append: forloop.index -%}
@@ -123,13 +123,78 @@
                             data-position="{{ option.position }}"
                             {% if option.selected_value == value %}checked{% endif %}
                             form="{{ product_form_id }}">
-                          <label class="variant-option" for="{{ opt_id }}">{{ value }}</label>
+                          {%- assign swatch_color = '' -%}
+                          {%- assign swatch_image = '' -%}
+                          {%- if bs.swatch_style != 'pills' and value.swatch -%}
+                            {%- assign swatch_color = value.swatch.color -%}
+                            {%- if value.swatch.image -%}{%- assign swatch_image = value.swatch.image | image_url: width: 96 -%}{%- endif -%}
+                          {%- endif -%}
+                          {%- if swatch_color != blank or swatch_image != blank -%}
+                            <label class="variant-option variant-option--swatch" for="{{ opt_id }}" title="{{ value | escape }}"
+                              style="{% if swatch_color != blank %}--swatch:{{ swatch_color }};{% endif %}{% if swatch_image != blank %}--swatch-img:url('{{ swatch_image }}');{% endif %}"><span class="sr-only">{{ value }}</span></label>
+                          {%- else -%}
+                            <label class="variant-option" for="{{ opt_id }}">{{ value }}</label>
+                          {%- endif -%}
                         {%- endfor -%}
                       </div>
                     </div>
                   {%- endfor -%}
                 </div>
               {%- endunless -%}
+
+            {%- when 'highlights' -%}
+              <div class="pp-highlights" {{ battrs }}>
+                {%- if bs.heading != blank -%}<p class="pp-highlights__heading">{{ bs.heading }}</p>{%- endif -%}
+                <dl class="pp-highlights__list">
+                  {%- for hl_i in (1..6) -%}
+                    {%- assign hl_lk = 'label_' | append: hl_i -%}
+                    {%- assign hl_vk = 'value_' | append: hl_i -%}
+                    {%- assign hl_label = bs[hl_lk] -%}
+                    {%- assign hl_value = bs[hl_vk] -%}
+                    {%- if hl_label != blank and hl_value != blank -%}
+                      <div class="pp-highlights__row"><dt>{{ hl_label }}</dt><dd>{{ hl_value }}</dd></div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </dl>
+              </div>
+
+            {%- when 'badges' -%}
+              <ul class="pp-badges" role="list" {{ battrs }}>
+                {%- for bd_i in (1..6) -%}
+                  {%- assign bd_key = 'badge_' | append: bd_i -%}
+                  {%- assign bd_text = bs[bd_key] -%}
+                  {%- if bd_text != blank -%}
+                    <li class="pp-badges__item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ bd_text }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+
+            {%- when 'selling_plan' -%}
+              {%- if product.selling_plan_groups.size > 0 -%}
+                <fieldset class="pp-plan" {{ battrs }}>
+                  <legend class="sr-only">{{ 'beauty.purchase_options' | t }}</legend>
+                  <label class="pp-plan__opt">
+                    <input type="radio" name="selling_plan" value="" form="{{ product_form_id }}" checked>
+                    <span class="pp-plan__title">{{ 'beauty.one_time' | t }}</span>
+                  </label>
+                  {%- for group in product.selling_plan_groups -%}
+                    {%- for allocation in current_variant.selling_plan_allocations -%}
+                      {%- if allocation.selling_plan.group_id == group.id -%}
+                        <label class="pp-plan__opt">
+                          <input type="radio" name="selling_plan" value="{{ allocation.selling_plan.id }}" form="{{ product_form_id }}">
+                          <span class="pp-plan__title">{{ allocation.selling_plan.name | escape }}</span>
+                          <span class="pp-plan__price">{{ allocation.price | money }}
+                            {%- if allocation.compare_at_price > allocation.price -%}
+                              {%- assign plan_save = allocation.compare_at_price | minus: allocation.price | times: 100 | divided_by: allocation.compare_at_price -%}
+                              <span class="pp-plan__save">{{ 'beauty.save_percent' | t: percent: plan_save }}</span>
+                            {%- endif -%}
+                          </span>
+                        </label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endfor -%}
+                </fieldset>
+              {%- endif -%}
 
             {%- when 'quantity' -%}
               {%- if section.blocks.size > 0 or section.settings.show_quantity -%}
@@ -246,7 +311,60 @@
       ]
     },
     { "type": "description", "name": "Description", "limit": 1, "settings": [] },
-    { "type": "variant_picker", "name": "Variant picker", "limit": 1, "settings": [] },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "swatch_style",
+          "label": "Option style",
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Colour swatches where available, buttons otherwise" },
+            { "value": "pills", "label": "Always buttons" }
+          ]
+        },
+        { "type": "checkbox", "id": "show_selected_value", "label": "Show the selected option name", "default": true }
+      ]
+    },
+    {
+      "type": "highlights",
+      "name": "Product highlights",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Product highlights" },
+        { "type": "paragraph", "content": "Tip: use Connect dynamic source on a value to fill it from a product metafield." },
+        { "type": "text", "id": "label_1", "label": "Label 1", "default": "Skin type" },
+        { "type": "text", "id": "value_1", "label": "Value 1" },
+        { "type": "text", "id": "label_2", "label": "Label 2", "default": "Helps with" },
+        { "type": "text", "id": "value_2", "label": "Value 2" },
+        { "type": "text", "id": "label_3", "label": "Label 3", "default": "Texture" },
+        { "type": "text", "id": "value_3", "label": "Value 3" },
+        { "type": "text", "id": "label_4", "label": "Label 4", "default": "Scent" },
+        { "type": "text", "id": "value_4", "label": "Value 4" },
+        { "type": "text", "id": "label_5", "label": "Label 5", "default": "When to use" },
+        { "type": "text", "id": "value_5", "label": "Value 5" },
+        { "type": "text", "id": "label_6", "label": "Label 6" },
+        { "type": "text", "id": "value_6", "label": "Value 6" }
+      ]
+    },
+    {
+      "type": "badges",
+      "name": "Benefit badges",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Short claims such as vegan or fragrance-free. Only add claims that apply to the product." },
+        { "type": "text", "id": "badge_1", "label": "Badge 1", "default": "Vegan" },
+        { "type": "text", "id": "badge_2", "label": "Badge 2", "default": "Cruelty-free" },
+        { "type": "text", "id": "badge_3", "label": "Badge 3" },
+        { "type": "text", "id": "badge_4", "label": "Badge 4" },
+        { "type": "text", "id": "badge_5", "label": "Badge 5" },
+        { "type": "text", "id": "badge_6", "label": "Badge 6" }
+      ]
+    },
+    { "type": "selling_plan", "name": "Subscribe and save", "limit": 1, "settings": [] },
     { "type": "quantity", "name": "Quantity selector", "limit": 1, "settings": [] },
     {
       "type": "buy_buttons",

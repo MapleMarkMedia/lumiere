@@ -1,0 +1,65 @@
+{{ 'section-ingredient-spotlight.css' | asset_url | stylesheet_tag }}
+<section class="ingr section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    {%- render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, subheading: section.settings.subheading -%}
+    <ul class="ingr__grid ingr__grid--{{ section.settings.columns }}" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient' -%}
+          {%- assign ingr_name = block.settings.name | escape -%}
+          <li class="ingr__card" {{ block.shopify_attributes }}>
+            <div class="ingr__media">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', class: 'ingr__img', alt: ingr_name, widths: '250, 375, 500', sizes: '(min-width: 900px) 22vw, 45vw' }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <h3 class="ingr__name">{{ block.settings.name }}</h3>
+            {%- if block.settings.benefit != blank -%}<p class="ingr__benefit">{{ block.settings.benefit }}</p>{%- endif -%}
+            {%- if block.settings.description != blank -%}<p class="ingr__desc">{{ block.settings.description | newline_to_br }}</p>{%- endif -%}
+            {%- if block.settings.link != blank -%}
+              <a class="ingr__link" href="{{ block.settings.link }}">{{ block.settings.link_label | default: 'Learn more' }}</a>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- render 'app-blocks', blocks: section.blocks -%}
+
+{% schema %}
+{
+  "name": "Ingredient spotlight",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What's inside" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Key ingredients" },
+    { "type": "textarea", "id": "subheading", "label": "Sub-heading" },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "4", "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Ingredient" },
+        { "type": "text", "id": "benefit", "label": "Benefit", "default": "Hydrates" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Learn more" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Ingredient spotlight",
+      "category": "Beauty",
+      "blocks": [ { "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" } ]
+    }
+  ]
+}
+{% endschema %}

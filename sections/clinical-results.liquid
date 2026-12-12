@@ -1,0 +1,50 @@
+{{ 'section-clinical-results.css' | asset_url | stylesheet_tag }}
+<section class="results section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    {%- render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, subheading: section.settings.subheading -%}
+    <ul class="results__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <li class="results__item" {{ block.shopify_attributes }}>
+            <span class="results__value">{{ block.settings.value }}</span>
+            <span class="results__label">{{ block.settings.label }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.footnote != blank -%}<p class="results__note">{{ section.settings.footnote }}</p>{%- endif -%}
+  </div>
+</section>
+{%- render 'app-blocks', blocks: section.blocks -%}
+
+{% schema %}
+{
+  "name": "Clinical results",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The results are in" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Proven where it counts" },
+    { "type": "textarea", "id": "subheading", "label": "Sub-heading" },
+    { "type": "textarea", "id": "footnote", "label": "Footnote", "info": "Study size, duration and method. Only claim what you can substantiate." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Result",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Figure", "default": "90%" },
+        { "type": "text", "id": "label", "label": "Description", "default": "saw smoother-looking skin" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Clinical results",
+      "category": "Beauty",
+      "blocks": [ { "type": "stat" }, { "type": "stat" }, { "type": "stat" } ]
+    }
+  ]
+}
+{% endschema %}

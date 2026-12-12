@@ -21,6 +21,7 @@
           <a href="{{ routes.all_products_collection_url }}" class="btn btn--ghost" id="CartDrawerShopLink">{{ 'cart.general.shop_link' | t }}</a>
         </div>
       {%- else -%}
+        {%- render 'free-shipping-bar' -%}
         <ul class="cart-drawer__items" id="CartDrawerItems" role="list">
           {%- for item in cart.items -%}
             {%- assign remove_title = item.title | escape -%}

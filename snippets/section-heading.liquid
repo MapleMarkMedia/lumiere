@@ -1,0 +1,11 @@
+{%- comment -%}
+  Shared eyebrow / heading / sub-heading block.
+  Usage: {% render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, subheading: section.settings.subheading %}
+{%- endcomment -%}
+{%- if eyebrow != blank or heading != blank or subheading != blank -%}
+  <div class="section-header section-header--center">
+    {%- if eyebrow != blank -%}<p class="eyebrow">{{ eyebrow }}</p>{%- endif -%}
+    {%- if heading != blank -%}<h2 class="section-heading">{{ heading }}</h2>{%- endif -%}
+    {%- if subheading != blank -%}<p class="section-sub">{{ subheading }}</p>{%- endif -%}
+  </div>
+{%- endif -%}

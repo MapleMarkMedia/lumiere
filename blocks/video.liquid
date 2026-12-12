@@ -1,3 +1,4 @@
+{{ 'block-video.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = block.settings
 -%}
@@ -14,11 +15,6 @@
     <div class="lm-video__placeholder">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
   {%- endif -%}
 </div>
-
-{% stylesheet %}
-  .lm-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--lm-radius,0);overflow:hidden;background:var(--linen)}
-  .lm-video__frame,.lm-video video,.lm-video__placeholder,.lm-video__placeholder .placeholder-svg{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-{% endstylesheet %}
 
 {% schema %}
 {

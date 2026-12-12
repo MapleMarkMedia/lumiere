@@ -1,20 +1,10 @@
+{{ 'block-text.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = block.settings
 -%}
 {%- if s.text != blank -%}
   <div class="lm-text lm-text--{{ s.size }} lm-align-{{ s.align }} rte"{% if s.color != blank %} style="color:{{ s.color }}"{% endif %}>{{ s.text }}</div>
 {%- endif -%}
-
-{% stylesheet %}
-  .lm-text{max-width:60ch;color:var(--scheme-text-muted,var(--bark));line-height:1.8}
-  .lm-text p{margin:0 0 1em}
-  .lm-text p:last-child{margin-bottom:0}
-  .lm-text--small{font-size:.85rem}
-  .lm-text--medium{font-size:1rem}
-  .lm-text--large{font-size:1.2rem}
-  .lm-align-center.lm-text{margin-left:auto;margin-right:auto}
-  .lm-align-right.lm-text{margin-left:auto}
-{% endstylesheet %}
 
 {% schema %}
 {

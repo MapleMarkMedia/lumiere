@@ -1,0 +1,4 @@
+.fs-bar{margin:0 0 1rem;padding:.85rem 1rem;background:var(--mist);border:1px solid var(--linen);border-radius:var(--r-md)}
+.fs-bar__text{font-size:.78rem;color:var(--earth);margin:0 0 .55rem;text-align:center}
+.fs-bar__track{height:4px;background:var(--linen);border-radius:999px;overflow:hidden}
+.fs-bar__fill{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .5s var(--ease)}

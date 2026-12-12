@@ -1,0 +1,6 @@
+.lm-signup{width:100%;max-width:460px}
+.lm-signup__row{display:flex;gap:.5rem;flex-wrap:wrap}
+.lm-signup__input{flex:1 1 220px;min-width:0;padding:.8rem 1.2rem;border:1px solid var(--linen);border-radius:var(--r-xl);background:var(--mist);color:var(--scheme-text,var(--deep));font:inherit;outline:none}
+.lm-signup__input:focus{border-color:var(--scheme-btn-bg,var(--earth))}
+.lm-signup__message{margin:0;font-size:.9rem}
+.lm-signup__message--error{color:#b3261e}

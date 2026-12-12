@@ -18,8 +18,14 @@ no setting id, block type, section file or locale key was renamed or removed, an
 - Blog, search results and account lists are paginated (`pagination` snippet). Search results now also list pages and articles; the blog and search sections gain a per-page setting.
 - Article comments (when enabled on the blog), with moderation notice and success/error messages.
 - Newsletter and contact forms announce errors and success to screen readers.
+- Beauty and salon retail kit, all optional and additive. New sections: Services menu, Team, Before and after, Clinical results, Ingredient spotlight, Routine builder, Press and awards, Location and hours (plus a shared `section-heading` snippet).
+- Product page: new blocks Product highlights (labels and values accept dynamic sources), Benefit badges and Subscribe and save (selling plans). The Variant picker block shows colour swatches for options that have swatch data, with a setting to keep buttons, and shows the selected option name.
+- Product cards: a `badge:Name` product tag shows as a badge (sold out and sale still take priority), and shade or colour options show swatch dots and a shade count.
+- Cart drawer: free shipping progress bar, controlled by the new Theme settings > Cart > Free shipping threshold (0 hides it).
+- New `beauty.*` locale group; existing keys untouched.
 
 ### Fixed
+- The Custom section and its blocks now load their CSS from explicit asset files (`section-custom.css`, `block-*.css`) instead of inline stylesheet tags, which Shopify did not load on the pages tested.
 - Collection filters, sorting and pagination no longer reload the page: the product area, filter chips, result count and filter panel are re-rendered in place (Section Rendering API), the panel keeps its open groups, scroll position and keyboard focus, the browser Back button steps through filter states, and any failure falls back to a normal page load.
 - Product gallery: thumbnails mark the current image for assistive tech and move with the arrow keys, images can be swiped on touch screens, and the image opens in a full-screen view (zoom button or click) with previous/next and Escape. Labels come from the locale file.
 - Cart drawer did not refresh after adding an item: it asked the Section Rendering API for a `cart-drawer` section that did not exist, so the drawer could show stale contents. Added `sections/cart-drawer.liquid`. The drawer now also shows a busy state, ignores double clicks, restores keyboard focus after each change, shows Shopify's own error (for example stock limits) and takes its wording from the locale file.

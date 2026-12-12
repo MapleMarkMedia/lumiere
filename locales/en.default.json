@@ -284,5 +284,20 @@
   },
   "search_page": {
     "other_results": "Pages and articles"
+  },
+
+  "beauty": {
+    "before": "Before",
+    "after": "After",
+    "compare_slider": "Drag to compare before and after",
+    "step_n": "Step {{ number }}",
+    "closed": "Closed",
+    "one_time": "One-time purchase",
+    "subscribe_save": "Subscribe and save",
+    "save_percent": "Save {{ percent }}%",
+    "purchase_options": "Purchase options",
+    "free_shipping_away": "You're {{ amount }} away from free shipping",
+    "free_shipping_reached": "You've unlocked free shipping",
+    "n_shades": "{{ count }} shades"
   }
 }

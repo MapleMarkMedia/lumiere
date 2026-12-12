@@ -1,0 +1,8 @@
+.lm-text{max-width:60ch;color:var(--scheme-text-muted,var(--bark));line-height:1.8}
+.lm-text p{margin:0 0 1em}
+.lm-text p:last-child{margin-bottom:0}
+.lm-text--small{font-size:.85rem}
+.lm-text--medium{font-size:1rem}
+.lm-text--large{font-size:1.2rem}
+.lm-align-center.lm-text{margin-left:auto;margin-right:auto}
+.lm-align-right.lm-text{margin-left:auto}

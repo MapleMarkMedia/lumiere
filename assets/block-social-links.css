@@ -1,0 +1,3 @@
+.lm-social{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin:0;padding:0;list-style:none}
+.lm-social a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--scheme-link,var(--earth));text-decoration:none}
+.lm-social a:hover{text-decoration:underline;text-underline-offset:4px}

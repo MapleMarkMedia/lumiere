@@ -294,7 +294,9 @@
         const variantId = form.elements['id'].value;
         const qty = parseInt(form.elements['quantity']?.value || 1, 10);
         const btn = form.querySelector('.product-form__submit');
-        this.addItem(variantId, qty, btn);
+        const planField = form.elements['selling_plan'];
+        const planId = planField && planField.value;
+        this.addItem(variantId, qty, btn, planId ? { selling_plan: planId } : null);
       });
     },
 
@@ -335,7 +337,7 @@
       }
     },
 
-    async addItem(variantId, quantity, triggerEl) {
+    async addItem(variantId, quantity, triggerEl, extra) {
       if (this.busy) return;
       this.setBusy(true);
       if (triggerEl) {
@@ -346,7 +348,7 @@
         const res = await fetch('/cart/add.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-          body: JSON.stringify({ id: variantId, quantity })
+          body: JSON.stringify(Object.assign({ id: variantId, quantity }, extra || {}))
         });
         if (!res.ok) throw new Error(await Cart.errorFrom(res, Cart.msg('msgAddError', 'Couldn\'t add to bag. Please try again.')));
         const item = await res.json();
@@ -555,6 +557,10 @@
       if (!dataEl) return;
       let variants;
       try { variants = JSON.parse(dataEl.textContent); } catch (err) { return; }
+
+      const group = radio.closest('.variant-group');
+      const shown = group && $('[data-selected-value]', group);
+      if (shown) shown.textContent = radio.value;
 
       const selected = [];
       $$('.variant-radio:checked', root).forEach(r => { selected[parseInt(r.dataset.position, 10) - 1] = r.value; });

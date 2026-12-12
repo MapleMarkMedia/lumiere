@@ -1,9 +1,6 @@
+{{ 'block-divider.css' | asset_url | stylesheet_tag }}
 {%- assign s = block.settings -%}
 <hr class="lm-divider" style="--lm-thickness:{{ s.thickness }}px;--lm-width:{{ s.width }}%;{% if s.color != blank %}--lm-line:{{ s.color }};{% endif %}">
-
-{% stylesheet %}
-  .lm-divider{border:none;border-top:var(--lm-thickness,1px) solid var(--lm-line,var(--linen));width:var(--lm-width,100%);margin:0}
-{% endstylesheet %}
 
 {% schema %}
 {

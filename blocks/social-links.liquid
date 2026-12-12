@@ -1,3 +1,4 @@
+{{ 'block-social-links.css' | asset_url | stylesheet_tag }}
 {%- assign s = block.settings -%}
 <ul class="lm-social" role="list">
   {%- if s.instagram != blank -%}<li><a href="{{ s.instagram }}" rel="noopener" target="_blank">Instagram</a></li>{%- endif -%}
@@ -8,12 +9,6 @@
   {%- if s.x != blank -%}<li><a href="{{ s.x }}" rel="noopener" target="_blank">X</a></li>{%- endif -%}
   {%- if s.linkedin != blank -%}<li><a href="{{ s.linkedin }}" rel="noopener" target="_blank">LinkedIn</a></li>{%- endif -%}
 </ul>
-
-{% stylesheet %}
-  .lm-social{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin:0;padding:0;list-style:none}
-  .lm-social a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--scheme-link,var(--earth));text-decoration:none}
-  .lm-social a:hover{text-decoration:underline;text-underline-offset:4px}
-{% endstylesheet %}
 
 {% schema %}
 {

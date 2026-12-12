@@ -1,0 +1,23 @@
+{%- comment -%}
+  Progress towards free shipping. Off unless Theme settings > Cart > Free shipping threshold is above 0.
+  Usage: {% render 'free-shipping-bar' %}
+{%- endcomment -%}
+{%- assign fs_threshold = settings.free_shipping_threshold | default: 0 | times: 100 -%}
+{%- if fs_threshold > 0 and cart.item_count > 0 -%}
+  {{ 'snippet-free-shipping-bar.css' | asset_url | stylesheet_tag }}
+  {%- assign fs_left = fs_threshold | minus: cart.total_price -%}
+  {%- assign fs_pct = cart.total_price | times: 100 | divided_by: fs_threshold -%}
+  {%- if fs_pct > 100 -%}{%- assign fs_pct = 100 -%}{%- endif -%}
+  <div class="fs-bar" role="status">
+    <p class="fs-bar__text">
+      {%- if fs_left > 0 -%}
+        {%- assign fs_left_money = fs_left | money -%}
+        {{- 'beauty.free_shipping_away' | t: amount: fs_left_money -}}
+      {%- else -%}
+        {{- 'beauty.free_shipping_reached' | t -}}
+      {%- endif -%}
+    </p>
+    <div class="fs-bar__track" aria-hidden="true"><span class="fs-bar__fill" style="width:{{ fs_pct }}%"></span></div>
+  </div>
+{%- endif -%}
+

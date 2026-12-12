@@ -4,6 +4,12 @@
     assign img_loading = 'eager'
   endif
 -%}
+{%- assign custom_badge = '' -%}
+{%- for tag in product.tags -%}
+  {%- if tag contains 'badge:' and custom_badge == blank -%}
+    {%- assign custom_badge = tag | remove: 'badge:' | strip -%}
+  {%- endif -%}
+{%- endfor -%}
 <div class="product-card">
   <div class="product-card__media">
     <a href="{{ product.url }}" class="product-card__img-link" tabindex="-1" aria-hidden="true">
@@ -39,6 +45,8 @@
       <span class="product-badge product-badge--sold-out">Sold Out</span>
     {%- elsif product.compare_at_price > product.price -%}
       <span class="product-badge product-badge--sale">Sale</span>
+    {%- elsif custom_badge != blank -%}
+      <span class="product-badge product-badge--new">{{ custom_badge | escape }}</span>
     {%- endif -%}
 
     <button class="product-card__wish" aria-label="{{ 'accessibility.wishlist' | t }}" data-id="{{ product.id }}">
@@ -53,6 +61,29 @@
     <h3 class="product-card__title">
       <a href="{{ product.url }}">{{ product.title | escape }}</a>
     </h3>
+    {%- assign shade_pos = 0 -%}
+    {%- for option in product.options_with_values -%}
+      {%- assign oname = option.name | downcase -%}
+      {%- if shade_pos == 0 and option.values.size > 1 -%}
+        {%- if oname contains 'shade' or oname contains 'colo' or oname contains 'tone' -%}
+          {%- assign shade_pos = forloop.index -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if shade_pos > 0 -%}
+      {%- assign shade_idx = shade_pos | minus: 1 -%}
+      {%- assign shade_opt = product.options_with_values[shade_idx] -%}
+      {%- assign dots = 0 -%}
+      <p class="product-card__shades">
+        {%- for value in shade_opt.values -%}
+          {%- if value.swatch.color != blank and dots < 5 -%}
+            <span class="product-card__dot" style="background:{{ value.swatch.color }}" title="{{ value | escape }}"></span>
+            {%- assign dots = dots | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <span class="product-card__shade-count">{{ 'beauty.n_shades' | t: count: shade_opt.values.size }}</span>
+      </p>
+    {%- endif -%}
     <div class="product-card__price-row">
       {%- if product.compare_at_price > product.price -%}
         <span class="price price--sale">{{ product.price | money }}</span>

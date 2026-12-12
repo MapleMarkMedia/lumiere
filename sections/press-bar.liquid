@@ -1,0 +1,56 @@
+{{ 'section-press-bar.css' | asset_url | stylesheet_tag }}
+<section class="press section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}<p class="press__heading">{{ section.settings.heading }}</p>{%- endif -%}
+    <ul class="press__list{% if section.settings.muted %} press__list--muted{% endif %}" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'logo' -%}
+          {%- assign logo_name = block.settings.name | escape -%}
+          <li class="press__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.url != blank -%}<a href="{{ block.settings.url }}" class="press__link">{%- endif -%}
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: height: 120 | image_tag: loading: 'lazy', class: 'press__img', alt: logo_name, height: 60 }}
+            {%- else -%}
+              <span class="press__text">{{ block.settings.name }}</span>
+            {%- endif -%}
+            {%- if block.settings.url != blank -%}</a>{%- endif -%}
+            {%- if block.settings.quote != blank -%}<p class="press__quote">{{ block.settings.quote }}</p>{%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- render 'app-blocks', blocks: section.blocks -%}
+
+{% schema %}
+{
+  "name": "Press and awards",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "As featured in" },
+    { "type": "checkbox", "id": "muted", "label": "Show logos in muted grey", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Logo" },
+        { "type": "text", "id": "name", "label": "Name", "info": "Used as the image description, or shown as text when there is no logo." },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "text", "id": "quote", "label": "Short quote" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Press and awards",
+      "category": "Beauty",
+      "blocks": [ { "type": "logo", "settings": { "name": "Publication" } }, { "type": "logo", "settings": { "name": "Publication" } }, { "type": "logo", "settings": { "name": "Publication" } } ]
+    }
+  ]
+}
+{% endschema %}

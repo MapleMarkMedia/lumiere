@@ -179,6 +179,13 @@
           }
         ],
         "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "Shows a progress bar in the cart. Enter the order value in your store currency. Leave empty or 0 to hide the bar.",
+        "default": 0
       }
     ]
   },

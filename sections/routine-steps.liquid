@@ -1,0 +1,60 @@
+{{ 'section-routine-steps.css' | asset_url | stylesheet_tag }}
+<section class="routine section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    {%- render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, subheading: section.settings.subheading -%}
+    <ol class="routine__list routine__list--{{ section.settings.columns }}" role="list">
+      {%- assign step_number = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          {%- assign step_number = step_number | plus: 1 -%}
+          {%- assign step_default = 'beauty.step_n' | t: number: step_number -%}
+          <li class="routine__step" {{ block.shopify_attributes }}>
+            <p class="routine__num">{{ block.settings.label | default: step_default }}</p>
+            {%- if block.settings.title != blank -%}<h3 class="routine__title">{{ block.settings.title }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p class="routine__text">{{ block.settings.text | newline_to_br }}</p>{%- endif -%}
+            {%- if block.settings.product != blank -%}
+              <div class="routine__product">
+                {%- render 'product-card', product: block.settings.product, show_vendor: false, lazy_load: true -%}
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+{%- render 'app-blocks', blocks: section.blocks -%}
+
+{% schema %}
+{
+  "name": "Routine builder",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Your routine" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your routine" },
+    { "type": "textarea", "id": "subheading", "label": "Sub-heading" },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "3", "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Step label", "info": "Leave empty to number the steps automatically." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Cleanse" },
+        { "type": "textarea", "id": "text", "label": "How to use" },
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Routine builder",
+      "category": "Beauty",
+      "blocks": [ { "type": "step", "settings": { "title": "Cleanse" } }, { "type": "step", "settings": { "title": "Treat" } }, { "type": "step", "settings": { "title": "Protect" } } ]
+    }
+  ]
+}
+{% endschema %}

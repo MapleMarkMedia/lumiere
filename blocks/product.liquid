@@ -1,3 +1,4 @@
+{{ 'block-product.css' | asset_url | stylesheet_tag }}
 {%- comment -%} One chosen product, shown as a product card. {%- endcomment -%}
 {%- assign s = block.settings -%}
 {%- if s.product != blank -%}
@@ -7,10 +8,6 @@
 {%- else -%}
   <div class="lm-product">{%- render 'product-card-placeholder' -%}</div>
 {%- endif -%}
-
-{% stylesheet %}
-  .lm-product{width:100%;max-width:340px}
-{% endstylesheet %}
 
 {% schema %}
 {

@@ -1,0 +1,65 @@
+{{ 'section-team.css' | asset_url | stylesheet_tag }}
+<section class="team section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    {%- render 'section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, subheading: section.settings.subheading -%}
+    <ul class="team__grid team__grid--{{ section.settings.columns }}" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'member' -%}
+          {%- assign member_name = block.settings.name | escape -%}
+          <li class="team__member" {{ block.shopify_attributes }}>
+            <div class="team__photo">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', class: 'team__img', alt: member_name, widths: '300, 450, 700', sizes: '(min-width: 900px) 25vw, 50vw' }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <h3 class="team__name">{{ block.settings.name }}</h3>
+            {%- if block.settings.role != blank -%}<p class="team__role">{{ block.settings.role }}</p>{%- endif -%}
+            {%- if block.settings.bio != blank -%}<p class="team__bio">{{ block.settings.bio | newline_to_br }}</p>{%- endif -%}
+            {%- if block.settings.link != blank -%}
+              <a class="team__link" href="{{ block.settings.link }}">{{ block.settings.link_label | default: 'Book now' }}</a>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- render 'app-blocks', blocks: section.blocks -%}
+
+{% schema %}
+{
+  "name": "Team",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Meet the team" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our specialists" },
+    { "type": "textarea", "id": "subheading", "label": "Sub-heading" },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "3", "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "member",
+      "name": "Team member",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Team member" },
+        { "type": "text", "id": "role", "label": "Role", "default": "Senior stylist" },
+        { "type": "textarea", "id": "bio", "label": "Bio" },
+        { "type": "url", "id": "link", "label": "Booking link" },
+        { "type": "text", "id": "link_label", "label": "Booking link label", "default": "Book now" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Team",
+      "category": "Salon and spa",
+      "blocks": [ { "type": "member" }, { "type": "member" }, { "type": "member" } ]
+    }
+  ]
+}
+{% endschema %}

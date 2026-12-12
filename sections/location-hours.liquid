@@ -1,0 +1,100 @@
+{{ 'section-location-hours.css' | asset_url | stylesheet_tag }}
+{%- assign closed_text = 'beauty.closed' | t -%}
+{%- assign phone_link = section.settings.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.' -%}
+<section class="loc section-pad color-{{ section.settings.color_scheme }}">
+  <div class="container">
+    <div class="loc__grid{% if section.settings.image != blank %} loc__grid--image{% endif %}">
+      <div class="loc__info">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="section-heading">{{ section.settings.heading }}</h2>{%- endif -%}
+
+        {%- if section.settings.address != blank -%}
+          <div class="loc__block"><address class="loc__address">{{ section.settings.address | newline_to_br }}</address>
+            {%- if section.settings.directions_url != blank -%}
+              <a class="loc__link" href="{{ section.settings.directions_url }}">{{ section.settings.directions_label | default: 'Get directions' }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.phone != blank or section.settings.email != blank -%}
+          <p class="loc__contact">
+            {%- if section.settings.phone != blank -%}<a href="tel:{{ phone_link }}">{{ section.settings.phone }}</a>{%- endif -%}
+            {%- if section.settings.email != blank -%}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>{%- endif -%}
+          </p>
+        {%- endif -%}
+
+        {%- assign hours_count = 0 -%}
+        {%- for block in section.blocks -%}{%- if block.type == 'hours' -%}{%- assign hours_count = hours_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+        {%- if hours_count > 0 -%}
+          <div class="loc__block">
+            {%- if section.settings.hours_heading != blank -%}<h3 class="loc__sub">{{ section.settings.hours_heading }}</h3>{%- endif -%}
+            <dl class="loc__hours">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'hours' -%}
+                  <div class="loc__row" {{ block.shopify_attributes }}>
+                    <dt>{{ block.settings.day }}</dt>
+                    <dd>{%- if block.settings.closed -%}{{ closed_text }}{%- else -%}{{ block.settings.time }}{%- endif -%}</dd>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </dl>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank and section.settings.button_url != blank -%}
+          <a href="{{ section.settings.button_url }}" class="btn btn--primary">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.image != blank -%}
+        <div class="loc__media">
+          {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'loc__img', widths: '500, 750, 1000', sizes: '(min-width: 900px) 45vw, 100vw' }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- render 'app-blocks', blocks: section.blocks -%}
+
+{% schema %}
+{
+  "name": "Location and hours",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Visit us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find the studio" },
+    { "type": "textarea", "id": "address", "label": "Address" },
+    { "type": "url", "id": "directions_url", "label": "Directions link", "info": "For example a map link." },
+    { "type": "text", "id": "directions_label", "label": "Directions label", "default": "Get directions" },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "hours_heading", "label": "Hours heading", "default": "Opening hours" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "hours",
+      "name": "Opening hours",
+      "settings": [
+        { "type": "text", "id": "day", "label": "Days", "default": "Monday to Friday" },
+        { "type": "text", "id": "time", "label": "Hours", "default": "9:00 to 18:00" },
+        { "type": "checkbox", "id": "closed", "label": "Closed", "default": false }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Location and hours",
+      "category": "Salon and spa",
+      "blocks": [
+        { "type": "hours", "settings": { "day": "Monday to Friday", "time": "9:00 to 18:00" } },
+        { "type": "hours", "settings": { "day": "Saturday", "time": "10:00 to 16:00" } },
+        { "type": "hours", "settings": { "day": "Sunday", "closed": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}
