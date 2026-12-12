@@ -23,7 +23,8 @@
   {%- if section.settings.filter_text != blank -%}--fl-text:{{ section.settings.filter_text }};{%- endif -%}
   {%- if section.settings.filter_accent != blank -%}
     --fl-accent:{{ section.settings.filter_accent }};
-    {%- if section.settings.filter_accent | color_brightness > 150 -%}--fl-on-accent:#2C2420;{%- endif -%}
+    {%- assign fl_brightness = section.settings.filter_accent | color_brightness -%}
+    {%- if fl_brightness > 150 -%}--fl-on-accent:#2C2420;{%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
 <section class="collection-page{% if section.settings.filter_layout == 'drawer' %} collection-page--filters-drawer{% endif %}"{% if filter_vars != blank %} style="{{ filter_vars | strip_newlines }}"{% endif %} aria-label="{{ collection.title | escape }}">
