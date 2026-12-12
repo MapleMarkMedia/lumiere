@@ -7,9 +7,11 @@ no setting id, block type, section file or locale key was renamed or removed, an
 `templates/*.json` or `config/settings_data.json` file is touched by a deploy.
 
 ### Added (optional)
+- Product page is block-driven: vendor, title, price, star rating, description, variant picker, quantity, buy buttons (optional dynamic checkout), trust badges, text, collapsible tab, divider, custom Liquid and app blocks (`@app`), in any order. Product pages with no blocks render exactly as before from the existing section settings.
 - Product cards have a "Card extras" slot (static block `product-card-extras`) in the collection, featured collection, search and recommendations sections. In the theme editor, select it and use Add block to put app blocks, a star rating (reads the standard `reviews.rating` / `reviews.rating_count` metafields) or a line of text on every card. Nothing renders until blocks are added; existing templates are unchanged.
 
 ### Fixed
+- Product variant selection did nothing: the selector JS needed data attributes the markup never set, so the cart always received the first variant. Variant, price, button state, gallery image and `?variant=` now update, and quantity/variant controls can sit outside the form.
 - Theme-wide colours: the first colour scheme now also sets the page background, surfaces, borders, body text and header background outside scheme sections, so changing it no longer leaves the header, product page, cart and collection pages on the old warm palette.
 - Theme settings > Buttons (`button_primary_bg`, `button_primary_text`) were not used anywhere; primary buttons outside colour-scheme sections now use them (defaults match the previous look).
 - Collection filters did nothing: the panel had no `<form>` so the checkboxes could not submit. Rebuilt as a working form with active-filter chips, clear all, colour swatches (from Search & Discovery swatches), size pills, styled price fields, show-more on long lists, and a drawer on mobile. New optional section settings: filter layout, panel background, text and accent colours.

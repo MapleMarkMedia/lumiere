@@ -196,8 +196,9 @@
         const form = e.target.closest('[data-type="add-to-cart-form"]');
         if (!form) return;
         e.preventDefault();
-        const variantId = form.querySelector('[name="id"]').value;
-        const qty = parseInt(form.querySelector('[name="quantity"]')?.value || 1);
+        // Quantity and variant controls can sit outside the <form> (linked through the form attribute)
+        const variantId = form.elements['id'].value;
+        const qty = parseInt(form.elements['quantity']?.value || 1);
         const btn = form.querySelector('.product-form__submit');
         this.addItem(variantId, qty, btn);
       });
@@ -350,41 +351,59 @@
   /* ── VARIANT SELECTOR ── */
   const VariantSelector = {
     init() {
-      $$('.product-form').forEach(form => {
-        const radios = $$('.variant-radio', form);
-        radios.forEach(radio => {
-          on(radio, 'change', () => this.onChange(form));
-        });
+      on(document, 'change', e => {
+        const radio = e.target.closest && e.target.closest('.variant-radio');
+        if (radio) this.onChange(radio);
       });
     },
-    onChange(form) {
-      const selected = {};
-      $$('.variant-radio:checked', form).forEach(r => { selected[r.name] = r.value; });
-      // Build variant title to match
-      const productHandle = form.dataset.productHandle;
-      if (!productHandle) return;
-      // Use Shopify's variant data if available
-      const variantData = form.dataset.variants;
-      if (!variantData) return;
-      try {
-        const variants = JSON.parse(variantData);
-        const match = variants.find(v =>
-          v.options.every((opt, i) => opt === selected[`option${i + 1}`] || Object.values(selected)[i] === opt)
-        );
-        if (match) {
-          form.querySelector('[name="id"]').value = match.id;
-          const priceEl = form.closest('.product-page')?.querySelector('.product-page__price .price');
-          if (priceEl) priceEl.textContent = this.formatMoney(match.price);
-          const submitBtn = form.querySelector('.product-form__submit');
-          if (submitBtn) {
-            submitBtn.disabled = !match.available;
-            submitBtn.textContent = match.available ? 'Add to Bag' : 'Sold Out';
-          }
+    onChange(radio) {
+      const root = radio.closest('[data-product-section]');
+      const dataEl = root && $('[data-product-json]', root);
+      if (!dataEl) return;
+      let variants;
+      try { variants = JSON.parse(dataEl.textContent); } catch (err) { return; }
+
+      const selected = [];
+      $$('.variant-radio:checked', root).forEach(r => { selected[parseInt(r.dataset.position, 10) - 1] = r.value; });
+      const match = variants.find(v => v.options.every((opt, i) => opt === selected[i]));
+
+      const form = $('[data-type="add-to-cart-form"]', root);
+      const submit = form && $('.product-form__submit', form);
+      if (!match) {
+        if (submit) { submit.disabled = true; submit.textContent = submit.dataset.labelUnavailable || submit.textContent; }
+        return;
+      }
+
+      if (form) form.elements['id'].value = match.id;
+
+      const priceEl = $('.product-page__price', root);
+      if (priceEl) {
+        priceEl.replaceChildren();
+        const main = document.createElement('span');
+        main.className = match.compare ? 'price price--sale' : 'price';
+        main.textContent = match.price;
+        priceEl.appendChild(main);
+        if (match.compare) {
+          const was = document.createElement('span');
+          was.className = 'price price--compare';
+          was.textContent = match.compare;
+          priceEl.appendChild(was);
         }
-      } catch(e) {}
-    },
-    formatMoney(cents) {
-      return '$' + (cents / 100).toFixed(2);
+      }
+
+      if (submit) {
+        submit.disabled = !match.available;
+        submit.textContent = match.available ? (submit.dataset.labelAdd || submit.textContent) : (submit.dataset.labelSold || submit.textContent);
+      }
+
+      if (match.media) {
+        const thumb = $('.product-gallery__thumb[data-target="' + match.media + '"]', root);
+        if (thumb) thumb.click();
+      }
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('variant', match.id);
+      window.history.replaceState(null, '', url.toString());
     }
   };
 
