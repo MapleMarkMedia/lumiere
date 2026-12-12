@@ -14,6 +14,10 @@ no setting id, block type, section file or locale key was renamed or removed, an
 - `lumiere.js` is now loaded with `defer` (was render-blocking).
 - Added `sections/apps.liquid` so templates that use the `apps` section type (app blocks, e.g. an Instagram feed) resolve.
 
+### Added (all optional, nothing changes until a merchant uses them)
+- Header: three optional colour settings (`header_bg`, `header_text`, `header_accent`) for the header background, logo/menu/icon colour and menu hover colour.
+- Hero banner: optional "Review card" block (stars, rating line, quote, card/text/star colours). Sections without the block keep rendering the card from the existing `show_float_card` / `rating_line` / `rating_quote` settings.
+
 ### Accessibility (WCAG 2.1 AA)
 - `prefers-reduced-motion` support.
 - Off-screen menu, search bar and cart drawer are `inert` while closed (no focus on hidden controls).

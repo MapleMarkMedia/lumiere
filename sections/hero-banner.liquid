@@ -36,7 +36,28 @@
       <div class="hero-banner__placeholder">{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
     {%- endif -%}
 
-    {%- if section.settings.show_float_card -%}
+    {%- comment -%}
+      Review card. A "Review card" block takes priority; if the section has none, the original
+      section settings (show_float_card / rating_line / rating_quote) still render the card, so
+      existing pages keep their saved content.
+    {%- endcomment -%}
+    {%- assign review_block = section.blocks | where: 'type', 'review_card' | first -%}
+    {%- if review_block -%}
+      {%- assign rb = review_block.settings -%}
+      {%- capture review_vars -%}
+        {%- if rb.card_bg != blank -%}--fc-bg:{{ rb.card_bg }};{%- endif -%}
+        {%- if rb.card_text != blank -%}--fc-text:{{ rb.card_text }};{%- endif -%}
+        {%- if rb.card_star != blank -%}--fc-star:{{ rb.card_star }};{%- endif -%}
+      {%- endcapture -%}
+      <div class="hero-float-card"{% if review_vars != blank %} style="{{ review_vars }}"{% endif %} {{ review_block.shopify_attributes }}>
+        {%- assign star_count = rb.stars | default: 5 -%}
+        <div class="hero-float-card__stars" role="img" aria-label="{{ star_count }} / 5">
+          {%- for i in (1..5) -%}{%- if i <= star_count -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}
+        </div>
+        {%- if rb.rating_line != blank -%}<p class="hero-float-card__rating">{{ rb.rating_line }}</p>{%- endif -%}
+        {%- if rb.quote != blank -%}<blockquote class="hero-float-card__quote">{{ rb.quote }}</blockquote>{%- endif -%}
+      </div>
+    {%- elsif section.settings.show_float_card -%}
       <div class="hero-float-card" aria-hidden="true">
         <div class="hero-float-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="hero-float-card__rating">{{ section.settings.rating_line }}</p>
@@ -156,6 +177,58 @@
       "id": "color_scheme",
       "label": "Colour scheme",
       "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review_card",
+      "name": "Review card",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "rating_line",
+          "label": "Rating line",
+          "default": "0.0 \u00b7 000 verified reviews"
+        },
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "Quote",
+          "default": "\"Your customer quote goes here.\""
+        },
+        {
+          "type": "header",
+          "content": "Colours"
+        },
+        {
+          "type": "color",
+          "id": "card_bg",
+          "label": "Card background",
+          "info": "Leave empty to keep the default light card."
+        },
+        {
+          "type": "color",
+          "id": "card_text",
+          "label": "Text colour",
+          "info": "Leave empty to keep the default browns."
+        },
+        {
+          "type": "color",
+          "id": "card_star",
+          "label": "Star colour",
+          "info": "Leave empty to keep the default gold."
+        }
+      ]
     }
   ],
   "presets": [

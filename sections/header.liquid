@@ -7,7 +7,8 @@
 </div>
 {%- endif -%}
 
-<header class="site-header" id="SiteHeader">
+{%- capture header_vars -%}{%- if section.settings.header_bg != blank -%}--hdr-bg:{{ section.settings.header_bg }};{%- endif -%}{%- if section.settings.header_text != blank -%}--hdr-text:{{ section.settings.header_text }};{%- endif -%}{%- if section.settings.header_accent != blank -%}--hdr-accent:{{ section.settings.header_accent }};{%- endif -%}{%- endcapture -%}
+<header class="site-header" id="SiteHeader"{% if header_vars != blank %} style="{{ header_vars }}"{% endif %}>
   <div class="site-header__inner">
 
     <button class="hamburger-btn" id="MenuToggle" aria-expanded="false" aria-controls="MobileNav" aria-label="{{ 'accessibility.open_menu' | t }}">
@@ -232,6 +233,28 @@
       "id": "announcement_color",
       "label": "Text colour",
       "default": "#EDE4D8"
+    },
+    {
+      "type": "header",
+      "content": "Header colours"
+    },
+    {
+      "type": "color",
+      "id": "header_bg",
+      "label": "Header background",
+      "info": "Leave empty to keep the default frosted light background."
+    },
+    {
+      "type": "color",
+      "id": "header_text",
+      "label": "Logo, menu and icon colour",
+      "info": "Leave empty to keep the default brown."
+    },
+    {
+      "type": "color",
+      "id": "header_accent",
+      "label": "Menu hover and active colour",
+      "info": "Also colours the menu underline and cart count. Leave empty to keep the default gold."
     }
   ]
 }
