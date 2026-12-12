@@ -7,6 +7,7 @@ no setting id, block type, section file or locale key was renamed or removed, an
 `templates/*.json` or `config/settings_data.json` file is touched by a deploy.
 
 ### Fixed
+- Colour schemes now recolour text: hero heading and sub-text, outline buttons, section sub-text, rich text and links, stats, feature lists, booking banner and footer text follow the scheme's Text and Secondary button / link colours. Previously these used fixed brand browns, so editing a scheme's Text colour had no effect. No setting ids changed; sections with the default light scheme show slightly darker text (scheme Text default #2C2420 instead of #5C4A35).
 - Contact form, gift card page and empty collection list showed "Translation missing": 15 locale keys added.
 - Gift card page applied `money`/`date` filters to the wrong value (title, remaining balance, expiry).
 - Overlay close handler re-entered itself (stack overflow) when closing the menu or cart.

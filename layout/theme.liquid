@@ -65,6 +65,10 @@
         --scheme-btn-bg-hover: {{ s.button | color_darken: 12 }};
         /* secondary/link colour */
         --scheme-link:         {{ s.secondary_button_label }};
+        /* text tokens so headings, body copy and fine print follow the scheme's Text colour */
+        --scheme-text:         {{ s.text }};
+        --scheme-text-muted:   {{ s.text | color_mix: s.background, 78 }};
+        --scheme-text-soft:    {{ s.text | color_mix: s.background, 60 }};
       }
     {%- endfor %}
     :root {
