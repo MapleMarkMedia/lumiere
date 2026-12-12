@@ -43,8 +43,8 @@
       </div>
     {%- else -%}
       <div class="cart-empty">
-        <p class="cart-empty__text">Your bag is beautifully empty.</p>
-        <a href="{{ routes.collections_url }}" class="btn btn--primary">Shop the Boutique</a>
+        <p class="cart-empty__text">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.collections_url }}" class="btn btn--primary">{{ 'cart.general.shop_link' | t }}</a>
       </div>
     {%- endif -%}
   </div>

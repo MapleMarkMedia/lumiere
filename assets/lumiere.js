@@ -347,7 +347,7 @@
       try {
         const res = await fetch('/cart/add.js', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-Lumiere-Cart': '1' },
           body: JSON.stringify(Object.assign({ id: variantId, quantity }, extra || {}))
         });
         if (!res.ok) throw new Error(await Cart.errorFrom(res, Cart.msg('msgAddError', 'Couldn\'t add to bag. Please try again.')));
@@ -379,7 +379,7 @@
       try {
         const res = await fetch('/cart/change.js', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-Lumiere-Cart': '1' },
           body: JSON.stringify({ id: key, quantity })
         });
         if (!res.ok) throw new Error(await Cart.errorFrom(res, Cart.msg('msgUpdateError', 'Couldn\'t update your bag. Please try again.')));
@@ -903,6 +903,51 @@
   };
 
   /* ── CART PAGE QTY ── */
+  /* ── APP BRIDGE ──
+     Apps (bundles, upsells, booking deposits, subscriptions) usually add to the bag with their own
+     requests, so the drawer and the bag count would stay stale. This watches for cart changes the
+     theme did not make itself and refreshes the drawer, the count and the cart page. It also listens
+     for the common "cart changed" events some apps dispatch, and fires `lumiere:cart:updated`
+     on the document so an app or a merchant snippet can react in turn. */
+  const AppBridge = {
+    timer: null,
+    pattern: /\/cart\/(add|change|update|clear)(\.js|\.json)?(\?|$)/,
+    init() {
+      if (window.__lumiereAppBridge) return;
+      window.__lumiereAppBridge = true;
+      const native = window.fetch;
+      const self = this;
+      window.fetch = function (input, init) {
+        const promise = native.apply(this, arguments);
+        try {
+          const url = typeof input === 'string' ? input : (input && input.url) || '';
+          const method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+          if (method === 'POST' && self.pattern.test(url) && !self.isOurs(input, init)) {
+            promise.then(res => { if (res && res.ok) self.changed(); }).catch(() => {});
+          }
+        } catch (e) {}
+        return promise;
+      };
+      ['cart:refresh', 'cart:updated', 'cart:update'].forEach(name => on(document, name, () => this.changed()));
+    },
+    isOurs(input, init) {
+      const read = h => {
+        if (!h) return null;
+        if (typeof h.get === 'function') return h.get('X-Lumiere-Cart');
+        return h['X-Lumiere-Cart'] || h['x-lumiere-cart'] || null;
+      };
+      return !!(read(init && init.headers) || read(input && input.headers));
+    },
+    changed() {
+      clearTimeout(this.timer);
+      this.timer = setTimeout(async () => {
+        await CartDrawer.refreshDrawer();
+        if ($('.cart-page__layout')) CartPage.refresh(0, '', -1, true).catch(() => {});
+        document.dispatchEvent(new CustomEvent('lumiere:cart:updated'));
+      }, 200);
+    }
+  };
+
   const CartPage = {
     busy: false,
     timer: null,
@@ -943,7 +988,7 @@
       try {
         const res = await fetch('/cart/change.js', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-Lumiere-Cart': '1' },
           body: JSON.stringify({ line, quantity: qty })
         });
         if (!res.ok) throw new Error(await Cart.errorFrom(res, Cart.msg('msgUpdateError', 'Couldn\'t update your bag. Please try again.')));
@@ -957,7 +1002,7 @@
       this.busy = false;
     },
     // Re-render the cart section in place (no page reload, no scroll jump)
-    async refresh(line, action, qty) {
+    async refresh(line, action, qty, quiet) {
       const holder = $('.cart-page__layout')?.closest('.shopify-section') || $('.cart-page')?.closest('.shopify-section');
       if (!holder) { window.location.reload(); return; }
       const id = holder.id.replace('shopify-section-', '');
@@ -966,6 +1011,7 @@
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const fresh = doc.querySelector('.shopify-section') || doc.body;
       holder.innerHTML = fresh.innerHTML;
+      if (quiet) { CartDrawer.refreshCount(); return; }
       let target = null;
       if (qty !== 0) target = $$('.qty-btn[data-line]', holder).find(b => parseInt(b.dataset.line, 10) === line && b.dataset.action === action) || $$('.cart-qty-input', holder).find(i => parseInt(i.dataset.line, 10) === line);
       if (!target) target = $('.qty-btn[data-line]', holder);
@@ -1159,6 +1205,7 @@
     StickyOffset.init();
     AnnouncementBar.init();
     CartPage.init();
+    AppBridge.init();
     SmoothScroll.init();
     DropdownNav.init();
     Slideshow.init();

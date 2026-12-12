@@ -24,6 +24,9 @@ no setting id, block type, section file or locale key was renamed or removed, an
 - Cart drawer: free shipping progress bar, controlled by the new Theme settings > Cart > Free shipping threshold (0 hides it).
 - New `beauty.*` locale group; existing keys untouched.
 - Apps: new Theme settings > Apps group (space around app blocks, use theme font in app blocks, app accent colour shared as `--app-accent`). App blocks can now be added to the cart page, collection page, search results, collection list and hero banner. App blocks on the product page are spaced consistently and empty ones leave no gap.
+- Apps: the theme now notices when an app adds to or changes the bag with its own request (bundles, upsells, deposits) and refreshes the bag drawer, the bag count and the cart page. It also listens for the common `cart:refresh` and `cart:updated` events and fires `lumiere:cart:updated` on the document.
+- Team, Ingredient spotlight and Routine builder grids now centre an incomplete last row, matching the product grids.
+- Cart page: the empty-bag message and button now use the existing `cart.general.empty` and `cart.general.shop_link` locale keys (same default text).
 
 ### Fixed
 - Product page: adding a block that is not a core block (for example an app block, text, highlights or badges) no longer hides the default title, price, quantity and add to bag. The default layout stays and the new blocks appear below it. Adding any core block (title, price, buy buttons and so on) switches to the full block layout as before.
